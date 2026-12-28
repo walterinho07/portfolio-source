@@ -33,7 +33,7 @@ export function BentoAbout() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
-              02 / About &amp; Stack
+              03 / About &amp; Stack
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
               Ingegneria essenziale, risultati concreti.

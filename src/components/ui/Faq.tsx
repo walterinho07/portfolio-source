@@ -62,7 +62,7 @@ export default function Faq() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">04 / FAQ</p>
+            <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">05 / FAQ</p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
               Domande frequenti.
             </h2>

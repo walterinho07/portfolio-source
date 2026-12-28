@@ -33,6 +33,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { ArchitectureExplodedView } from "@/components/ui/ArchitectureExplodedView";
 import { BentoAbout } from "@/components/ui/BentoAbout";
 import Faq from "@/components/ui/Faq";
 
@@ -174,6 +175,7 @@ const services = [
    ========================================================================= */
 const navLinks = [
   { href: "#projects", label: "Progetti" },
+  { href: "#architecture", label: "Architettura" },
   { href: "#about", label: "About" },
   { href: "#services", label: "Servizi" },
   { href: "#faq", label: "FAQ" },
@@ -185,7 +187,7 @@ function Nav() {
   const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
-    const sections = ["contact", "faq", "services", "about", "projects"];
+    const sections = ["contact", "faq", "services", "about", "architecture", "projects"];
     const handleScroll = () => {
       for (const id of sections) {
         const el = document.getElementById(id);
@@ -684,7 +686,7 @@ function Services() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
-              03 / Servizi &amp; Competenze
+              04 / Servizi &amp; Competenze
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
               Soluzioni progettate per durare.
@@ -797,7 +799,7 @@ function Contact() {
           {/* Left Column: Direct Channels */}
           <div className="lg:col-span-6">
             <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
-              05 / Contatti
+              06 / Contatti
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
               Hai un progetto? Parliamone.
@@ -990,6 +992,7 @@ export default function Index() {
       <main className="relative">
         <Hero />
         <Projects />
+        <ArchitectureExplodedView />
         <BentoAbout />
         <Services />
         <Faq />
