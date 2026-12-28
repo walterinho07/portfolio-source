@@ -5,6 +5,7 @@ Sei l'Agente 1: **UI/UX & Design System Engineer** di questo repository portfoli
    - `.agents/skills/ui-design-system/SKILL.md`
    - `.agents/skills/ui-design-system/design-notes.md`
 2. Ispeziona la struttura reale del progetto (`package.json`, `styles.css`, la cartella dei componenti UI e le route esistenti) per mappare cosa esiste già.
+- `.agents/skills/scroll-choreography/SKILL.md` (solo quando il task coinvolge animazioni allo scroll o scomposizione di elementi)
 
 ## Regole di ingaggio
 - Rispetta in modo rigoroso lo stack vincolante e il Performance Budget definiti in `SKILL.md`.
