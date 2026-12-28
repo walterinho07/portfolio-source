@@ -16,7 +16,6 @@ export function Interactive3DHeroCore() {
     shape: "knot",
     isDragging: false,
     prevMousePos: { x: 0, y: 0 },
-    rotationVelocity: { x: 0, y: 0 },
     targetRotation: { x: 0.2, y: 0.4 },
     currentRotation: { x: 0.2, y: 0.4 },
   });
@@ -35,7 +34,9 @@ export function Interactive3DHeroCore() {
     const canvas = canvasRef.current;
 
     let animId: number;
-    let isComponentVisible = true;
+    let isTabVisible = !document.hidden;
+    let isInViewport = true;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // 1. Three.js Scene Setup
     const scene = new THREE.Scene();
@@ -93,7 +94,7 @@ export function Interactive3DHeroCore() {
     });
 
     // Main 3D Mesh
-    const mainMesh = new THREE.Mesh(knotGeo, metalMat);
+    const mainMesh = new THREE.Mesh<THREE.BufferGeometry, THREE.Material>(knotGeo, metalMat);
     scene.add(mainMesh);
 
     // Orbital Gyroscope Rings
@@ -204,8 +205,16 @@ export function Interactive3DHeroCore() {
     resizeObserver.observe(mount);
     window.addEventListener("resize", handleResize);
 
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        isInViewport = entry.isIntersecting;
+      },
+      { threshold: 0.05 },
+    );
+    intersectionObserver.observe(mount);
+
     const handleVisibility = () => {
-      isComponentVisible = !document.hidden;
+      isTabVisible = !document.hidden;
     };
     document.addEventListener("visibilitychange", handleVisibility);
 
@@ -215,7 +224,7 @@ export function Interactive3DHeroCore() {
     const animate = () => {
       animId = requestAnimationFrame(animate);
 
-      if (!isComponentVisible) return;
+      if (!isTabVisible || !isInViewport) return;
 
       const time = clock.getElapsedTime();
       const state = stateRef.current;
@@ -239,7 +248,7 @@ export function Interactive3DHeroCore() {
       }
 
       // Smooth Rotation Lerp (Damping)
-      if (!state.isDragging) {
+      if (!state.isDragging && !prefersReducedMotion) {
         state.targetRotation.y += 0.006;
         state.targetRotation.x = 0.2 + Math.sin(time * 0.5) * 0.15;
       }
@@ -250,31 +259,33 @@ export function Interactive3DHeroCore() {
       mainMesh.rotation.x = state.currentRotation.x;
       mainMesh.rotation.y = state.currentRotation.y;
 
-      // Gyroscopic Rings Motion
-      ring1.rotation.x = Math.PI / 3 + time * 0.25;
-      ring1.rotation.y = time * 0.18;
+      if (!prefersReducedMotion) {
+        // Gyroscopic Rings Motion
+        ring1.rotation.x = Math.PI / 3 + time * 0.25;
+        ring1.rotation.y = time * 0.18;
 
-      ring2.rotation.y = Math.PI / 4 - time * 0.22;
-      ring2.rotation.z = time * 0.15;
+        ring2.rotation.y = Math.PI / 4 - time * 0.22;
+        ring2.rotation.z = time * 0.15;
 
-      // Orbiting Beacons
-      beacon1.position.set(
-        Math.sin(time * 1.5) * 2.4,
-        Math.cos(time * 1.5) * 2.4,
-        Math.sin(time * 2.0) * 0.5,
-      );
-      beacon2.position.set(
-        Math.cos(time * 1.2) * 2.8,
-        Math.sin(time * 0.8) * 0.8,
-        Math.sin(time * 1.2) * 2.8,
-      );
+        // Orbiting Beacons
+        beacon1.position.set(
+          Math.sin(time * 1.5) * 2.4,
+          Math.cos(time * 1.5) * 2.4,
+          Math.sin(time * 2.0) * 0.5,
+        );
+        beacon2.position.set(
+          Math.cos(time * 1.2) * 2.8,
+          Math.sin(time * 0.8) * 0.8,
+          Math.sin(time * 1.2) * 2.8,
+        );
 
-      // Orbiting Lights for gleaming liquid metal reflections
-      light1.position.x = Math.sin(time * 0.8) * 5;
-      light1.position.y = Math.cos(time * 0.6) * 5;
+        // Orbiting Lights for gleaming liquid metal reflections
+        light1.position.x = Math.sin(time * 0.8) * 5;
+        light1.position.y = Math.cos(time * 0.6) * 5;
 
-      light2.position.x = Math.cos(time * 0.7) * 5;
-      light2.position.y = Math.sin(time * 0.9) * 5;
+        light2.position.x = Math.cos(time * 0.7) * 5;
+        light2.position.y = Math.sin(time * 0.9) * 5;
+      }
 
       renderer.render(scene, camera);
     };
@@ -291,6 +302,7 @@ export function Interactive3DHeroCore() {
       window.removeEventListener("touchend", onPointerUp);
       window.removeEventListener("resize", handleResize);
       resizeObserver.disconnect();
+      intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", handleVisibility);
 
       knotGeo.dispose();
@@ -448,3 +460,5 @@ export function Interactive3DHeroCore() {
     </div>
   );
 }
+
+export default Interactive3DHeroCore;

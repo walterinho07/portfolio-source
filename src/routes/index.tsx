@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import {
   ArrowRight,
   Mail,
@@ -36,9 +36,10 @@ import { toast } from "sonner";
 import { AntigravityBackground } from "@/components/ui/AntigravityBackground";
 import { DeconstructingTerminal } from "@/components/ui/DeconstructingTerminal";
 import { BentoAbout } from "@/components/ui/BentoAbout";
-import { Interactive3DHeroCore } from "@/components/ui/Interactive3DHeroCore";
 import { Spatial3DButton } from "@/components/ui/Spatial3DButton";
 import Faq from "@/components/ui/Faq";
+
+const Interactive3DHeroCore = lazy(() => import("@/components/ui/Interactive3DHeroCore"));
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -84,7 +85,7 @@ const projects: Project[] = [
       "GeoShield è un applicativo desktop nativo incentrato sull'intelligence geospaziale. Permette agli operatori di raccogliere dati da sorgenti pubbliche, normalizzarli e visualizzarli con una dashboard ad alta efficienza costruita interamente in JavaFX con architettura modulare.",
     status: "Completato",
     done: true,
-    images: ["/images/Geoshield1.png", "/images/Geoshield2.png"],
+    images: ["/images/Geoshield1.webp", "/images/Geoshield2.webp"],
     github: "https://github.com/Walterinho07/GeoShield",
   },
   {
@@ -97,7 +98,7 @@ const projects: Project[] = [
       "Afterglow digitalizza l'esperienza dei locali notturni. Il backend in Spring Boot gestisce la disponibilità in tempo reale e le prenotazioni, mentre il frontend Angular offre un'interfaccia dark, accattivante e ottimizzata per smartphone.",
     status: "Quasi completato",
     done: true,
-    images: ["/images/afterglow1.png", "/images/afterglow2.png"],
+    images: ["/images/afterglow1.webp", "/images/afterglow2.webp"],
     github: "https://github.com/Walterinho07/Afterglow",
   },
   {
@@ -110,7 +111,7 @@ const projects: Project[] = [
       "Soluzione concepita per B&B e case vacanza che desiderano rendersi indipendenti dalle piattaforme di terzi. Include sincronizzazione calendario, gestione camere, notifiche e pannello di controllo completo per i gestori.",
     status: "In sviluppo",
     done: false,
-    images: ["/images/BBPAGINA1.png", "/images/bbpagina2.png", "/images/bbpagina3.png"],
+    images: ["/images/BBPAGINA1.webp", "/images/bbpagina2.webp", "/images/bbpagina3.webp"],
     github: "https://github.com/Walterinho07/BB-Booking-System",
   },
   {
@@ -123,7 +124,7 @@ const projects: Project[] = [
       "Applicazione web full-stack studiata per ristoranti e pizzerie: riduce i no-show grazie a conferme automatiche e permette ai clienti di consultare allergeni, piatti del giorno e disponibilità tavoli in tempo reale.",
     status: "In sviluppo",
     done: false,
-    images: ["/images/BBPAGINA1.png"],
+    images: ["/images/BBPAGINA1.webp"],
     github: "https://github.com/Walterinho07/Restaurant-Booking",
   },
 ];
@@ -360,7 +361,27 @@ function Nav() {
 /* =========================================================================
    2. HERO SECTION
    ========================================================================= */
+function HeroCoreFallback() {
+  return (
+    <div className="relative w-full max-w-lg mx-auto rounded-3xl apple-card border border-white/20 p-4 sm:p-6 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
+      <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/10 text-xs font-mono text-zinc-400">
+        <span>WebGL 3D Core</span>
+        <span>Caricamento...</span>
+      </div>
+      <div className="w-full aspect-square max-h-[340px] sm:max-h-[380px] flex items-center justify-center">
+        <Loader2 className="w-6 h-6 text-sky-400 animate-spin" />
+      </div>
+    </div>
+  );
+}
+
 function Hero() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <section
       id="top"
@@ -403,9 +424,15 @@ function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Interactive 3D WebGL Core */}
+          {/* Right Column: Interactive 3D WebGL Core (Lazy Loaded Client-Side) */}
           <div className="lg:col-span-5 w-full flex justify-center">
-            <Interactive3DHeroCore />
+            {mounted ? (
+              <Suspense fallback={<HeroCoreFallback />}>
+                <Interactive3DHeroCore />
+              </Suspense>
+            ) : (
+              <HeroCoreFallback />
+            )}
           </div>
         </div>
 
@@ -728,19 +755,6 @@ function Projects() {
               />
               {/* Floating 3D Specular Chrome Droplet */}
               <div className="absolute top-12 right-20 w-12 h-12 rounded-full border border-white/30 bg-gradient-to-br from-white/25 via-zinc-400/10 to-transparent shadow-[0_10px_25px_rgba(0,0,0,0.6),inset_0_2px_4px_rgba(255,255,255,0.5)] backdrop-blur-md animate-float-slow pointer-events-none" />
-            </div>
-
-            {/* Custom Floating Visible 3D Liquid Metal Close Button */}
-            <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-50">
-              <Spatial3DButton
-                variant="outline"
-                size="sm"
-                onClick={() => setOpen(false)}
-                className="w-9 h-9 p-0 rounded-full bg-white/15 hover:bg-white/30 border-white/30"
-                aria-label="Chiudi modale"
-              >
-                <X className="w-4 h-4 text-white" />
-              </Spatial3DButton>
             </div>
 
             {/* Scrollable Modal Content */}

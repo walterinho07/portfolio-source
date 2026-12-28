@@ -524,7 +524,7 @@ export function DeconstructingTerminal() {
                     <span>{apiSimulating ? "Esecuzione test..." : "Testa API Ping / Health"}</span>
                   </button>
                   {apiResponse && (
-                    <p className="mt-2 text-[11px] font-mono text-emerald-400 text-center animate-fade-in">
+                    <p className="mt-2 text-[11px] font-mono text-emerald-400 text-center">
                       {apiResponse}
                     </p>
                   )}
