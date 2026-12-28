@@ -1,5 +1,4 @@
-import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, useRouter, Link, Outlet, HeadContent, Scripts, createFileRoute, createRouter } from "@tanstack/react-router";
+import { createRootRoute, useRouter, Link, Outlet, HeadContent, Scripts, createFileRoute, createRouter } from "@tanstack/react-router";
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 import { Toaster as Toaster$1, toast } from "sonner";
 import * as React from "react";
@@ -10,7 +9,7 @@ import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-const appCss = "/assets/styles-ncbIv4M5.css";
+const appCss = "/assets/styles-DzLLtPHj.css";
 const Toaster = ({ ...props }) => {
   return /* @__PURE__ */ jsx(
     Toaster$1,
@@ -72,7 +71,7 @@ function ErrorComponent({ error, reset }) {
     ] })
   ] }) });
 }
-const Route$1 = createRootRouteWithContext()({
+const Route$1 = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -122,8 +121,7 @@ function RootShell({ children }) {
   ] });
 }
 function RootComponent() {
-  const { queryClient } = Route$1.useRouteContext();
-  return /* @__PURE__ */ jsxs(QueryClientProvider, { client: queryClient, children: [
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
     /* @__PURE__ */ jsx(Outlet, {}),
     /* @__PURE__ */ jsx(Toaster, {})
   ] });
@@ -1241,10 +1239,8 @@ const rootRouteChildren = {
 };
 const routeTree = Route$1._addFileChildren(rootRouteChildren)._addFileTypes();
 const getRouter = () => {
-  const queryClient = new QueryClient();
   const router = createRouter({
     routeTree,
-    context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0
   });
