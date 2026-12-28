@@ -9,7 +9,7 @@ import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-const appCss = "/assets/styles-DvGGnmYL.css";
+const appCss = "/assets/styles-xm_raNZM.css";
 const Toaster = ({ ...props }) => {
   return /* @__PURE__ */ jsx(
     Toaster$1,
@@ -265,8 +265,10 @@ const blueprints = {
         protocol: "HTTPS / JSON",
         responsibility: "Stato locale, validazione form, UX mobile-first",
         icon: Layers,
-        compactY: "72px",
+        compactY: "136px",
         compactScale: "0",
+        compactOpacity: "1",
+        calloutStart: "0.12",
         zIndexClass: "z-40"
       },
       {
@@ -277,8 +279,10 @@ const blueprints = {
         protocol: "REST + Bearer Auth",
         responsibility: "Routing, DTO mapping, Spring Security filter chain",
         icon: Server,
-        compactY: "-18px",
-        compactScale: "0.03",
+        compactY: "20px",
+        compactScale: "0.04",
+        compactOpacity: "0.75",
+        calloutStart: "0.28",
         zIndexClass: "z-30"
       },
       {
@@ -289,8 +293,10 @@ const blueprints = {
         protocol: "ACID Transactions",
         responsibility: "Orchestrazione dominio, lock prenotazioni, notifiche",
         icon: Cpu,
-        compactY: "-108px",
-        compactScale: "0.06",
+        compactY: "-96px",
+        compactScale: "0.08",
+        compactOpacity: "0.52",
+        calloutStart: "0.44",
         zIndexClass: "z-20"
       },
       {
@@ -301,8 +307,10 @@ const blueprints = {
         protocol: "JDBC / Pool",
         responsibility: "Integrità referenziale, query ottimizzate, logging",
         icon: Database,
-        compactY: "-198px",
-        compactScale: "0.09",
+        compactY: "-212px",
+        compactScale: "0.12",
+        compactOpacity: "0.32",
+        calloutStart: "0.60",
         zIndexClass: "z-10"
       }
     ]
@@ -321,8 +329,10 @@ const blueprints = {
         protocol: "Scene Graph 60FPS",
         responsibility: "Rendering mappe, ispezione nodi, zero browser overhead",
         icon: Monitor,
-        compactY: "72px",
+        compactY: "136px",
         compactScale: "0",
+        compactOpacity: "1",
+        calloutStart: "0.12",
         zIndexClass: "z-40"
       },
       {
@@ -333,8 +343,10 @@ const blueprints = {
         protocol: "Async Workers",
         responsibility: "Fetch concorrente, rate-limit, gestione timeout",
         icon: Radar,
-        compactY: "-18px",
-        compactScale: "0.03",
+        compactY: "20px",
+        compactScale: "0.04",
+        compactOpacity: "0.75",
+        calloutStart: "0.28",
         zIndexClass: "z-30"
       },
       {
@@ -345,8 +357,10 @@ const blueprints = {
         protocol: "In-Memory Pipeline",
         responsibility: "Normalizzazione coordinate, scoring e aggregazione",
         icon: Workflow,
-        compactY: "-108px",
-        compactScale: "0.06",
+        compactY: "-96px",
+        compactScale: "0.08",
+        compactOpacity: "0.52",
+        calloutStart: "0.44",
         zIndexClass: "z-20"
       },
       {
@@ -357,8 +371,10 @@ const blueprints = {
         protocol: "Local I/O",
         responsibility: "Persistenza locale veloce, snapshot sessioni, export",
         icon: HardDrive,
-        compactY: "-198px",
-        compactScale: "0.09",
+        compactY: "-212px",
+        compactScale: "0.12",
+        compactOpacity: "0.32",
+        calloutStart: "0.60",
         zIndexClass: "z-10"
       }
     ]
@@ -368,6 +384,7 @@ function ArchitectureExplodedView() {
   const [activeProject, setActiveProject] = useState("afterglow");
   const trackRef = useRef(null);
   const stageRef = useRef(null);
+  const phaseLabelRef = useRef(null);
   useEffect(() => {
     const track = trackRef.current;
     const stage = stageRef.current;
@@ -377,21 +394,32 @@ function ArchitectureExplodedView() {
     let isVisible = false;
     let listening = false;
     let rafId = 0;
+    const setPhaseText = (p) => {
+      const el = phaseLabelRef.current;
+      if (!el) return;
+      const pct = Math.round(p * 100);
+      const label = p < 0.15 ? "Compatto" : p < 0.85 ? "Esploso" : "Ispezione";
+      el.textContent = `${label} · ${pct}%`;
+    };
     const updateProgress = () => {
       rafId = 0;
       if (!desktopMq.matches || reducedMotionMq.matches) {
         stage.style.setProperty("--scroll-progress", "1");
+        setPhaseText(1);
         return;
       }
       const rect = track.getBoundingClientRect();
-      const scrollableDistance = track.offsetHeight - window.innerHeight;
+      const stickyTop = 64;
+      const scrollableDistance = track.offsetHeight - stage.offsetHeight;
       if (scrollableDistance <= 0) {
         stage.style.setProperty("--scroll-progress", "1");
+        setPhaseText(1);
         return;
       }
-      const raw = -rect.top / scrollableDistance;
+      const raw = (stickyTop - rect.top) / scrollableDistance;
       const clamped = Math.max(0, Math.min(1, raw));
       stage.style.setProperty("--scroll-progress", clamped.toFixed(4));
+      setPhaseText(clamped);
     };
     const onScroll = () => {
       if (!rafId) {
@@ -416,7 +444,7 @@ function ArchitectureExplodedView() {
         isVisible = entry.isIntersecting;
         syncScrollListener();
       },
-      { rootMargin: "120px 0px 120px 0px" }
+      { rootMargin: "200px 0px 200px 0px" }
     );
     observer.observe(track);
     desktopMq.addEventListener("change", syncScrollListener);
@@ -440,21 +468,21 @@ function ArchitectureExplodedView() {
     "section",
     {
       id: "architecture",
-      className: "relative px-4 sm:px-6 py-20 sm:py-24 md:py-0 border-t border-border scroll-mt-24",
+      className: "relative px-4 sm:px-6 py-20 sm:py-24 md:py-0 border-t border-border scroll-mt-16",
       children: /* @__PURE__ */ jsx("div", { ref: trackRef, className: "exploded-track mx-auto max-w-6xl", children: /* @__PURE__ */ jsxs(
         "div",
         {
           ref: stageRef,
-          className: "exploded-stage md:py-16",
+          className: "exploded-stage md:py-8",
           style: { "--scroll-progress": 0 },
           children: [
-            /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10", children: [
+            /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 md:mb-8", children: [
               /* @__PURE__ */ jsxs("div", { children: [
-                /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-accent mb-2", children: "02 / Architettura Exploded View" }),
-                /* @__PURE__ */ jsx("h2", { className: "text-3xl sm:text-4xl font-semibold tracking-tight text-foreground", children: "Come si scompone il sistema." }),
-                /* @__PURE__ */ jsx("p", { className: "mt-2 text-muted-foreground max-w-[65ch] text-sm sm:text-base leading-relaxed", children: current.subtitle })
+                /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-accent mb-1.5", children: "02 / Architettura Exploded View" }),
+                /* @__PURE__ */ jsx("h2", { className: "text-2xl sm:text-4xl font-semibold tracking-tight text-foreground", children: "Come si scompone il sistema." }),
+                /* @__PURE__ */ jsx("p", { className: "mt-1.5 text-muted-foreground max-w-[65ch] text-sm leading-relaxed", children: current.subtitle })
               ] }),
-              /* @__PURE__ */ jsxs("div", { className: "flex flex-col items-start md:items-end gap-3 shrink-0", children: [
+              /* @__PURE__ */ jsxs("div", { className: "flex flex-col items-start md:items-end gap-2.5 shrink-0", children: [
                 /* @__PURE__ */ jsx(
                   "div",
                   {
@@ -480,12 +508,12 @@ function ArchitectureExplodedView() {
                   }
                 ),
                 /* @__PURE__ */ jsxs("div", { className: "hidden md:flex items-center gap-3 text-[11px] font-mono text-muted-foreground", children: [
-                  /* @__PURE__ */ jsx("span", { children: "Scorri per espandere i 4 layer" }),
+                  /* @__PURE__ */ jsx("span", { ref: phaseLabelRef, children: "Compatto · 0%" }),
                   /* @__PURE__ */ jsx("div", { className: "w-28 h-1 rounded-full bg-card border border-border overflow-hidden", children: /* @__PURE__ */ jsx("div", { className: "exploded-progress-fill h-full w-full bg-accent" }) })
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ jsx("div", { className: "exploded-perspective", children: /* @__PURE__ */ jsx("div", { className: "flex flex-col gap-3", children: current.layers.map((layer, idx) => {
+            /* @__PURE__ */ jsx("div", { className: "exploded-perspective", children: /* @__PURE__ */ jsx("div", { className: "flex flex-col gap-2", children: current.layers.map((layer, idx) => {
               const Icon = layer.icon;
               const isLast = idx === current.layers.length - 1;
               return /* @__PURE__ */ jsxs(
@@ -499,22 +527,24 @@ function ArchitectureExplodedView() {
                         className: "exploded-layer grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-stretch",
                         style: {
                           "--layer-compact-y": layer.compactY,
-                          "--layer-compact-scale": layer.compactScale
+                          "--layer-compact-scale": layer.compactScale,
+                          "--layer-compact-opacity": layer.compactOpacity,
+                          "--layer-callout-start": layer.calloutStart
                         },
                         children: [
-                          /* @__PURE__ */ jsxs("article", { className: "md:col-span-8 rounded-lg bg-card border border-border hover:border-border-hover transition-colors p-5 flex items-start gap-4", children: [
-                            /* @__PURE__ */ jsx("div", { className: "w-10 h-10 rounded-md bg-background border border-border flex items-center justify-center text-accent shrink-0", children: /* @__PURE__ */ jsx(Icon, { className: "w-5 h-5" }) }),
+                          /* @__PURE__ */ jsxs("article", { className: "md:col-span-8 rounded-lg bg-card border border-border hover:border-border-hover transition-colors p-4 sm:p-5 flex items-start gap-3.5", children: [
+                            /* @__PURE__ */ jsx("div", { className: "w-9 h-9 rounded-md bg-background border border-border flex items-center justify-center text-accent shrink-0", children: /* @__PURE__ */ jsx(Icon, { className: "w-4 h-4" }) }),
                             /* @__PURE__ */ jsxs("div", { className: "min-w-0 flex-1", children: [
                               /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center gap-2 mb-1", children: [
                                 /* @__PURE__ */ jsx("span", { className: "font-mono text-xs text-accent font-medium", children: layer.code }),
-                                /* @__PURE__ */ jsx("h3", { className: "text-base sm:text-lg font-semibold text-foreground tracking-tight", children: layer.name }),
+                                /* @__PURE__ */ jsx("h3", { className: "text-sm sm:text-base font-semibold text-foreground tracking-tight", children: layer.name }),
                                 /* @__PURE__ */ jsx("span", { className: "font-mono text-[11px] px-2 py-0.5 rounded-md bg-background border border-border text-muted-foreground md:ml-auto", children: layer.tech })
                               ] }),
                               /* @__PURE__ */ jsx("p", { className: "text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-[65ch]", children: layer.summary })
                             ] })
                           ] }),
                           /* @__PURE__ */ jsxs("div", { className: "exploded-callout md:col-span-4 rounded-lg bg-background border border-border p-4 flex flex-col justify-center", children: [
-                            /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2 mb-1.5 font-mono text-[11px]", children: [
+                            /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2 mb-1 font-mono text-[11px]", children: [
                               /* @__PURE__ */ jsx("span", { className: "text-muted-foreground uppercase tracking-wider", children: "Canale" }),
                               /* @__PURE__ */ jsx("span", { className: "text-foreground", children: layer.protocol })
                             ] }),
@@ -527,7 +557,7 @@ function ArchitectureExplodedView() {
                       "div",
                       {
                         "aria-hidden": "true",
-                        className: "exploded-connector flex items-center pl-9 py-1 text-muted-foreground",
+                        className: "exploded-connector flex items-center pl-8 py-0.5 text-muted-foreground",
                         children: /* @__PURE__ */ jsx(ArrowDown, { className: "w-3.5 h-3.5 text-accent/70" })
                       }
                     )

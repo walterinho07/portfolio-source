@@ -98,7 +98,7 @@
     color: var(--color-foreground);
     font-family: var(--font-display);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   html {
@@ -124,7 +124,7 @@
 
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .exploded-track {
-    min-height: 220vh;
+    min-height: 240vh;
   }
 
   .exploded-stage {
@@ -137,31 +137,31 @@
   }
 
   .exploded-perspective {
-    perspective: 1100px;
+    perspective: 1200px;
   }
 
   .exploded-layer {
-    --inv: calc(1 - clamp(0, var(--scroll-progress, 0), 1));
-    transform: translate3d(
-        0,
-        calc(var(--inv) * var(--layer-compact-y, 0px)),
-        0
-      )
-      rotateX(calc(var(--inv) * 14deg))
+    --p: var(--scroll-progress, 0);
+    --inv: calc(1 - var(--p));
+    transform: translate3d(0, calc(var(--inv) * var(--layer-compact-y, 0px)), 0)
+      rotateX(calc(var(--inv) * 24deg))
+      rotateZ(calc(var(--inv) * -2.5deg))
       scale(calc(1 - var(--inv) * var(--layer-compact-scale, 0)));
-    transform-origin: center top;
-    will-change: transform;
+    opacity: calc(var(--layer-compact-opacity, 1) + (1 - var(--layer-compact-opacity, 1)) * var(--p));
+    transform-origin: center center;
+    will-change: transform, opacity;
   }
 
   .exploded-callout {
-    --callout-p: clamp(0, calc((var(--scroll-progress, 0) - 0.3) / 0.5), 1);
+    --callout-start: var(--layer-callout-start, 0.25);
+    --callout-p: clamp(0, calc((var(--scroll-progress, 0) - var(--callout-start)) / 0.3), 1);
     opacity: var(--callout-p);
-    transform: translate3d(calc((1 - var(--callout-p)) * 16px), 0, 0);
+    transform: translate3d(calc((1 - var(--callout-p)) * 24px), 0, 0);
     will-change: transform, opacity;
   }
 
   .exploded-connector {
-    --conn-p: clamp(0, calc((var(--scroll-progress, 0) - 0.18) / 0.42), 1);
+    --conn-p: clamp(0, calc((var(--scroll-progress, 0) - 0.15) / 0.45), 1);
     opacity: var(--conn-p);
     transform: scaleY(var(--conn-p));
     transform-origin: top center;
@@ -169,7 +169,7 @@
   }
 
   .exploded-progress-fill {
-    transform: scaleX(clamp(0.04, var(--scroll-progress, 0), 1));
+    transform: scaleX(clamp(0.03, var(--scroll-progress, 0), 1));
     will-change: transform;
   }
 }
