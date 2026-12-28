@@ -327,37 +327,32 @@ export function Interactive3DHeroCore() {
   };
 
   return (
-    <div className="relative w-full max-w-lg mx-auto rounded-3xl apple-card border border-white/20 p-4 sm:p-6 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden group">
-      {/* Specular Ambient Glow */}
-      <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-sky-500/20 via-indigo-500/10 to-emerald-500/15 blur-2xl opacity-60 pointer-events-none" />
-
+    <div className="relative w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-4 sm:p-5 overflow-hidden">
       {/* Top Telemetry Header */}
-      <div className="relative z-10 flex items-center justify-between gap-2 pb-3 mb-2 border-b border-white/10 text-xs font-mono select-none">
+      <div className="relative z-10 flex items-center justify-between gap-2 pb-3 mb-2 border-b border-border text-xs font-mono select-none">
         <div className="flex items-center gap-2">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-400" />
-          </span>
-          <span className="text-white font-semibold">WebGL 3D Core</span>
-          <span className="text-zinc-600">·</span>
-          <span className="text-sky-300 hidden sm:inline">Three.js Engine</span>
+          <span className="inline-flex rounded-full h-2 w-2 bg-accent" aria-hidden="true" />
+          <span className="text-foreground font-medium">WebGL 3D Core</span>
+          <span className="text-muted-foreground">·</span>
+          <span className="text-muted-foreground hidden sm:inline">Three.js</span>
         </div>
 
-        <div className="flex items-center gap-1.5 text-[11px] text-zinc-400">
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <span
-            className={`px-2 py-0.5 rounded-full border transition-all ${
+            className={`px-2 py-0.5 rounded-md border transition-colors ${
               isInteracting
-                ? "bg-sky-500/20 text-sky-300 border-sky-400/40"
-                : "bg-white/5 border-white/10 text-zinc-400"
+                ? "bg-accent/15 text-accent border-accent/40"
+                : "bg-background border-border text-muted-foreground"
             }`}
           >
-            {isInteracting ? "Interazione 3D" : "Trascina per ruotare"}
+            {isInteracting ? "Interazione attiva" : "Trascina per ruotare"}
           </span>
           <button
             type="button"
             onClick={resetRotation}
             title="Ripristina rotazione"
-            className="p-1 rounded-md hover:bg-white/10 text-zinc-400 hover:text-white transition cursor-pointer"
+            aria-label="Ripristina rotazione"
+            className="p-1.5 rounded-md border border-transparent hover:border-border hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
@@ -367,67 +362,66 @@ export function Interactive3DHeroCore() {
       {/* WebGL Canvas Interactive Viewport */}
       <div
         ref={mountRef}
-        className="relative w-full aspect-square max-h-[340px] sm:max-h-[380px] cursor-grab active:cursor-grabbing select-none flex items-center justify-center overflow-hidden"
+        className="relative w-full aspect-square max-h-[340px] sm:max-h-[380px] cursor-grab active:cursor-grabbing select-none flex items-center justify-center overflow-hidden bg-background/60 rounded-md border border-border"
       >
         <canvas ref={canvasRef} className="w-full h-full block" />
 
-        {/* Subtle Watermark Overlay */}
-        <div className="absolute bottom-2 left-3 pointer-events-none text-[10px] font-mono text-zinc-600">
-          3D Specular Canvas · Realtime 60FPS
+        <div className="absolute bottom-2 left-3 pointer-events-none text-[11px] font-mono text-muted-foreground">
+          Interactive WebGL · Desktop Only
         </div>
       </div>
 
-      {/* Interactive Controls Pill Bar */}
-      <div className="relative z-10 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+      {/* Interactive Controls Bar */}
+      <div className="relative z-10 pt-3 mt-2 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
         {/* Geometry Selector */}
-        <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
+        <div className="flex items-center gap-1 bg-background p-1 rounded-md border border-border">
           <button
             type="button"
             onClick={() => setShape("knot")}
-            className={`px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
+            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               shape === "knot"
-                ? "bg-white/20 text-white font-medium shadow-sm"
-                : "text-zinc-400 hover:text-white"
+                ? "bg-surface-hover text-foreground font-medium border border-border-hover"
+                : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
-            <Rotate3d className="w-3 h-3 text-sky-400" />
+            <Rotate3d className="w-3 h-3 text-accent" />
             <span>Knot</span>
           </button>
           <button
             type="button"
             onClick={() => setShape("sphere")}
-            className={`px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
+            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               shape === "sphere"
-                ? "bg-white/20 text-white font-medium shadow-sm"
-                : "text-zinc-400 hover:text-white"
+                ? "bg-surface-hover text-foreground font-medium border border-border-hover"
+                : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
-            <Sparkles className="w-3 h-3 text-emerald-400" />
+            <Sparkles className="w-3 h-3 text-success" />
             <span>Sfera</span>
           </button>
           <button
             type="button"
             onClick={() => setShape("torus")}
-            className={`px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
+            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               shape === "torus"
-                ? "bg-white/20 text-white font-medium shadow-sm"
-                : "text-zinc-400 hover:text-white"
+                ? "bg-surface-hover text-foreground font-medium border border-border-hover"
+                : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
-            <Box className="w-3 h-3 text-indigo-400" />
+            <Box className="w-3 h-3 text-foreground" />
             <span>Torus</span>
           </button>
         </div>
 
         {/* Shading Material Selector */}
-        <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
+        <div className="flex items-center gap-1 bg-background p-1 rounded-md border border-border">
           <button
             type="button"
             onClick={() => setMode("metal")}
-            className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
+            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               mode === "metal"
-                ? "bg-white/20 text-white font-medium shadow-sm"
-                : "text-zinc-400 hover:text-white"
+                ? "bg-surface-hover text-foreground font-medium border border-border-hover"
+                : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
             Titanio
@@ -435,10 +429,10 @@ export function Interactive3DHeroCore() {
           <button
             type="button"
             onClick={() => setMode("emerald")}
-            className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
+            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               mode === "emerald"
-                ? "bg-emerald-500/30 text-emerald-300 font-medium shadow-sm"
-                : "text-zinc-400 hover:text-white"
+                ? "bg-success/15 text-success font-medium border border-success/30"
+                : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
             Smeraldo
@@ -446,10 +440,10 @@ export function Interactive3DHeroCore() {
           <button
             type="button"
             onClick={() => setMode("wireframe")}
-            className={`px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1 ${
+            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               mode === "wireframe"
-                ? "bg-sky-500/30 text-sky-300 font-medium shadow-sm"
-                : "text-zinc-400 hover:text-white"
+                ? "bg-accent/15 text-accent font-medium border border-accent/30"
+                : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
             <Eye className="w-3 h-3" />

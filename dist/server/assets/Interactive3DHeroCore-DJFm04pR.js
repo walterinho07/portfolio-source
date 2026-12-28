@@ -254,24 +254,20 @@ function Interactive3DHeroCore() {
   const resetRotation = () => {
     stateRef.current.targetRotation = { x: 0.2, y: 0.4 };
   };
-  return /* @__PURE__ */ jsxs("div", { className: "relative w-full max-w-lg mx-auto rounded-3xl apple-card border border-white/20 p-4 sm:p-6 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden group", children: [
-    /* @__PURE__ */ jsx("div", { className: "absolute -inset-1 rounded-3xl bg-gradient-to-tr from-sky-500/20 via-indigo-500/10 to-emerald-500/15 blur-2xl opacity-60 pointer-events-none" }),
-    /* @__PURE__ */ jsxs("div", { className: "relative z-10 flex items-center justify-between gap-2 pb-3 mb-2 border-b border-white/10 text-xs font-mono select-none", children: [
+  return /* @__PURE__ */ jsxs("div", { className: "relative w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-4 sm:p-5 overflow-hidden", children: [
+    /* @__PURE__ */ jsxs("div", { className: "relative z-10 flex items-center justify-between gap-2 pb-3 mb-2 border-b border-border text-xs font-mono select-none", children: [
       /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
-        /* @__PURE__ */ jsxs("span", { className: "relative flex h-2 w-2", children: [
-          /* @__PURE__ */ jsx("span", { className: "animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" }),
-          /* @__PURE__ */ jsx("span", { className: "relative inline-flex rounded-full h-2 w-2 bg-sky-400" })
-        ] }),
-        /* @__PURE__ */ jsx("span", { className: "text-white font-semibold", children: "WebGL 3D Core" }),
-        /* @__PURE__ */ jsx("span", { className: "text-zinc-600", children: "·" }),
-        /* @__PURE__ */ jsx("span", { className: "text-sky-300 hidden sm:inline", children: "Three.js Engine" })
+        /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-full h-2 w-2 bg-accent", "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx("span", { className: "text-foreground font-medium", children: "WebGL 3D Core" }),
+        /* @__PURE__ */ jsx("span", { className: "text-muted-foreground", children: "·" }),
+        /* @__PURE__ */ jsx("span", { className: "text-muted-foreground hidden sm:inline", children: "Three.js" })
       ] }),
-      /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1.5 text-[11px] text-zinc-400", children: [
+      /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1.5 text-xs text-muted-foreground", children: [
         /* @__PURE__ */ jsx(
           "span",
           {
-            className: `px-2 py-0.5 rounded-full border transition-all ${isInteracting ? "bg-sky-500/20 text-sky-300 border-sky-400/40" : "bg-white/5 border-white/10 text-zinc-400"}`,
-            children: isInteracting ? "Interazione 3D" : "Trascina per ruotare"
+            className: `px-2 py-0.5 rounded-md border transition-colors ${isInteracting ? "bg-accent/15 text-accent border-accent/40" : "bg-background border-border text-muted-foreground"}`,
+            children: isInteracting ? "Interazione attiva" : "Trascina per ruotare"
           }
         ),
         /* @__PURE__ */ jsx(
@@ -280,7 +276,8 @@ function Interactive3DHeroCore() {
             type: "button",
             onClick: resetRotation,
             title: "Ripristina rotazione",
-            className: "p-1 rounded-md hover:bg-white/10 text-zinc-400 hover:text-white transition cursor-pointer",
+            "aria-label": "Ripristina rotazione",
+            className: "p-1.5 rounded-md border border-transparent hover:border-border hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             children: /* @__PURE__ */ jsx(RefreshCw, { className: "w-3.5 h-3.5" })
           }
         )
@@ -290,23 +287,23 @@ function Interactive3DHeroCore() {
       "div",
       {
         ref: mountRef,
-        className: "relative w-full aspect-square max-h-[340px] sm:max-h-[380px] cursor-grab active:cursor-grabbing select-none flex items-center justify-center overflow-hidden",
+        className: "relative w-full aspect-square max-h-[340px] sm:max-h-[380px] cursor-grab active:cursor-grabbing select-none flex items-center justify-center overflow-hidden bg-background/60 rounded-md border border-border",
         children: [
           /* @__PURE__ */ jsx("canvas", { ref: canvasRef, className: "w-full h-full block" }),
-          /* @__PURE__ */ jsx("div", { className: "absolute bottom-2 left-3 pointer-events-none text-[10px] font-mono text-zinc-600", children: "3D Specular Canvas · Realtime 60FPS" })
+          /* @__PURE__ */ jsx("div", { className: "absolute bottom-2 left-3 pointer-events-none text-[11px] font-mono text-muted-foreground", children: "Interactive WebGL · Desktop Only" })
         ]
       }
     ),
-    /* @__PURE__ */ jsxs("div", { className: "relative z-10 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono", children: [
-      /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10", children: [
+    /* @__PURE__ */ jsxs("div", { className: "relative z-10 pt-3 mt-2 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono", children: [
+      /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1 bg-background p-1 rounded-md border border-border", children: [
         /* @__PURE__ */ jsxs(
           "button",
           {
             type: "button",
             onClick: () => setShape("knot"),
-            className: `px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${shape === "knot" ? "bg-white/20 text-white font-medium shadow-sm" : "text-zinc-400 hover:text-white"}`,
+            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "knot" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
             children: [
-              /* @__PURE__ */ jsx(Rotate3d, { className: "w-3 h-3 text-sky-400" }),
+              /* @__PURE__ */ jsx(Rotate3d, { className: "w-3 h-3 text-accent" }),
               /* @__PURE__ */ jsx("span", { children: "Knot" })
             ]
           }
@@ -316,9 +313,9 @@ function Interactive3DHeroCore() {
           {
             type: "button",
             onClick: () => setShape("sphere"),
-            className: `px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${shape === "sphere" ? "bg-white/20 text-white font-medium shadow-sm" : "text-zinc-400 hover:text-white"}`,
+            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "sphere" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
             children: [
-              /* @__PURE__ */ jsx(Sparkles, { className: "w-3 h-3 text-emerald-400" }),
+              /* @__PURE__ */ jsx(Sparkles, { className: "w-3 h-3 text-success" }),
               /* @__PURE__ */ jsx("span", { children: "Sfera" })
             ]
           }
@@ -328,21 +325,21 @@ function Interactive3DHeroCore() {
           {
             type: "button",
             onClick: () => setShape("torus"),
-            className: `px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${shape === "torus" ? "bg-white/20 text-white font-medium shadow-sm" : "text-zinc-400 hover:text-white"}`,
+            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "torus" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
             children: [
-              /* @__PURE__ */ jsx(Box, { className: "w-3 h-3 text-indigo-400" }),
+              /* @__PURE__ */ jsx(Box, { className: "w-3 h-3 text-foreground" }),
               /* @__PURE__ */ jsx("span", { children: "Torus" })
             ]
           }
         )
       ] }),
-      /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10", children: [
+      /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1 bg-background p-1 rounded-md border border-border", children: [
         /* @__PURE__ */ jsx(
           "button",
           {
             type: "button",
             onClick: () => setMode("metal"),
-            className: `px-2.5 py-1 rounded-lg transition cursor-pointer ${mode === "metal" ? "bg-white/20 text-white font-medium shadow-sm" : "text-zinc-400 hover:text-white"}`,
+            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "metal" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
             children: "Titanio"
           }
         ),
@@ -351,7 +348,7 @@ function Interactive3DHeroCore() {
           {
             type: "button",
             onClick: () => setMode("emerald"),
-            className: `px-2.5 py-1 rounded-lg transition cursor-pointer ${mode === "emerald" ? "bg-emerald-500/30 text-emerald-300 font-medium shadow-sm" : "text-zinc-400 hover:text-white"}`,
+            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "emerald" ? "bg-success/15 text-success font-medium border border-success/30" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
             children: "Smeraldo"
           }
         ),
@@ -360,7 +357,7 @@ function Interactive3DHeroCore() {
           {
             type: "button",
             onClick: () => setMode("wireframe"),
-            className: `px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1 ${mode === "wireframe" ? "bg-sky-500/30 text-sky-300 font-medium shadow-sm" : "text-zinc-400 hover:text-white"}`,
+            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "wireframe" ? "bg-accent/15 text-accent font-medium border border-accent/30" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
             children: [
               /* @__PURE__ */ jsx(Eye, { className: "w-3 h-3" }),
               /* @__PURE__ */ jsx("span", { children: "Mesh" })

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import {
   ArrowRight,
   Mail,
@@ -20,9 +20,9 @@ import {
   Check,
   Menu,
   X,
-  Layers,
-  Sparkles,
+  Terminal,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -33,10 +33,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { AntigravityBackground } from "@/components/ui/AntigravityBackground";
-import { DeconstructingTerminal } from "@/components/ui/DeconstructingTerminal";
 import { BentoAbout } from "@/components/ui/BentoAbout";
-import { Spatial3DButton } from "@/components/ui/Spatial3DButton";
 import Faq from "@/components/ui/Faq";
 
 const Interactive3DHeroCore = lazy(() => import("@/components/ui/Interactive3DHeroCore"));
@@ -173,12 +170,11 @@ const services = [
 ];
 
 /* =========================================================================
-   1. NAVIGATION BAR (Full-Width Sticky Header with Reading Progress Bar)
+   1. NAVIGATION BAR (Minimal Sticky Header)
    ========================================================================= */
 const navLinks = [
-  { href: "#architecture", label: "Architettura" },
-  { href: "#about", label: "About" },
   { href: "#projects", label: "Progetti" },
+  { href: "#about", label: "About" },
   { href: "#services", label: "Servizi" },
   { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contatti" },
@@ -186,30 +182,22 @@ const navLinks = [
 
 function Nav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState("Home");
-  const [navTilt, setNavTilt] = useState({ x: 0, y: 0 });
+  const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
+    const sections = ["contact", "faq", "services", "about", "projects"];
     const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        setScrollProgress((window.scrollY / totalHeight) * 100);
-      }
-
-      // Detect active section
-      const sections = ["contact", "faq", "services", "projects", "about", "architecture", "top"];
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 160) {
-            const found = navLinks.find((l) => l.href === `#${id}`);
-            setActiveSection(found ? found.label : "Home");
-            break;
+          if (rect.top <= 140) {
+            setActiveSection(`#${id}`);
+            return;
           }
         }
       }
+      setActiveSection("");
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -217,140 +205,77 @@ function Nav() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const percentage = clickX / rect.width;
-    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({
-      top: percentage * totalHeight,
-      behavior: "smooth",
-    });
-  };
-
-  const handleNavMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (typeof window === "undefined" || window.innerWidth < 1024) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    setNavTilt({
-      x: (y / (rect.height / 2)) * -3.5,
-      y: (x / (rect.width / 2)) * 3.5,
-    });
-  };
-
-  const handleNavMouseLeave = () => {
-    setNavTilt({ x: 0, y: 0 });
-  };
-
   return (
-    <header className="sticky top-0 inset-x-0 z-50 w-full pt-2 sm:pt-4 pb-2 px-3 sm:px-6 pointer-events-none select-none">
-      <div
-        onMouseMove={handleNavMouseMove}
-        onMouseLeave={handleNavMouseLeave}
-        style={{
-          transform: `perspective(1000px) rotateX(${navTilt.x}deg) rotateY(${navTilt.y}deg)`,
-          transformStyle: "preserve-3d",
-        }}
-        className="pointer-events-auto mx-auto max-w-5xl rounded-full spatial-dock px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between transition-transform duration-200 relative overflow-hidden"
-      >
-        {/* Interactive Scroll Reading Progress Bar with Glowing Mercury Orb Head */}
-        <div
-          onClick={handleTrackClick}
-          title="Clicca per scorrere rapidamente"
-          className="absolute bottom-0 inset-x-0 h-[2.5px] bg-white/[0.05] cursor-pointer group/track z-30"
+    <header className="sticky top-0 inset-x-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a
+          href="#top"
+          className="flex items-center gap-2.5 font-mono text-sm tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-1 py-1"
         >
-          <div
-            className="relative h-full bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 transition-all duration-150 ease-out group-hover/track:brightness-125"
-            style={{ width: `${scrollProgress}%` }}
-          >
-            {/* Glowing Mercury Orb Head */}
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3 h-3 rounded-full bg-white animate-progress-orb shadow-[0_0_10px_#38bdf8,0_0_20px_#818cf8]" />
-          </div>
-        </div>
-
-        <a href="#top" className="flex items-center gap-2.5 font-mono text-sm tracking-tight group">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
-          </span>
-          <span className="font-bold text-white tracking-wide group-hover:text-zinc-300 transition">
-            Walter Fida
-          </span>
-          <span className="text-zinc-500 font-mono text-xs hidden sm:inline">&lt;dev/&gt;</span>
+          <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
+          <span className="font-semibold">Walter Fida</span>
+          <span className="text-muted-foreground text-xs hidden sm:inline">&lt;dev/&gt;</span>
         </a>
 
-        {/* Dynamic Telemetry Status Capsule (Showing Current Section & Percentage) */}
-        <div className="hidden lg:flex items-center gap-2 px-3.5 py-1 rounded-full apple-glass border border-white/10 text-xs font-mono text-zinc-300 shadow-inner">
-          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
-          <span className="text-white font-medium">{activeSection}</span>
-          <span className="text-zinc-600">·</span>
-          <span className="text-sky-300 font-semibold">{Math.round(scrollProgress)}%</span>
-        </div>
-
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-7 text-xs lg:text-sm font-medium text-zinc-400">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`hover:text-white transition-colors py-1 relative group ${
-                activeSection === link.label ? "text-white font-semibold" : ""
-              }`}
-            >
-              {link.label}
-              <span
-                className={`absolute bottom-0 left-0 h-[1.5px] bg-white transition-all duration-300 ${
-                  activeSection === link.label ? "w-full bg-sky-400" : "w-0 group-hover:w-full"
+        <nav aria-label="Navigazione principale" className="hidden md:flex items-center gap-1">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`px-3 py-2 rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  isActive
+                    ? "text-foreground bg-surface-hover font-medium"
+                    : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"
                 }`}
-              />
-            </a>
-          ))}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* 3D CTA Button & Mobile Toggle */}
-        <div className="flex items-center gap-3">
-          <Spatial3DButton
-            href="#contact"
-            variant="primary"
-            size="sm"
-            className="text-xs font-semibold px-4 h-8"
-          >
-            Contattami
-          </Spatial3DButton>
+        {/* CTA & Mobile Menu Toggle */}
+        <div className="flex items-center gap-2">
+          <Button asChild size="sm">
+            <a href="#contact">Contattami</a>
+          </Button>
 
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-full text-zinc-400 hover:text-white bg-white/5 border border-white/10"
-            aria-label="Toggle menu"
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden inline-flex items-center justify-center h-11 w-11 rounded-md text-muted-foreground hover:text-foreground bg-card border border-border hover:border-border-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label={mobileMenuOpen ? "Chiudi menu" : "Apri menu"}
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden pointer-events-auto mx-auto max-w-sm mt-2 border border-white/15 bg-[#0c0c10]/95 backdrop-blur-3xl px-6 py-4 rounded-3xl shadow-2xl">
-          <div className="pb-3 mb-3 border-b border-white/10 flex items-center justify-between text-xs font-mono text-zinc-400">
-            <span>Sezione: {activeSection}</span>
-            <span className="text-sky-400 font-bold">{Math.round(scrollProgress)}%</span>
-          </div>
-          <nav className="flex flex-col gap-2 font-medium text-sm">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`px-3.5 py-2.5 rounded-xl transition ${
-                  activeSection === link.label
-                    ? "bg-white/15 text-white font-semibold"
-                    : "hover:bg-white/10 text-zinc-300 hover:text-white"
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
+        <div className="md:hidden border-t border-border bg-card px-4 py-3">
+          <nav aria-label="Navigazione mobile" className="flex flex-col gap-1">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`px-3 py-3 rounded-md text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-surface-hover text-foreground border border-border-hover"
+                      : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
         </div>
       )}
@@ -359,102 +284,143 @@ function Nav() {
 }
 
 /* =========================================================================
-   2. HERO SECTION
+   2. HERO SECTION (Desktop-Only Lazy 3D Core + Static Technical Fallback)
    ========================================================================= */
 function HeroCoreFallback() {
   return (
-    <div className="relative w-full max-w-lg mx-auto rounded-3xl apple-card border border-white/20 p-4 sm:p-6 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
-      <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/10 text-xs font-mono text-zinc-400">
+    <div className="w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-4 sm:p-5">
+      <div className="flex items-center justify-between pb-3 mb-2 border-b border-border text-xs font-mono text-muted-foreground">
         <span>WebGL 3D Core</span>
         <span>Caricamento...</span>
       </div>
-      <div className="w-full aspect-square max-h-[340px] sm:max-h-[380px] flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-sky-400 animate-spin" />
+      <div className="w-full aspect-square max-h-[340px] sm:max-h-[380px] flex items-center justify-center rounded-md bg-background/60 border border-border">
+        <Loader2 className="w-5 h-5 text-accent animate-spin" />
+      </div>
+    </div>
+  );
+}
+
+function HeroStaticFallback() {
+  return (
+    <div className="w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-5 font-mono text-xs">
+      <div className="flex items-center justify-between pb-3 mb-4 border-b border-border text-muted-foreground">
+        <span className="flex items-center gap-2 text-foreground font-medium">
+          <Terminal className="w-3.5 h-3.5 text-accent" />
+          stack.config
+        </span>
+        <span className="text-success">Ready</span>
+      </div>
+      <div className="space-y-2.5 text-muted-foreground">
+        <div className="flex items-center justify-between gap-4">
+          <span>backend</span>
+          <span className="text-foreground">Java 21 · Spring Boot 3</span>
+        </div>
+        <div className="flex items-center justify-between gap-4">
+          <span>frontend</span>
+          <span className="text-foreground">Angular · React · TypeScript</span>
+        </div>
+        <div className="flex items-center justify-between gap-4">
+          <span>desktop</span>
+          <span className="text-foreground">JavaFX Native · OSINT</span>
+        </div>
+        <div className="flex items-center justify-between gap-4">
+          <span>database</span>
+          <span className="text-foreground">PostgreSQL · SQL</span>
+        </div>
+      </div>
+      <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
+        <span>Clean Architecture</span>
+        <span className="text-accent">Calabria, IT · Remote</span>
       </div>
     </div>
   );
 }
 
 function Hero() {
-  const [mounted, setMounted] = useState(false);
+  const [enable3D, setEnable3D] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const desktopMq = window.matchMedia("(min-width: 1024px)");
+    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const update = () => {
+      setEnable3D(desktopMq.matches && !motionMq.matches);
+    };
+
+    update();
+    desktopMq.addEventListener("change", update);
+    motionMq.addEventListener("change", update);
+    return () => {
+      desktopMq.removeEventListener("change", update);
+      motionMq.removeEventListener("change", update);
+    };
   }, []);
 
   return (
     <section
       id="top"
-      className="relative pt-12 sm:pt-20 pb-20 px-4 sm:px-6 overflow-hidden scroll-mt-28"
+      className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 scroll-mt-24 bg-tech-dots"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Headline, Description & CTAs */}
-          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
-            {/* Apple Precision Status Capsule */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full apple-glass text-xs font-mono text-zinc-300 mb-6 border border-white/10 shadow-xl animate-float-slow">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Software & Full-Stack Developer</span>
-              <span className="text-zinc-600">·</span>
-              <span className="text-zinc-400">Calabria, IT</span>
+          <div className="lg:col-span-7 flex flex-col items-start text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-card border border-border text-xs font-mono text-muted-foreground mb-6">
+              <span className="w-2 h-2 rounded-full bg-success" aria-hidden="true" />
+              <span className="text-foreground">Software &amp; Full-Stack Developer</span>
+              <span>·</span>
+              <span>Calabria, IT</span>
             </div>
 
-            {/* Apple Style Monolithic Headline */}
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] max-w-3xl">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground leading-[1.08] max-w-2xl">
               Codice essenziale. <br />
-              <span className="text-gradient">Software che funziona.</span>
+              <span className="text-muted-foreground">Software che funziona.</span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="mt-6 text-base sm:text-xl text-zinc-400 max-w-2xl leading-relaxed">
+            <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-[65ch] leading-relaxed">
               Sviluppo web app ad alte prestazioni, backend robusti in{" "}
-              <span className="text-white font-medium">Java & Spring Boot</span> e applicativi
-              desktop nativi in <span className="text-white font-medium">JavaFX</span>.
+              <span className="text-foreground font-medium">Java &amp; Spring Boot</span> e
+              applicativi desktop nativi in{" "}
+              <span className="text-foreground font-medium">JavaFX</span>.
             </p>
 
-            {/* Minimal 3D Tactile CTAs */}
-            <div className="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start">
-              <Spatial3DButton href="#projects" variant="primary" size="lg" depth={14}>
-                Esplora i progetti <ArrowRight className="h-4 w-4" />
-              </Spatial3DButton>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <a href="#projects">
+                  Esplora i progetti <ArrowRight className="h-4 w-4" />
+                </a>
+              </Button>
 
-              <Spatial3DButton href="#contact" variant="outline" size="lg" depth={12}>
-                Parliamo del tuo progetto
-              </Spatial3DButton>
+              <Button asChild variant="outline" size="lg">
+                <a href="#contact">Parliamo del tuo progetto</a>
+              </Button>
             </div>
           </div>
 
-          {/* Right Column: Interactive 3D WebGL Core (Lazy Loaded Client-Side) */}
+          {/* Right Column: Desktop-Only Lazy WebGL 3D Core */}
           <div className="lg:col-span-5 w-full flex justify-center">
-            {mounted ? (
+            {enable3D ? (
               <Suspense fallback={<HeroCoreFallback />}>
                 <Interactive3DHeroCore />
               </Suspense>
             ) : (
-              <HeroCoreFallback />
+              <HeroStaticFallback />
             )}
           </div>
         </div>
 
         {/* Specifications Bar */}
-        <div className="mt-14 pt-8 border-t border-white/5 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-zinc-400">
+        <div className="mt-14 pt-6 border-t border-border flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-muted-foreground">
           <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-            100% Architettura Pulita
+            <span className="w-1.5 h-1.5 rounded-full bg-foreground/60" aria-hidden="true" />
+            Architettura Pulita
           </span>
-          <span className="text-zinc-700">|</span>
           <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
             Full-Stack + Desktop Native
           </span>
-          <span className="text-zinc-700">|</span>
           <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
-            WebGL 3D Core Interattivo
-          </span>
-          <span className="text-zinc-700">|</span>
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span className="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true" />
             Disponibilità Immediata
           </span>
         </div>
@@ -464,25 +430,9 @@ function Hero() {
 }
 
 /* =========================================================================
-   3. ARCHITECTURE SECTION (Deconstructing Terminal on Scroll)
+   3. PROJECTS SECTION (01 / PROGETTI)
    ========================================================================= */
-function ArchitectureSection() {
-  return (
-    <section
-      id="architecture"
-      className="relative px-4 sm:px-6 py-20 sm:py-28 border-t border-white/5 scroll-mt-28 overflow-visible"
-    >
-      <div className="mx-auto max-w-7xl w-full">
-        <DeconstructingTerminal />
-      </div>
-    </section>
-  );
-}
-
-/* =========================================================================
-   4. INDIVIDUAL SCROLL-REVEALED 3D PROJECT CARD
-   ========================================================================= */
-function ScrollProjectCard({
+function ProjectCard({
   project,
   index,
   total,
@@ -493,101 +443,29 @@ function ScrollProjectCard({
   total: number;
   onOpen: (p: Project) => void;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [rotate, setRotate] = useState({ x: 0, y: 0 });
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, opacity: 0 });
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      {
-        threshold: 0.15, // Only triggers when this specific card enters the viewport!
-        rootMargin: "0px 0px -40px 0px",
-      },
-    );
-
-    if (cardRef.current) {
-      observer.observe(cardRef.current);
-    }
-    return () => observer.disconnect();
-  }, []);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current || window.innerWidth < 1024) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotateX = ((y - centerY) / centerY) * -6;
-    const rotateY = ((x - centerX) / centerX) * 6;
-
-    setRotate({ x: rotateX, y: rotateY });
-    setSpotlight({
-      x: (x / rect.width) * 100,
-      y: (y / rect.height) * 100,
-      opacity: 0.18,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setRotate({ x: 0, y: 0 });
-    setSpotlight((prev) => ({ ...prev, opacity: 0 }));
-  };
-
   return (
-    <article
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform: `perspective(1000px) rotateX(${rotate.x}deg) rotateY(${rotate.y}deg)`,
-        transformStyle: "preserve-3d",
-      }}
-      className={`group relative rounded-3xl apple-card p-7 sm:p-8 transition-all duration-700 ease-out flex flex-col justify-between hover:border-white/40 shadow-2xl ${
-        isVisible
-          ? "opacity-100 translate-y-0 scale-100 blur-none"
-          : "opacity-0 translate-y-24 scale-[0.93] blur-sm"
-      }`}
-    >
-      {/* Specular Spotlight Follow */}
-      <div
-        className="pointer-events-none absolute -inset-px rounded-3xl transition-opacity duration-300 z-30 hidden lg:block"
-        style={{
-          opacity: spotlight.opacity,
-          background: `radial-gradient(circle 350px at ${spotlight.x}% ${spotlight.y}%, rgba(255, 255, 255, 0.3), transparent 70%)`,
-        }}
-      />
-
-      <div style={{ transform: "translateZ(18px)", transformStyle: "preserve-3d" }}>
+    <article className="group rounded-lg bg-card border border-border p-6 flex flex-col justify-between transition-colors hover:border-border-hover hover:bg-surface-hover">
+      <div>
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="font-mono text-xs text-sky-400 font-semibold tracking-wider">
-                [{`0${index + 1}`} / {`0${total}`}]
+            <div className="flex items-center gap-2 mb-1.5 font-mono text-xs">
+              <span className="text-accent font-medium">
+                {`0${index + 1}`} / {`0${total}`}
               </span>
-              <span className="text-zinc-600">·</span>
-              <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                {project.type}
-              </span>
+              <span className="text-muted-foreground">·</span>
+              <span className="uppercase tracking-wider text-muted-foreground">{project.type}</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight group-hover:text-zinc-200 transition-colors">
+            <h3 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
               {project.name}
             </h3>
           </div>
 
-          {/* Status Indicator */}
+          {/* Semantic Status Badge (Icon + Text) */}
           <span
-            className={`inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-full border shadow-sm ${
+            className={`inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md border shrink-0 ${
               project.done
-                ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-400"
-                : "border-amber-500/25 bg-amber-500/10 text-amber-300"
+                ? "border-success/30 bg-success/10 text-success"
+                : "border-warning/30 bg-warning/10 text-warning"
             }`}
           >
             {project.done ? (
@@ -599,40 +477,37 @@ function ScrollProjectCard({
           </span>
         </div>
 
-        <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-6">
+        <p className="text-muted-foreground text-sm leading-relaxed max-w-[65ch] mb-5">
           {project.description}
         </p>
 
-        {/* Screenshot Frame with Micro-Zoom and 3D Elevation */}
+        {/* Screenshot Preview */}
         {project.images && project.images.length > 0 && (
-          <div
+          <button
+            type="button"
             onClick={() => onOpen(project)}
-            style={{ transform: "translateZ(12px)", transformStyle: "preserve-3d" }}
-            className="cursor-pointer mb-6 rounded-2xl overflow-hidden border border-white/10 bg-black/60 relative group/img aspect-video shadow-xl transition-all duration-300 group-hover:border-white/30"
+            className="w-full text-left cursor-pointer mb-5 rounded-md overflow-hidden border border-border bg-background relative group/img aspect-video block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <img
               src={project.images[0]}
-              alt={project.name}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105"
+              alt={`Anteprima ${project.name}`}
+              className="w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-[1.02]"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-4">
-              <span className="text-xs font-mono text-zinc-200 flex items-center gap-1.5 bg-black/70 px-3.5 py-1.5 rounded-full border border-white/20 backdrop-blur-md shadow-lg">
+            <div className="absolute inset-0 bg-background/70 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-end p-3">
+              <span className="text-xs font-mono text-foreground inline-flex items-center gap-1.5 bg-card px-3 py-1.5 rounded-md border border-border-hover">
                 Esplora screenshot <ExternalLink className="w-3.5 h-3.5" />
               </span>
             </div>
-          </div>
+          </button>
         )}
 
-        {/* Tech Stack Pills */}
-        <div
-          className="flex flex-wrap gap-2 mb-6"
-          style={{ transform: "translateZ(14px)", transformStyle: "preserve-3d" }}
-        >
+        {/* Monospace Tech Stack Badges */}
+        <div className="flex flex-wrap gap-2 mb-5">
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-300 group-hover:border-white/25 transition-colors"
+              className="font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
             >
               {tech}
             </span>
@@ -640,40 +515,24 @@ function ScrollProjectCard({
         </div>
       </div>
 
-      {/* Bottom Actions with 3D Tactile Elevation */}
-      <div
-        className="pt-5 border-t border-white/10 flex items-center justify-between text-sm"
-        style={{ transform: "translateZ(24px)", transformStyle: "preserve-3d" }}
-      >
-        <Spatial3DButton
-          variant="liquid"
-          size="sm"
-          onClick={() => onOpen(project)}
-          className="font-medium text-xs px-4 h-9"
-        >
-          Dettagli progetto <ChevronRight className="h-3.5 w-3.5 ml-1" />
-        </Spatial3DButton>
+      {/* Bottom Actions */}
+      <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
+        <Button variant="outline" size="sm" onClick={() => onOpen(project)}>
+          Dettagli progetto <ChevronRight className="h-3.5 w-3.5" />
+        </Button>
 
         {project.github && (
-          <Spatial3DButton
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-            variant="ghost"
-            size="sm"
-            className="text-xs font-mono text-zinc-400 hover:text-white"
-          >
-            <Github className="h-3.5 w-3.5 mr-1" /> Codice GitHub
-          </Spatial3DButton>
+          <Button asChild variant="ghost" size="sm" className="font-mono">
+            <a href={project.github} target="_blank" rel="noreferrer">
+              <Github className="h-3.5 w-3.5" /> Codice GitHub
+            </a>
+          </Button>
         )}
       </div>
     </article>
   );
 }
 
-/* =========================================================================
-   5. PROJECTS SECTION CONTAINER
-   ========================================================================= */
 function Projects() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Project | null>(null);
@@ -686,29 +545,31 @@ function Projects() {
   };
 
   return (
-    <section id="projects" className="relative px-6 py-28 border-t border-white/5 scroll-mt-28">
+    <section
+      id="projects"
+      className="relative px-4 sm:px-6 py-20 sm:py-24 border-t border-border scroll-mt-24"
+    >
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full apple-glass text-xs font-mono text-zinc-400 mb-3 border border-white/10">
-              <Layers className="w-3.5 h-3.5 text-zinc-300" />
-              02 — Showcase Progetti
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-              Cosa ho <span className="text-gradient">costruito.</span>
+            <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+              01 / Progetti
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+              Cosa ho costruito.
             </h2>
           </div>
-          <p className="text-zinc-400 max-w-md text-sm sm:text-base leading-relaxed">
-            Una selezione di progetti reali sviluppati con cura per architettura, velocità e design.
-            I progetti si svelano singolarmente durante lo scorrimento verso il basso.
+          <p className="text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed">
+            Una selezione di progetti reali sviluppati con attenzione a architettura, prestazioni e
+            usabilità.
           </p>
         </div>
 
-        {/* Project Cards (Individually Scroll-Revealed) */}
-        <div className="grid md:grid-cols-2 gap-8">
+        {/* Project Cards Grid */}
+        <div className="grid md:grid-cols-2 gap-6">
           {projects.map((p, idx) => (
-            <ScrollProjectCard
+            <ProjectCard
               key={p.name}
               project={p}
               index={idx}
@@ -718,7 +579,7 @@ function Projects() {
           ))}
         </div>
 
-        {/* Modal Gallery Dialog with Liquid Metal 3D Background */}
+        {/* Project Gallery Modal */}
         <Dialog
           open={open}
           onOpenChange={(val) => {
@@ -726,52 +587,21 @@ function Projects() {
             setOpen(val);
           }}
         >
-          <DialogContent className="max-w-4xl w-[95vw] sm:w-[90vw] max-h-[88vh] overflow-hidden flex flex-col liquid-metal-modal text-white rounded-3xl p-0 border border-white/20 shadow-[0_30px_90px_rgba(0,0,0,0.95)] animate-modal-3d">
-            {/* 3D Liquid Metal Ambient Background Layers */}
-            <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden select-none">
-              <div
-                className="absolute -top-[15%] -left-[15%] w-[450px] h-[450px] rounded-full blur-[90px] animate-mercury-blob"
-                style={{
-                  background:
-                    "radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(148,163,184,0.08) 50%, transparent 80%)",
-                  animationDuration: "10s",
-                }}
-              />
-              <div
-                className="absolute -bottom-[20%] -right-[15%] w-[500px] h-[500px] rounded-full blur-[100px] animate-mercury-blob"
-                style={{
-                  background:
-                    "radial-gradient(circle, rgba(226,232,240,0.16) 0%, rgba(56,189,248,0.08) 40%, transparent 75%)",
-                  animationDuration: "14s",
-                  animationDelay: "-3s",
-                }}
-              />
-              <div
-                className="absolute inset-0 opacity-[0.05] animate-liquid-flow"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.8) 25%, transparent 50%, rgba(255,255,255,0.6) 75%, transparent 100%)",
-                }}
-              />
-              {/* Floating 3D Specular Chrome Droplet */}
-              <div className="absolute top-12 right-20 w-12 h-12 rounded-full border border-white/30 bg-gradient-to-br from-white/25 via-zinc-400/10 to-transparent shadow-[0_10px_25px_rgba(0,0,0,0.6),inset_0_2px_4px_rgba(255,255,255,0.5)] backdrop-blur-md animate-float-slow pointer-events-none" />
-            </div>
-
-            {/* Scrollable Modal Content */}
-            <div className="relative p-6 sm:p-8 md:p-10 overflow-y-auto custom-scrollbar flex-1 space-y-6">
+          <DialogContent className="max-w-4xl w-[95vw] sm:w-[90vw] max-h-[88vh] overflow-hidden flex flex-col bg-card text-foreground rounded-lg p-0 border border-border">
+            <div className="relative p-6 sm:p-8 overflow-y-auto custom-scrollbar flex-1 space-y-6">
               <DialogHeader className="text-left space-y-2 pr-10">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs uppercase tracking-wider text-sky-400 font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/20">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs uppercase tracking-wider text-accent px-2.5 py-0.5 rounded-md bg-accent/10 border border-accent/25">
                     {selected?.type}
                   </span>
-                  <span className="text-xs font-mono px-2.5 py-0.5 rounded-full border border-white/15 bg-white/5 text-zinc-300">
+                  <span className="text-xs font-mono px-2.5 py-0.5 rounded-md border border-border bg-background text-muted-foreground">
                     {selected?.status}
                   </span>
                 </div>
-                <DialogTitle className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                <DialogTitle className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
                   {selected?.name}
                 </DialogTitle>
-                <DialogDescription className="text-zinc-300 text-sm sm:text-base leading-relaxed mt-2">
+                <DialogDescription className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-[65ch]">
                   {selected?.longDescription || selected?.description}
                 </DialogDescription>
               </DialogHeader>
@@ -779,11 +609,11 @@ function Projects() {
               {/* Screenshots Gallery */}
               {selected?.images && selected.images.length > 0 && (
                 <div className="space-y-3">
-                  <div className="overflow-hidden rounded-2xl border border-white/15 bg-black/70 shadow-2xl relative aspect-video max-h-[380px] flex items-center justify-center">
+                  <div className="overflow-hidden rounded-md border border-border bg-background relative aspect-video max-h-[380px] flex items-center justify-center">
                     <img
                       src={selected.images[activeImageIndex]}
                       alt={`${selected.name} preview`}
-                      className="w-full h-full object-contain mx-auto transition-all duration-500"
+                      className="w-full h-full object-contain mx-auto"
                     />
                   </div>
 
@@ -794,13 +624,17 @@ function Projects() {
                           key={idx}
                           type="button"
                           onClick={() => setActiveImageIndex(idx)}
-                          className={`rounded-xl overflow-hidden border p-0 w-24 h-16 shrink-0 transition cursor-pointer ${
+                          className={`rounded-md overflow-hidden border p-0 w-24 h-16 shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                             idx === activeImageIndex
-                              ? "border-sky-400 ring-2 ring-sky-400/30 scale-105"
-                              : "border-white/10 opacity-60 hover:opacity-100"
+                              ? "border-accent ring-1 ring-accent"
+                              : "border-border opacity-60 hover:opacity-100"
                           }`}
                         >
-                          <img src={src} alt="thumbnail" className="w-full h-full object-cover" />
+                          <img
+                            src={src}
+                            alt={`${selected.name} miniatura ${idx + 1}`}
+                            className="w-full h-full object-cover"
+                          />
                         </button>
                       ))}
                     </div>
@@ -808,13 +642,13 @@ function Projects() {
                 </div>
               )}
 
-              {/* Tech Stack Pills & Actions */}
-              <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              {/* Tech Stack & GitHub Action */}
+              <div className="pt-5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex flex-wrap gap-2">
                   {selected?.stack.map((s) => (
                     <span
                       key={s}
-                      className="font-mono text-xs px-3 py-1 rounded-lg bg-white/5 border border-white/15 text-zinc-200"
+                      className="font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
                     >
                       {s}
                     </span>
@@ -822,16 +656,11 @@ function Projects() {
                 </div>
 
                 {selected?.github && (
-                  <Spatial3DButton
-                    href={selected.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    variant="primary"
-                    size="sm"
-                    className="text-xs px-5 h-9"
-                  >
-                    <Github className="h-4 w-4 mr-1.5" /> Vedi Codice GitHub
-                  </Spatial3DButton>
+                  <Button asChild size="sm">
+                    <a href={selected.github} target="_blank" rel="noreferrer">
+                      <Github className="h-4 w-4" /> Vedi Codice GitHub
+                    </a>
+                  </Button>
                 )}
               </div>
             </div>
@@ -843,81 +672,60 @@ function Projects() {
 }
 
 /* =========================================================================
-   6. SERVICES & CAPABILITIES
+   4. SERVICES & CAPABILITIES (03 / SERVIZI)
    ========================================================================= */
 function Services() {
-  const [isRevealed, setIsRevealed] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsRevealed(true);
-        }
-      },
-      { threshold: 0.1 },
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
       id="services"
-      ref={sectionRef}
-      className="relative px-6 py-28 border-t border-white/5 scroll-mt-28"
+      className="relative px-4 sm:px-6 py-20 sm:py-24 border-t border-border scroll-mt-24"
     >
       <div className="mx-auto max-w-6xl">
-        <div
-          className={`mb-16 max-w-2xl transition-all duration-700 ease-out ${
-            isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full apple-glass text-xs font-mono text-zinc-400 mb-3 border border-white/10">
-            <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
-            03 — Servizi & Competenze
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+              03 / Servizi &amp; Competenze
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+              Soluzioni progettate per durare.
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-            Soluzioni progettate per <span className="text-gradient">durare.</span>
-          </h2>
-          <p className="mt-4 text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Dalla digitalizzazione di attività locali fino ad architetture scalabili: sviluppo
-            software stabile, veloce e senza dipendenze fragili.
+          <p className="text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed">
+            Dalla digitalizzazione di attività locali fino ad architetture scalabili: software
+            stabile, veloce e senza dipendenze fragili.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((s, idx) => (
-            <div
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {services.map((s) => (
+            <article
               key={s.title}
-              className={`rounded-3xl apple-card p-7 transition-all duration-700 ease-out hover:border-white/25 hover:-translate-y-1.5 flex flex-col justify-between group shadow-lg ${
-                isRevealed
-                  ? "opacity-100 translate-y-0 scale-100"
-                  : "opacity-0 translate-y-12 scale-[0.98]"
-              }`}
-              style={{ transitionDelay: `${idx * 100}ms` }}
+              className="rounded-lg bg-card border border-border p-6 flex flex-col justify-between transition-colors hover:border-border-hover hover:bg-surface-hover"
             >
               <div>
-                <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 text-zinc-200 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-white/10 transition-all">
+                <div className="w-10 h-10 rounded-md bg-background border border-border text-foreground flex items-center justify-center mb-4">
                   <s.icon className="h-5 w-5" />
                 </div>
-                <h3 className="font-bold text-lg mb-2.5 text-white">{s.title}</h3>
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">{s.desc}</p>
+                <h3 className="font-semibold text-base sm:text-lg mb-2 text-foreground tracking-tight">
+                  {s.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5 max-w-[65ch]">
+                  {s.desc}
+                </p>
               </div>
 
-              <div className="pt-4 border-t border-white/5 space-y-1.5">
+              <div className="pt-4 border-t border-border space-y-1.5">
                 {s.highlights.map((h) => (
-                  <div key={h} className="flex items-center gap-2 text-xs font-mono text-zinc-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                  <div
+                    key={h}
+                    className="flex items-center gap-2 text-xs font-mono text-muted-foreground"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent/70" aria-hidden="true" />
                     <span>{h}</span>
                   </div>
                 ))}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
@@ -926,7 +734,7 @@ function Services() {
 }
 
 /* =========================================================================
-   7. CONTACT SECTION (Apple Minimal Communication Hub)
+   5. CONTACT SECTION (05 / CONTATTI)
    ========================================================================= */
 function Contact() {
   const [sending, setSending] = useState(false);
@@ -934,11 +742,12 @@ function Contact() {
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setSending(true);
     setTimeout(() => {
       setSending(false);
       toast.success("Messaggio inviato con successo! Ti risponderò entro 24 ore.");
-      (e.target as HTMLFormElement).reset();
+      form.reset();
     }, 800);
   };
 
@@ -979,44 +788,43 @@ function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative px-6 py-28 border-t border-white/5 scroll-mt-28">
+    <section
+      id="contact"
+      className="relative px-4 sm:px-6 py-20 sm:py-24 border-t border-border scroll-mt-24"
+    >
       <div className="mx-auto max-w-6xl">
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Direct channels */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Direct Channels */}
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full apple-glass text-xs font-mono text-zinc-400 mb-3 border border-white/10">
-              <Mail className="w-3.5 h-3.5 text-zinc-300" />
-              04 — Iniziamo a Collaborare
-            </div>
-            <h2 className="text-4xl sm:text-6xl font-bold tracking-tight text-white">
-              Hai un progetto? <br />
-              <span className="text-gradient">Parliamone.</span>
+            <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+              05 / Contatti
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+              Hai un progetto? Parliamone.
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-zinc-400 leading-relaxed max-w-md">
+            <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch]">
               Che si tratti di un gestionale desktop, di un sistema di prenotazione o di una nuova
               web app, scrivimi per una prima valutazione senza impegno.
             </p>
 
-            <div className="mt-10 space-y-3 max-w-md">
+            <div className="mt-8 space-y-3 max-w-md">
               {channels.map((c) => (
                 <div
                   key={c.label}
-                  className="group flex items-center justify-between gap-4 rounded-2xl apple-card p-4 hover:border-white/20 transition-all"
+                  className="group flex items-center justify-between gap-3 rounded-lg bg-card border border-border p-3.5 transition-colors hover:border-border-hover hover:bg-surface-hover"
                 >
                   <a
                     href={c.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3.5 min-w-0 flex-1"
+                    className="flex items-center gap-3 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-zinc-200 flex items-center justify-center shrink-0">
-                      <c.icon className="h-5 w-5" />
+                    <div className="w-10 h-10 rounded-md bg-background border border-border text-foreground flex items-center justify-center shrink-0">
+                      <c.icon className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-mono text-zinc-500">{c.label}</p>
-                      <p className="font-semibold text-sm truncate text-white group-hover:text-zinc-300 transition-colors">
-                        {c.value}
-                      </p>
+                      <p className="text-xs font-mono text-muted-foreground">{c.label}</p>
+                      <p className="font-medium text-sm truncate text-foreground">{c.value}</p>
                     </div>
                   </a>
 
@@ -1024,17 +832,21 @@ function Contact() {
                     <button
                       type="button"
                       onClick={() => copyToClipboard(c.copyValue!, c.label)}
-                      title="Copia negli appunti"
-                      className="p-2 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white transition cursor-pointer"
+                      title={`Copia ${c.label}`}
+                      aria-label={`Copia ${c.label}`}
+                      className="inline-flex items-center justify-center h-11 w-11 rounded-md border border-transparent hover:border-border hover:bg-background text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shrink-0"
                     >
                       {copiedChannel === c.label ? (
-                        <Check className="w-4 h-4 text-emerald-400" />
+                        <Check className="w-4 h-4 text-success" />
                       ) : (
                         <Copy className="w-4 h-4" />
                       )}
                     </button>
                   ) : (
-                    <ArrowRight className="h-4 w-4 text-zinc-500 group-hover:text-white transition-colors shrink-0 mr-2" />
+                    <ArrowRight
+                      className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0 mr-2"
+                      aria-hidden="true"
+                    />
                   )}
                 </div>
               ))}
@@ -1045,73 +857,78 @@ function Contact() {
           <div className="lg:col-span-6">
             <form
               onSubmit={onSubmit}
-              className="rounded-3xl apple-card p-7 sm:p-9 border border-white/10 shadow-2xl"
+              className="rounded-lg bg-card border border-border p-6 sm:p-8"
             >
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+              <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-1 tracking-tight">
                 Invia un messaggio diretto
               </h3>
-              <p className="text-sm text-zinc-400 mb-6">
-                Compila i campi qui sotto. Rispondo rapidamente a ogni richiesta.
+              <p className="text-sm text-muted-foreground mb-6">
+                Compila i campi obbligatori (*). Rispondo di solito entro 24 ore.
               </p>
 
               <div className="space-y-4">
                 <div>
-                  <label className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                    Nome o Azienda
+                  <label
+                    htmlFor="contact-name"
+                    className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
+                  >
+                    Nome o Azienda *
                   </label>
                   <Input
+                    id="contact-name"
                     required
                     name="name"
                     placeholder="Mario Rossi"
-                    className="mt-2 rounded-xl bg-white/[0.03] border-white/10 focus-visible:ring-white/20 h-11 text-white placeholder:text-zinc-600"
+                    className="h-11 bg-background border-border focus-visible:ring-ring"
                   />
                 </div>
 
                 <div>
-                  <label className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                    Indirizzo Email
+                  <label
+                    htmlFor="contact-email"
+                    className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
+                  >
+                    Indirizzo Email *
                   </label>
                   <Input
+                    id="contact-email"
                     required
                     type="email"
                     name="email"
                     placeholder="mario@azienda.it"
-                    className="mt-2 rounded-xl bg-white/[0.03] border-white/10 focus-visible:ring-white/20 h-11 text-white placeholder:text-zinc-600"
+                    className="h-11 bg-background border-border focus-visible:ring-ring"
                   />
                 </div>
 
                 <div>
-                  <label className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                    Dettagli del Progetto
+                  <label
+                    htmlFor="contact-message"
+                    className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
+                  >
+                    Dettagli del Progetto *
                   </label>
                   <Textarea
+                    id="contact-message"
                     required
                     name="message"
                     rows={4}
                     placeholder="Descrivi brevemente l'idea, le tempistiche o gli obiettivi del software..."
-                    className="mt-2 rounded-xl bg-white/[0.03] border-white/10 focus-visible:ring-white/20 resize-none text-white placeholder:text-zinc-600"
+                    className="bg-background border-border focus-visible:ring-ring resize-none"
                   />
                 </div>
 
                 <div className="pt-2">
-                  <Spatial3DButton
-                    type="submit"
-                    disabled={sending}
-                    variant="primary"
-                    size="lg"
-                    depth={12}
-                    className="w-full h-12"
-                  >
+                  <Button type="submit" disabled={sending} size="lg" className="w-full h-11">
                     {sending ? (
-                      <span className="flex items-center gap-2">
+                      <>
                         <Loader2 className="h-4 w-4 animate-spin" /> Invio in corso...
-                      </span>
+                      </>
                     ) : (
-                      <span className="flex items-center gap-2">
+                      <>
                         Invia messaggio <ArrowRight className="h-4 w-4" />
-                      </span>
+                      </>
                     )}
-                  </Spatial3DButton>
+                  </Button>
                 </div>
               </div>
             </form>
@@ -1123,56 +940,39 @@ function Contact() {
 }
 
 /* =========================================================================
-   8. FOOTER
+   6. FOOTER
    ========================================================================= */
 function Footer() {
   return (
-    <footer className="relative px-6 py-14 spatial-monolith select-none">
-      <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono text-zinc-400">
+    <footer className="relative px-4 sm:px-6 py-10 border-t border-border bg-background">
+      <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
         <div className="flex items-center gap-2.5">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-          </span>
-          <span className="text-zinc-300">
-            © {new Date().getFullYear()} Walter Fida · Software & Full-Stack Developer
+          <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
+          <span className="text-foreground">
+            © {new Date().getFullYear()} Walter Fida · Software &amp; Full-Stack Developer
           </span>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-center">
-          <Spatial3DButton
-            href="https://github.com/Walterinho07"
-            target="_blank"
-            rel="noreferrer"
-            variant="secondary"
-            size="sm"
-            depth={8}
-            className="text-xs px-3.5 h-8 font-mono"
-          >
-            <Github className="w-3.5 h-3.5 mr-1" /> GitHub
-          </Spatial3DButton>
+        <div className="flex items-center gap-2 flex-wrap justify-center">
+          <Button asChild variant="outline" size="sm" className="font-mono">
+            <a href="https://github.com/Walterinho07" target="_blank" rel="noreferrer">
+              <Github className="w-3.5 h-3.5" /> GitHub
+            </a>
+          </Button>
 
-          <Spatial3DButton
-            href="https://www.linkedin.com/in/walter-fida-a7749b1bb/"
-            target="_blank"
-            rel="noreferrer"
-            variant="secondary"
-            size="sm"
-            depth={8}
-            className="text-xs px-3.5 h-8 font-mono text-sky-300"
-          >
-            <Linkedin className="w-3.5 h-3.5 mr-1 text-sky-400" /> LinkedIn
-          </Spatial3DButton>
+          <Button asChild variant="outline" size="sm" className="font-mono">
+            <a
+              href="https://www.linkedin.com/in/walter-fida-a7749b1bb/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Linkedin className="w-3.5 h-3.5 text-accent" /> LinkedIn
+            </a>
+          </Button>
 
-          <Spatial3DButton
-            href="#top"
-            variant="ghost"
-            size="sm"
-            depth={6}
-            className="text-xs px-3 h-8 font-mono text-zinc-400 hover:text-white"
-          >
-            Torna in cima ↑
-          </Spatial3DButton>
+          <Button asChild variant="ghost" size="sm" className="font-mono">
+            <a href="#top">Torna in cima ↑</a>
+          </Button>
         </div>
       </div>
     </footer>
@@ -1184,25 +984,18 @@ function Footer() {
    ========================================================================= */
 export default function Index() {
   return (
-    <div className="relative min-h-screen text-white selection:bg-white/20 selection:text-white">
-      {/* Floating Lenses & Ambient Apple Space */}
-      <AntigravityBackground />
-
-      {/* Solid Sticky Navigation Header */}
+    <div className="relative min-h-screen bg-background text-foreground selection:bg-accent/25 selection:text-foreground">
       <Nav />
 
-      {/* Page Sections */}
-      <main className="relative z-10">
+      <main className="relative">
         <Hero />
-        <ArchitectureSection />
-        <BentoAbout />
         <Projects />
+        <BentoAbout />
         <Services />
         <Faq />
         <Contact />
       </main>
 
-      {/* Minimal Footer */}
       <Footer />
     </div>
   );

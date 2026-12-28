@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import { useState, type ComponentType } from "react";
 import { ChevronDown, HelpCircle, Sparkles, Layers, ShieldCheck, Zap } from "lucide-react";
 
 interface FaqItem {
   tag: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: ComponentType<{ className?: string }>;
   question: string;
   answer: string;
 }
@@ -54,75 +54,27 @@ export default function Faq() {
   };
 
   return (
-    <section id="faq" className="relative px-6 py-32 border-t border-white/10 overflow-hidden">
-      {/* =========================================================================
-          LIQUID METAL 3D AMBIENT BACKGROUND
-          ========================================================================= */}
-      <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden select-none">
-        {/* Liquid Mercury Blob 1 (Top Left Fluid Flow) */}
-        <div
-          className="absolute -top-[10%] -left-[10%] w-[550px] h-[550px] rounded-full blur-[100px] animate-mercury-blob"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(148,163,184,0.08) 50%, transparent 80%)",
-            animationDuration: "12s",
-          }}
-        />
-
-        {/* Liquid Chrome Ripple (Center Right Fluid Flow) */}
-        <div
-          className="absolute top-[30%] -right-[15%] w-[650px] h-[650px] rounded-full blur-[120px] animate-mercury-blob"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(226,232,240,0.14) 0%, rgba(56,189,248,0.06) 40%, transparent 75%)",
-            animationDuration: "16s",
-            animationDelay: "-4s",
-          }}
-        />
-
-        {/* Molten Metal Wave Ribbon (Diagonal Flow) */}
-        <div
-          className="absolute inset-0 opacity-[0.06] animate-liquid-flow"
-          style={{
-            backgroundImage:
-              "linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.8) 25%, transparent 50%, rgba(255,255,255,0.6) 75%, transparent 100%)",
-          }}
-        />
-
-        {/* Floating 3D Mercury Spheres / Chrome Drops */}
-        <div
-          className="absolute top-20 right-[18%] w-16 h-16 rounded-full border border-white/30 bg-gradient-to-br from-white/25 via-zinc-400/10 to-transparent shadow-[0_15px_30px_rgba(0,0,0,0.6),inset_0_2px_4px_rgba(255,255,255,0.5)] backdrop-blur-md animate-float-slow"
-          style={{ animationDuration: "9s" }}
-        />
-        <div
-          className="absolute bottom-24 left-[14%] w-24 h-24 rounded-full border border-white/20 bg-gradient-to-br from-white/20 via-slate-400/10 to-transparent shadow-[0_20px_40px_rgba(0,0,0,0.7),inset_0_2px_6px_rgba(255,255,255,0.4)] backdrop-blur-md animate-float-reverse"
-          style={{ animationDuration: "13s" }}
-        />
-        <div
-          className="absolute top-[55%] left-[6%] w-10 h-10 rounded-full border border-white/25 bg-gradient-to-br from-white/20 via-zinc-400/10 to-transparent shadow-[0_10px_25px_rgba(0,0,0,0.5),inset_0_1.5px_3px_rgba(255,255,255,0.5)] backdrop-blur-sm animate-float-medium"
-          style={{ animationDuration: "7s" }}
-        />
-      </div>
-
-      <div className="mx-auto max-w-4xl relative">
+    <section
+      id="faq"
+      className="relative px-4 sm:px-6 py-20 sm:py-24 border-t border-border scroll-mt-24"
+    >
+      <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="mb-16 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-metal-card text-xs font-mono text-zinc-300 mb-4 shadow-lg border border-white/25">
-            <Sparkles className="w-3.5 h-3.5 text-zinc-100" />
-            <span>Domande Frequenti & Risposte</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">04 / FAQ</p>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+              Domande frequenti.
+            </h2>
           </div>
-
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-            Tutto ciò che <span className="text-gradient">ti serve sapere.</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-zinc-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed">
             Risposte trasparenti su architettura software, modalità di collaborazione e tempi di
             consegna.
           </p>
         </div>
 
-        {/* Liquid Metal 3D Accordion Cards */}
-        <div className="space-y-4">
+        {/* Clean 1px Accordion List */}
+        <div className="max-w-4xl space-y-3">
           {faqItems.map((item, idx) => {
             const isOpen = openIndex === idx;
             const ItemIcon = item.icon;
@@ -130,57 +82,56 @@ export default function Faq() {
             return (
               <div
                 key={item.question}
-                className={`relative rounded-3xl transition-all duration-500 overflow-hidden group ${
+                className={`rounded-lg border transition-colors ${
                   isOpen
-                    ? "liquid-metal-card-active scale-[1.01]"
-                    : "liquid-metal-card hover:border-white/30"
+                    ? "bg-surface-hover border-border-hover"
+                    : "bg-card border-border hover:border-border-hover"
                 }`}
               >
-                {/* Specular Chrome Shimmer Reflection on Hover */}
-                <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-full group-hover:translate-x-full duration-1000" />
-
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full flex items-center justify-between gap-4 p-5 sm:p-7 text-left cursor-pointer"
+                  className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
                   aria-expanded={isOpen}
                 >
-                  <div className="flex items-center gap-4 min-w-0">
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <div
-                      className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 border transition-all duration-300 ${
+                      className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 border transition-colors ${
                         isOpen
-                          ? "bg-white/20 border-white/40 text-white shadow-[0_0_15px_rgba(255,255,255,0.3)]"
-                          : "bg-white/5 border-white/10 text-zinc-400 group-hover:text-white"
+                          ? "bg-background border-border-hover text-accent"
+                          : "bg-background border-border text-muted-foreground"
                       }`}
                     >
-                      <ItemIcon className="w-5 h-5" />
+                      <ItemIcon className="w-4 h-4" />
                     </div>
 
                     <div className="min-w-0">
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 block mb-1">
+                      <span className="font-mono text-xs text-muted-foreground block mb-0.5">
                         {item.tag}
                       </span>
-                      <h3 className="font-bold text-base sm:text-lg text-white leading-snug">
+                      <h3 className="font-medium text-sm sm:text-base text-foreground leading-snug">
                         {item.question}
                       </h3>
                     </div>
                   </div>
 
-                  {/* 3D Chrome Chevron Button */}
                   <div
-                    className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-300 ${
+                    className={`shrink-0 w-9 h-9 rounded-md flex items-center justify-center border transition-transform duration-200 ${
                       isOpen
-                        ? "rotate-180 bg-white text-zinc-950 border-white shadow-[0_4px_12px_rgba(255,255,255,0.4)]"
-                        : "bg-white/5 border-white/15 text-zinc-400 group-hover:text-white group-hover:border-white/30"
+                        ? "rotate-180 bg-background border-border-hover text-foreground"
+                        : "bg-background border-border text-muted-foreground"
                     }`}
+                    aria-hidden="true"
                   >
                     <ChevronDown className="w-4 h-4" />
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-7 sm:px-8 pt-1 text-sm sm:text-base text-zinc-300 leading-relaxed border-t border-white/10 mt-1">
-                    <p className="pt-3">{item.answer}</p>
+                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-border">
+                    <p className="pt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch]">
+                      {item.answer}
+                    </p>
                   </div>
                 )}
               </div>
