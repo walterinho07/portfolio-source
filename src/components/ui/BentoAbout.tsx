@@ -38,7 +38,7 @@ export function BentoAbout() {
         </div>
 
         <div className="lg:col-span-5 p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-6 bg-card/45 border-t lg:border-t-0 border-border">
-          <p className="text-base text-muted-foreground leading-relaxed max-w-[50ch]">
+          <p className="font-editorial text-lg sm:text-[1.2rem] text-foreground/85 leading-relaxed max-w-[46ch]">
             Studente al terzo anno di{" "}
             <span className="text-foreground font-medium">Informatica</span> con focus sullo
             sviluppo full-stack e desktop. Seguo l&apos;intero ciclo di vita del software: dalla
@@ -46,12 +46,12 @@ export function BentoAbout() {
             applicativi nativi.
           </p>
 
-          <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-2 text-foreground">
+          <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+            <span className="inline-flex items-center gap-2 text-foreground font-medium">
               <MapPin className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
               Calabria, Italia · Remoto
             </span>
-            <span className="inline-flex items-center gap-1.5 text-success">
+            <span className="inline-flex items-center gap-1.5 text-success font-medium">
               <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
               Disponibile subito
             </span>
@@ -70,9 +70,7 @@ export function BentoAbout() {
           >
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground">
-                  BACKEND
-                </span>
+                <span className="text-xs font-medium text-accent tracking-wide">Backend</span>
                 <Server
                   className={`w-4 h-4 transition-colors ${
                     activeDomain === "backend" ? "text-accent" : "text-muted-foreground"
@@ -80,7 +78,7 @@ export function BentoAbout() {
                   aria-hidden="true"
                 />
               </div>
-              <h3 className="text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3">
+              <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] text-foreground mb-3">
                 Java &amp; Spring Boot
               </h3>
               <p className="text-base text-muted-foreground leading-relaxed max-w-[44ch]">
@@ -104,8 +102,8 @@ export function BentoAbout() {
           >
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground">
-                  DESKTOP &amp; OSINT
+                <span className="text-xs font-medium text-accent tracking-wide">
+                  Desktop &amp; OSINT
                 </span>
                 <Monitor
                   className={`w-4 h-4 transition-colors ${
@@ -114,7 +112,7 @@ export function BentoAbout() {
                   aria-hidden="true"
                 />
               </div>
-              <h3 className="text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3">
+              <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] text-foreground mb-3">
                 JavaFX &amp; Tools Nativi
               </h3>
               <p className="text-base text-muted-foreground leading-relaxed max-w-[44ch]">
@@ -138,9 +136,7 @@ export function BentoAbout() {
           >
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground">
-                  FRONTEND
-                </span>
+                <span className="text-xs font-medium text-accent tracking-wide">Frontend</span>
                 <Layers
                   className={`w-4 h-4 transition-colors ${
                     activeDomain === "frontend" ? "text-accent" : "text-muted-foreground"
@@ -148,7 +144,7 @@ export function BentoAbout() {
                   aria-hidden="true"
                 />
               </div>
-              <h3 className="text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3">
+              <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] text-foreground mb-3">
                 Angular, React &amp; TypeScript
               </h3>
               <p className="text-base text-muted-foreground leading-relaxed max-w-[44ch]">
@@ -165,9 +161,7 @@ export function BentoAbout() {
 
       {/* Full-Width Interactive Stack Strip */}
       <div className="px-6 sm:px-10 lg:px-14 py-6 flex flex-wrap items-center gap-2.5 bg-card/20">
-        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mr-2">
-          STACK
-        </span>
+        <span className="text-xs font-medium text-muted-foreground mr-2">Tecnologie</span>
         {stackList.map((tech) => {
           const isActive = activeDomain === tech.domain;
           return (

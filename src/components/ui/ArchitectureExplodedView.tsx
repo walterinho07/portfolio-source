@@ -5,7 +5,7 @@ import { Reveal, SpotlightSurface } from "@/components/ui/MotionPrimitives";
 type ArchitectureProjectId = "afterglow" | "geoshield";
 
 interface ArchitectureLayer {
-  code: string;
+  role: string;
   name: string;
   tech: string;
   summary: string;
@@ -25,10 +25,10 @@ const blueprints: Record<ArchitectureProjectId, ArchitectureBlueprint> = {
   afterglow: {
     id: "afterglow",
     label: "Afterglow",
-    subtitle: "Architettura a 4 livelli per prenotazioni real-time, eventi e gestione club.",
+    subtitle: "Architettura a quattro livelli per prenotazioni real-time, eventi e gestione club.",
     layers: [
       {
-        code: "01",
+        role: "Interfaccia",
         name: "UI / Client",
         tech: "Angular · TypeScript · Tailwind",
         summary: "Interfaccia dark responsive per prenotazione tavoli, liste ed eventi.",
@@ -37,7 +37,7 @@ const blueprints: Record<ArchitectureProjectId, ArchitectureBlueprint> = {
         icon: Layers,
       },
       {
-        code: "02",
+        role: "Gateway",
         name: "API & Security",
         tech: "Spring Boot 3 · REST · JWT",
         summary: "Gateway applicativo con autenticazione, ruoli e protezione endpoint.",
@@ -46,7 +46,7 @@ const blueprints: Record<ArchitectureProjectId, ArchitectureBlueprint> = {
         icon: Server,
       },
       {
-        code: "03",
+        role: "Motore",
         name: "Domain Logic",
         tech: "Java 21 · Services · Clean Arch",
         summary: "Regole di disponibilità tavoli, conferme e gestione concorrenza.",
@@ -55,7 +55,7 @@ const blueprints: Record<ArchitectureProjectId, ArchitectureBlueprint> = {
         icon: Cpu,
       },
       {
-        code: "04",
+        role: "Persistenza",
         name: "Data & Infra",
         tech: "PostgreSQL · SQL · Linux",
         summary: "Persistenza relazionale indicizzata, backup automatici e deploy isolato.",
@@ -71,7 +71,7 @@ const blueprints: Record<ArchitectureProjectId, ArchitectureBlueprint> = {
     subtitle: "Architettura desktop nativa in JavaFX per raccolta e analisi geospaziale.",
     layers: [
       {
-        code: "01",
+        role: "Interfaccia",
         name: "JavaFX UI",
         tech: "JavaFX · FXML · CSS",
         summary: "Dashboard desktop ad alta reattività con mappe interattive e filtri live.",
@@ -80,7 +80,7 @@ const blueprints: Record<ArchitectureProjectId, ArchitectureBlueprint> = {
         icon: Monitor,
       },
       {
-        code: "02",
+        role: "Acquisizione",
         name: "OSINT Collectors",
         tech: "Java 21 · Async HTTP · Parsers",
         summary: "Connettori modulari per acquisire dati da fonti pubbliche e feed aperti.",
@@ -89,7 +89,7 @@ const blueprints: Record<ArchitectureProjectId, ArchitectureBlueprint> = {
         icon: Radar,
       },
       {
-        code: "03",
+        role: "Elaborazione",
         name: "Geo Pipeline",
         tech: "Java Core · Normalizer",
         summary: "Correlazione, deduplicazione e georeferenziazione dei record raccolti.",
@@ -98,7 +98,7 @@ const blueprints: Record<ArchitectureProjectId, ArchitectureBlueprint> = {
         icon: Workflow,
       },
       {
-        code: "04",
+        role: "Archivio",
         name: "Local Storage",
         tech: "SQLite / FS · JSON & CSV",
         summary: "Archivio locale cifrabile per operatività offline e report esportabili.",
@@ -130,18 +130,16 @@ export function ArchitectureExplodedView() {
         </div>
 
         <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border">
-          <p className="text-base text-muted-foreground max-w-[42ch] leading-relaxed">
+          <p className="font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[40ch] leading-relaxed">
             {current.subtitle}
           </p>
 
           <div>
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mb-2.5">
-              PROGETTO
-            </p>
+            <p className="text-xs font-medium text-muted-foreground mb-2.5">Seleziona progetto</p>
             <div
               role="tablist"
               aria-label="Seleziona architettura progetto"
-              className="grid grid-cols-2 border border-border divide-x divide-border bg-background/80 font-mono text-xs uppercase tracking-[0.14em]"
+              className="grid grid-cols-2 border border-border divide-x divide-border bg-background/80 text-sm font-medium"
             >
               {(Object.keys(blueprints) as ArchitectureProjectId[]).map((key) => {
                 const item = blueprints[key];
@@ -155,7 +153,7 @@ export function ArchitectureExplodedView() {
                     onClick={() => setActiveProject(key)}
                     className={`min-h-11 px-3 py-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       isActive
-                        ? "bg-surface-hover text-foreground font-medium"
+                        ? "bg-surface-hover text-foreground font-semibold"
                         : "text-muted-foreground hover:text-foreground hover:bg-card"
                     }`}
                   >
@@ -183,7 +181,7 @@ export function ArchitectureExplodedView() {
 
           return (
             <Reveal
-              key={`${current.id}-${layer.code}`}
+              key={`${current.id}-${layer.name}`}
               delayMs={idx * 55}
               className={`h-full ${borderClasses}`}
             >
@@ -192,16 +190,16 @@ export function ArchitectureExplodedView() {
                 className="group h-full p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 transition-colors hover:bg-card/50"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-4 mb-8">
-                    <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
-                      {layer.code}
+                  <div className="flex items-center justify-between gap-4 mb-7">
+                    <span className="text-xs font-medium text-accent tracking-wide">
+                      {layer.role}
                     </span>
                     <div className="w-10 h-10 bg-card border border-border group-hover:border-accent/50 flex items-center justify-center text-muted-foreground group-hover:text-accent transition-colors">
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-semibold tracking-[-0.02em] text-foreground mb-2">
+                  <h3 className="text-xl font-semibold tracking-[-0.015em] text-foreground mb-2">
                     {layer.name}
                   </h3>
                   <p className="font-mono text-xs text-muted-foreground mb-4">{layer.tech}</p>
@@ -211,9 +209,9 @@ export function ArchitectureExplodedView() {
                 </div>
 
                 <div className="pt-5 border-t border-border space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em]">
-                    <span className="text-muted-foreground">CANALE</span>
-                    <span className="text-foreground">{layer.protocol}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="text-muted-foreground font-medium">Canale</span>
+                    <span className="font-mono text-foreground">{layer.protocol}</span>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {layer.responsibility}

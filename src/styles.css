@@ -29,6 +29,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --font-display: var(--font-display);
+  --font-editorial: var(--font-editorial);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --color-background: var(--background);
@@ -105,9 +106,10 @@
 
   --font-display:
     "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-editorial: "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans:
-    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Fluid responsive typography & layout containers (DESIGN.md §3 & §5) */
   --text-hero: clamp(2.25rem, 1.5rem + 2.5vw, 3.75rem);
@@ -135,9 +137,12 @@
   }
 
   h1,
-  h2,
-  h3 {
+  h2 {
     font-family: var(--font-display);
+  }
+
+  h3 {
+    font-family: var(--font-sans);
   }
 
   img,

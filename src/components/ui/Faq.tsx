@@ -59,7 +59,7 @@ export default function Faq() {
               <br />
               frequenti.
             </h2>
-            <p className="mt-5 text-base text-muted-foreground max-w-[38ch] leading-relaxed">
+            <p className="mt-5 font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[36ch] leading-relaxed">
               Risposte trasparenti su architettura software, modalità di collaborazione e tempi di
               consegna.
             </p>
@@ -83,18 +83,13 @@ export default function Faq() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${idx}`}
                   >
-                    <div className="flex items-start gap-3.5 sm:gap-6 min-w-0">
-                      <span className="font-mono text-xs text-accent pt-1 shrink-0">
-                        {`0${idx + 1}`}
+                    <div className="min-w-0">
+                      <span className="text-xs font-medium text-accent block mb-1.5">
+                        {item.tag}
                       </span>
-                      <div className="min-w-0">
-                        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground block mb-1.5">
-                          {item.tag}
-                        </span>
-                        <h3 className="font-semibold text-base sm:text-lg text-foreground tracking-tight leading-snug">
-                          {item.question}
-                        </h3>
-                      </div>
+                      <h3 className="font-semibold text-base sm:text-lg text-foreground tracking-[-0.01em] leading-snug">
+                        {item.question}
+                      </h3>
                     </div>
 
                     <div
@@ -117,7 +112,7 @@ export default function Faq() {
                     className="faq-grid-panel"
                   >
                     <div className="faq-grid-inner">
-                      <div className="px-6 pb-6 sm:px-8 sm:pb-8 lg:px-12 sm:pl-18 lg:pl-22">
+                      <div className="px-6 pb-6 sm:px-8 sm:pb-8 lg:px-12">
                         <p className="text-base text-muted-foreground leading-relaxed max-w-[62ch]">
                           {item.answer}
                         </p>

@@ -237,7 +237,7 @@ function Nav() {
           {/* Brand Pill */}
           <a
             href="#top"
-            className="flex items-center gap-2 min-h-11 font-mono text-xs sm:text-sm tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-2.5 shrink-0"
+            className="flex items-center gap-2 min-h-11 font-display text-sm sm:text-[0.95rem] tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-2.5 shrink-0"
           >
             <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
             <span className="font-semibold">Walter Fida</span>
@@ -421,16 +421,18 @@ function Hero() {
       className="relative pt-20 sm:pt-24 border-b border-border bg-transparent overflow-hidden"
     >
       {/* Full-Bleed Structural Telemetry Bar */}
-      <div className="border-t border-b border-border bg-background/40 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground">
+      <div className="border-t border-b border-border bg-background/40 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border text-xs font-medium text-muted-foreground">
         <div className="px-4 sm:px-8 py-3 flex items-center gap-2">
           <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" aria-hidden="true" />
-          <span className="text-foreground">DISPONIBILE PER PROGETTI</span>
+          <span className="text-foreground">Disponibile per nuovi progetti</span>
         </div>
         <div className="px-4 sm:px-8 py-3 flex items-center sm:justify-center gap-2">
-          <span>CALABRIA, IT · 38.9°N</span>
+          <span>
+            Calabria, Italia · <span className="font-mono text-[0.7rem]">38.9°N</span>
+          </span>
         </div>
         <div className="px-4 sm:px-8 py-3 flex items-center sm:justify-end gap-2">
-          <span className="text-foreground">FULL-STACK + JAVAFX NATIVE</span>
+          <span className="text-foreground">Full-Stack &amp; JavaFX Native</span>
         </div>
       </div>
 
@@ -439,15 +441,15 @@ function Hero() {
         {/* LEFT COLUMN (7 cols): Monumental Bottom-Anchored Editorial Typography */}
         <div className="lg:col-span-7 lg:border-r border-border flex flex-col justify-between p-6 sm:p-10 lg:p-14 xl:p-16 relative bg-background/25">
           {/* Top Coordinate Stamp */}
-          <div className="flex items-center justify-between gap-4 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground">
-            <span>WALTER FIDA</span>
-            <span className="hidden sm:inline">SOFTWARE ENGINEER</span>
+          <div className="flex items-center justify-between gap-4 text-xs font-medium text-muted-foreground">
+            <span>Walter Fida</span>
+            <span className="hidden sm:inline">Software Engineer</span>
           </div>
 
           {/* Bottom-Anchored Monumental Headline + Action Split */}
           <div className="mt-12 sm:mt-20 lg:mt-auto">
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-accent mb-4">
-              SOFTWARE &amp; FULL-STACK DEVELOPER
+            <p className="text-sm font-medium text-accent mb-4 tracking-wide">
+              Software &amp; Full-Stack Developer
             </p>
 
             <h1 className="text-[clamp(2.15rem,7.6vw,6.75rem)] font-semibold uppercase tracking-[-0.045em] leading-[0.94] text-foreground">
@@ -458,7 +460,7 @@ function Hero() {
 
             <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
               <div className="sm:col-span-7">
-                <p className="text-base sm:text-lg font-medium tracking-tight text-foreground mb-2">
+                <p className="font-editorial italic text-xl sm:text-2xl text-foreground mb-2.5">
                   Software che funziona.
                 </p>
                 <p className="text-base text-muted-foreground max-w-[46ch] leading-relaxed">
@@ -528,30 +530,28 @@ function Hero() {
           </div>
 
           {/* Embedded 2x2 Structural Ledger (Exact 1px internal hairlines) */}
-          <div className="border-t border-border bg-background/95 grid grid-cols-2 font-mono">
+          <div className="border-t border-border bg-background/95 grid grid-cols-2">
             <div className="p-4 sm:p-5 border-r border-b border-border">
-              <p className="text-base sm:text-lg font-semibold text-foreground">04</p>
-              <p className="mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-                PROGETTI REALI
-              </p>
+              <p className="font-display text-lg sm:text-xl font-semibold text-foreground">4</p>
+              <p className="mt-1 text-xs text-muted-foreground">Progetti reali</p>
             </div>
             <div className="p-4 sm:p-5 border-b border-border">
-              <p className="text-base sm:text-lg font-semibold text-foreground">JAVA 21 + TS</p>
-              <p className="mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-                FULL-STACK &amp; NATIVE
+              <p className="font-display text-base sm:text-lg font-semibold text-foreground">
+                Java 21 &amp; TS
               </p>
+              <p className="mt-1 text-xs text-muted-foreground">Full-stack e nativo</p>
             </div>
             <div className="p-4 sm:p-5 border-r border-border">
-              <p className="text-base sm:text-lg font-semibold text-foreground">CLEAN ARCH</p>
-              <p className="mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-                MODULARE &amp; TIPIZZATO
+              <p className="font-display text-base sm:text-lg font-semibold text-foreground">
+                Clean Arch
               </p>
+              <p className="mt-1 text-xs text-muted-foreground">Modulare e tipizzato</p>
             </div>
             <div className="p-4 sm:p-5">
-              <p className="text-base sm:text-lg font-semibold text-foreground">REMOTE IT</p>
-              <p className="mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-                CALABRIA &amp; REMOTO
+              <p className="font-display text-base sm:text-lg font-semibold text-foreground">
+                Italia &amp; Remoto
               </p>
+              <p className="mt-1 text-xs text-muted-foreground">Base in Calabria</p>
             </div>
           </div>
         </div>
@@ -561,21 +561,21 @@ function Hero() {
 }
 
 /* =========================================================================
-   3. PROJECTS SECTION (01 / PROGETTI — Full-Bleed Editorial Monograph + Blueprint Rows)
+   3. PROJECTS SECTION (Editorial Monograph + Alternating Plates)
    ========================================================================= */
 function ProjectStatusBadge({ done, status }: { done: boolean; status: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-[0.6875rem] uppercase tracking-[0.12em] font-mono px-2.5 py-1 border shrink-0 ${
+      className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 border shrink-0 ${
         done
           ? "border-success/35 bg-success/10 text-success"
           : "border-info/35 bg-info/10 text-info"
       }`}
     >
       {done ? (
-        <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
       ) : (
-        <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
       )}
       {status}
     </span>
@@ -609,11 +609,6 @@ function Projects() {
     { id: "desktop", label: "Desktop", count: desktopProjects.length },
   ];
 
-  const getIndexLabel = (project: Project) => {
-    const idx = projects.findIndex((item) => item.name === project.name);
-    return `0${idx + 1}`;
-  };
-
   return (
     <section
       id="projects"
@@ -630,19 +625,17 @@ function Projects() {
         </div>
 
         <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border">
-          <p className="text-base text-muted-foreground max-w-[42ch] leading-relaxed">
-            Una selezione di progetti reali sviluppati con attenzione a architettura, prestazioni e
+          <p className="font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[40ch] leading-relaxed">
+            Una selezione di progetti reali sviluppati con attenzione ad architettura, prestazioni e
             usabilità.
           </p>
 
           <div>
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mb-2.5">
-              TIPOLOGIA
-            </p>
+            <p className="text-xs font-medium text-muted-foreground mb-2.5">Filtra per tipologia</p>
             <div
               role="tablist"
               aria-label="Filtra progetti per tipologia"
-              className="grid grid-cols-3 border border-border divide-x divide-border bg-background/80 font-mono text-[0.6875rem] sm:text-xs uppercase tracking-[0.05em] sm:tracking-[0.12em]"
+              className="grid grid-cols-3 border border-border divide-x divide-border bg-background/80 text-xs sm:text-sm font-medium"
             >
               {filterOptions.map((opt) => {
                 const isActive = filter === opt.id;
@@ -653,14 +646,16 @@ function Projects() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setFilter(opt.id)}
-                    className={`min-h-11 px-1.5 sm:px-2 py-2 transition-colors cursor-pointer inline-flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    className={`min-h-11 px-1.5 sm:px-2 py-2 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       isActive
-                        ? "bg-surface-hover text-foreground font-medium"
+                        ? "bg-surface-hover text-foreground font-semibold"
                         : "text-muted-foreground hover:text-foreground hover:bg-card"
                     }`}
                   >
                     <span>{opt.label}</span>
-                    <span className={isActive ? "text-accent" : "text-neutral-500"}>
+                    <span
+                      className={`font-mono text-xs ${isActive ? "text-accent" : "text-neutral-500"}`}
+                    >
                       {opt.count}
                     </span>
                   </button>
@@ -703,27 +698,24 @@ function Projects() {
               {/* Right 5 Cols: Editorial Dossier */}
               <div className="lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 border-t lg:border-t-0 border-border">
                 <div>
-                  <div className="flex flex-wrap items-start justify-between gap-3 mb-8">
-                    <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
-                      {getIndexLabel(leadProject)}
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
+                    <span className="text-xs font-medium text-accent tracking-wide">
+                      {leadProject.type}
                     </span>
                     <ProjectStatusBadge done={leadProject.done} status={leadProject.status} />
                   </div>
 
-                  <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground mb-2.5">
-                    {leadProject.type}
-                  </p>
-                  <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.04] text-foreground mb-5">
+                  <h3 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.04] text-foreground mb-5">
                     {leadProject.name}
                   </h3>
 
-                  <p className="text-base text-muted-foreground leading-relaxed max-w-[46ch] mb-7">
+                  <p className="font-editorial text-[1.0625rem] sm:text-lg text-foreground/80 leading-relaxed max-w-[44ch] mb-7">
                     {leadProject.longDescription || leadProject.description}
                   </p>
 
                   <div className="pt-6 border-t border-border">
-                    <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground mb-3.5">
-                      ARCHITETTURA &amp; STACK
+                    <p className="text-xs font-medium text-muted-foreground mb-3.5">
+                      Architettura e stack
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {leadProject.stack.map((tech) => (
@@ -753,12 +745,7 @@ function Projects() {
                   </Button>
 
                   {leadProject.github && (
-                    <Button
-                      asChild
-                      variant="outline"
-                      size="lg"
-                      className="font-mono min-h-11 w-full"
-                    >
+                    <Button asChild variant="outline" size="lg" className="min-h-11 w-full">
                       <a href={leadProject.github} target="_blank" rel="noopener noreferrer">
                         <Github className="h-4 w-4" aria-hidden="true" /> Codice GitHub
                       </a>
@@ -788,19 +775,14 @@ function Projects() {
                   }`}
                 >
                   <div>
-                    <div className="flex flex-wrap items-start justify-between gap-3 mb-7">
-                      <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-                        <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
-                          {getIndexLabel(project)}
-                        </span>
-                        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground">
-                          {project.type}
-                        </span>
-                      </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
+                      <span className="text-xs font-medium text-accent tracking-wide">
+                        {project.type}
+                      </span>
                       <ProjectStatusBadge done={project.done} status={project.status} />
                     </div>
 
-                    <h3 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground mb-4">
+                    <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.15rem] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground mb-4">
                       {project.name}
                     </h3>
 
@@ -835,7 +817,7 @@ function Projects() {
                     </Button>
 
                     {project.github && (
-                      <Button asChild variant="ghost" size="sm" className="font-mono min-h-11 px-3">
+                      <Button asChild variant="ghost" size="sm" className="min-h-11 px-3">
                         <a href={project.github} target="_blank" rel="noopener noreferrer">
                           <Github className="h-3.5 w-3.5" aria-hidden="true" /> Codice GitHub
                         </a>
@@ -885,17 +867,17 @@ function Projects() {
           <div className="relative p-6 sm:p-8 overflow-y-auto custom-scrollbar flex-1 space-y-6">
             <DialogHeader className="text-left space-y-2 pr-10">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs uppercase tracking-wider text-accent px-2.5 py-0.5 rounded-md bg-accent/10 border border-accent/25">
+                <span className="text-xs font-medium text-accent px-2.5 py-0.5 rounded-md bg-accent/10 border border-accent/25">
                   {selected?.type}
                 </span>
-                <span className="text-xs font-mono px-2.5 py-0.5 rounded-md border border-border bg-background text-muted-foreground">
+                <span className="text-xs font-medium px-2.5 py-0.5 rounded-md border border-border bg-background text-muted-foreground">
                   {selected?.status}
                 </span>
               </div>
-              <DialogTitle className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+              <DialogTitle className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
                 {selected?.name}
               </DialogTitle>
-              <DialogDescription className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-[65ch]">
+              <DialogDescription className="font-editorial text-foreground/80 text-base sm:text-lg leading-relaxed max-w-[60ch]">
                 {selected?.longDescription || selected?.description}
               </DialogDescription>
             </DialogHeader>
@@ -987,7 +969,7 @@ function Services() {
               <br />
               che durano.
             </h2>
-            <p className="mt-5 text-base text-muted-foreground max-w-[38ch] leading-relaxed">
+            <p className="mt-5 font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[36ch] leading-relaxed">
               Dalla digitalizzazione di attività locali fino ad architetture scalabili: software
               stabile, veloce e senza dipendenze fragili.
             </p>
@@ -1011,7 +993,7 @@ function Services() {
             <Reveal key={s.title} delayMs={idx * 40}>
               <SpotlightSurface
                 as="article"
-                className="group relative p-6 sm:p-8 lg:px-12 lg:py-9 transition-colors hover:bg-card/50 flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-8"
+                className="group relative p-6 sm:p-8 lg:px-12 lg:py-9 transition-colors hover:bg-card/50 flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-7"
               >
                 {/* Hover Warm Brass Accent Rail */}
                 <span
@@ -1019,17 +1001,12 @@ function Services() {
                   className="hidden sm:block absolute left-0 top-0 bottom-0 w-0.5 bg-accent origin-top scale-y-0 transition-transform duration-200 group-hover:scale-y-100"
                 />
 
-                <div className="flex items-center gap-4 shrink-0">
-                  <span className="font-mono text-2xl font-semibold tracking-tighter text-index-ghost group-hover:text-accent transition-colors w-8">
-                    {`0${idx + 1}`}
-                  </span>
-                  <div className="w-10 h-10 bg-card border border-border group-hover:border-accent/50 group-hover:text-accent text-foreground flex items-center justify-center transition-colors">
-                    <s.icon className="h-4 w-4" aria-hidden="true" />
-                  </div>
+                <div className="w-11 h-11 bg-card border border-border group-hover:border-accent/50 group-hover:text-accent text-foreground flex items-center justify-center transition-colors shrink-0">
+                  <s.icon className="h-4 w-4" aria-hidden="true" />
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-semibold text-lg sm:text-xl text-foreground tracking-[-0.02em] mb-2">
+                  <h3 className="font-semibold text-lg sm:text-xl text-foreground tracking-[-0.015em] mb-2">
                     {s.title}
                   </h3>
                   <p className="text-base text-muted-foreground leading-relaxed max-w-[58ch] mb-4">
@@ -1039,7 +1016,7 @@ function Services() {
                     {s.highlights.map((h) => (
                       <span
                         key={h}
-                        className="font-mono text-xs px-2.5 py-1 bg-background border border-border text-muted-foreground group-hover:border-border-hover transition-colors"
+                        className="text-xs font-medium px-2.5 py-1 bg-background border border-border text-muted-foreground group-hover:border-border-hover transition-colors"
                       >
                         {h}
                       </span>
@@ -1056,7 +1033,7 @@ function Services() {
 }
 
 /* =========================================================================
-   5. CONTACT SECTION (06 / CONTATTI — Full-Bleed Architectural Split)
+   5. CONTACT SECTION (Full-Bleed Architectural Split)
    ========================================================================= */
 function Contact() {
   const [sending, setSending] = useState(false);
@@ -1120,7 +1097,7 @@ function Contact() {
               <br />
               Parliamone.
             </h2>
-            <p className="mt-5 text-base text-muted-foreground leading-relaxed max-w-[46ch]">
+            <p className="mt-5 font-editorial text-lg sm:text-[1.2rem] text-foreground/85 leading-relaxed max-w-[42ch]">
               Che si tratti di un gestionale desktop, di un sistema di prenotazione o di una nuova
               web app, scrivimi per una prima valutazione senza impegno.
             </p>
@@ -1142,9 +1119,7 @@ function Contact() {
                     <c.icon className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[0.6875rem] uppercase tracking-[0.16em] font-mono text-muted-foreground">
-                      {c.label}
-                    </p>
+                    <p className="text-xs font-medium text-muted-foreground">{c.label}</p>
                     <p className="font-medium text-base truncate text-foreground">{c.value}</p>
                   </div>
                 </a>
@@ -1177,10 +1152,8 @@ function Contact() {
         {/* Right Column (6 cols): Direct Embedded Form */}
         <div className="lg:col-span-6 p-6 sm:p-10 lg:p-14 xl:p-16 bg-card/30 border-t lg:border-t-0 border-border flex flex-col justify-center">
           <form onSubmit={onSubmit} className="max-w-xl w-full">
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground mb-2">
-              MESSAGGIO DIRETTO
-            </p>
-            <h3 className="text-2xl font-semibold text-foreground tracking-[-0.02em] mb-2">
+            <p className="text-xs font-medium text-accent mb-2">Messaggio diretto</p>
+            <h3 className="font-display text-2xl sm:text-3xl font-semibold text-foreground tracking-[-0.025em] mb-2">
               Raccontami la tua idea.
             </h3>
             <p className="text-base text-muted-foreground mb-8">
@@ -1191,9 +1164,9 @@ function Contact() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground block mb-2"
+                  className="text-sm font-medium text-foreground/85 block mb-2"
                 >
-                  Nome o Azienda *
+                  Nome o azienda *
                 </label>
                 <Input
                   id="contact-name"
@@ -1207,9 +1180,9 @@ function Contact() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground block mb-2"
+                  className="text-sm font-medium text-foreground/85 block mb-2"
                 >
-                  Indirizzo Email *
+                  Indirizzo email *
                 </label>
                 <Input
                   id="contact-email"
@@ -1225,9 +1198,9 @@ function Contact() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground block mb-2"
+                  className="text-sm font-medium text-foreground/85 block mb-2"
                 >
-                  Dettagli del Progetto *
+                  Dettagli del progetto *
                 </label>
                 <Textarea
                   id="contact-message"
@@ -1279,10 +1252,13 @@ function Footer() {
         <div className="md:col-span-5 p-6 sm:p-10 lg:p-12 space-y-3">
           <a
             href="#top"
-            className="inline-flex items-center gap-2 min-h-11 font-mono text-sm font-semibold text-foreground"
+            className="inline-flex items-center gap-2 min-h-11 font-display text-base font-semibold text-foreground"
           >
             <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
-            Walter Fida <span className="text-muted-foreground font-normal">&lt;dev/&gt;</span>
+            Walter Fida{" "}
+            <span className="font-mono text-xs text-muted-foreground font-normal">
+              &lt;dev/&gt;
+            </span>
           </a>
           <p className="text-base text-muted-foreground max-w-sm leading-relaxed">
             Sviluppo web app full-stack, backend Spring Boot e applicativi desktop JavaFX con
@@ -1292,9 +1268,7 @@ function Footer() {
 
         {/* Navigation */}
         <div className="md:col-span-4 p-6 sm:p-10 lg:p-12">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mb-3">
-            INDICE
-          </p>
+          <p className="text-xs font-semibold text-muted-foreground mb-3">Esplora</p>
           <nav aria-label="Navigazione footer" className="grid grid-cols-2 gap-x-4">
             {navLinks.map((link) => (
               <a
@@ -1311,12 +1285,12 @@ function Footer() {
         {/* Direct Links & Top */}
         <div className="md:col-span-3 p-6 sm:p-10 lg:p-12 flex flex-col items-start md:items-end justify-between gap-4">
           <div className="flex items-center gap-2 flex-wrap">
-            <Button asChild variant="outline" size="sm" className="font-mono min-h-11">
+            <Button asChild variant="outline" size="sm" className="min-h-11">
               <a href="https://github.com/Walterinho07" target="_blank" rel="noopener noreferrer">
                 <Github className="w-3.5 h-3.5" aria-hidden="true" /> GitHub
               </a>
             </Button>
-            <Button asChild variant="outline" size="sm" className="font-mono min-h-11">
+            <Button asChild variant="outline" size="sm" className="min-h-11">
               <a
                 href="https://www.linkedin.com/in/walter-fida-a7749b1bb/"
                 target="_blank"
@@ -1326,15 +1300,17 @@ function Footer() {
               </a>
             </Button>
           </div>
-          <Button asChild variant="ghost" size="sm" className="font-mono min-h-11">
+          <Button asChild variant="ghost" size="sm" className="min-h-11">
             <a href="#top">Torna in cima ↑</a>
           </Button>
         </div>
       </div>
 
-      <div className="px-6 sm:px-10 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs font-mono text-muted-foreground">
+      <div className="px-6 sm:px-10 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-muted-foreground">
         <span>© {new Date().getFullYear()} Walter Fida · Software &amp; Full-Stack Developer</span>
-        <span>CALABRIA, IT · 38.9°N · REMOTE</span>
+        <span>
+          Calabria, Italia · <span className="font-mono">38.9°N</span> · Remoto
+        </span>
       </div>
     </footer>
   );
