@@ -219,67 +219,32 @@ function Nav() {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 inset-x-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md shadow-sm">
+    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-primary focus:px-4 focus:text-sm focus:font-medium focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:pointer-events-auto focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:bg-primary focus:px-4 focus:text-sm focus:font-medium focus:text-primary-foreground"
       >
         Vai al contenuto principale
       </a>
 
-      <div className="w-full px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-        <a
-          href="#top"
-          className="flex items-center gap-2.5 font-mono text-sm tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-1 py-1"
-        >
-          <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
-          <span className="font-semibold">Walter Fida</span>
-          <span className="text-muted-foreground text-xs hidden sm:inline">&lt;dev/&gt;</span>
-        </a>
-
-        {/* Desktop Navigation Links */}
-        <nav aria-label="Navigazione principale" className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-current={isActive ? "location" : undefined}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                  isActive
-                    ? "text-foreground bg-surface-hover"
-                    : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"
-                }`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* CTA & Mobile Menu Toggle */}
-        <div className="flex items-center gap-2">
-          <Button asChild size="sm" className="min-h-10 sm:min-h-9">
-            <a href="#contact">Contattami</a>
-          </Button>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center h-11 w-11 rounded-md text-muted-foreground hover:text-foreground bg-card border border-border hover:border-border-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={mobileMenuOpen ? "Chiudi menu" : "Apri menu"}
-            aria-expanded={mobileMenuOpen}
+      {/* Centered Apple Dynamic Island Capsule (~50% desktop width) */}
+      <div
+        className={`pointer-events-auto mx-auto w-full max-w-3xl border border-border-hover bg-background/85 backdrop-blur-md dynamic-island-capsule ${
+          mobileMenuOpen ? "rounded-[26px]" : "rounded-full"
+        }`}
+      >
+        <div className="px-3 sm:px-3.5 h-13 sm:h-14 flex items-center justify-between gap-2">
+          {/* Brand Pill */}
+          <a
+            href="#top"
+            className="flex items-center gap-2 font-mono text-xs sm:text-sm tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-2.5 py-1.5 shrink-0"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-      </div>
+            <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
+            <span className="font-semibold">Walter Fida</span>
+          </a>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-border bg-card px-4 py-3">
-          <nav aria-label="Navigazione mobile" className="flex flex-col gap-1">
+          {/* Desktop Centered Navigation Links */}
+          <nav aria-label="Navigazione principale" className="hidden md:flex items-center gap-0.5">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href;
               return (
@@ -287,10 +252,9 @@ function Nav() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`min-h-11 flex items-center px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     isActive
-                      ? "bg-surface-hover text-foreground border border-border-hover"
+                      ? "text-foreground bg-surface-hover"
                       : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"
                   }`}
                 >
@@ -299,27 +263,79 @@ function Nav() {
               );
             })}
           </nav>
+
+          {/* Right Pill CTA & Mobile Morph Toggle */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <Button asChild size="sm" className="rounded-full px-4 min-h-9">
+              <a href="#contact">Contattami</a>
+            </Button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-full text-muted-foreground hover:text-foreground bg-card border border-border hover:border-border-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              aria-label={mobileMenuOpen ? "Chiudi menu" : "Apri menu"}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
-      )}
+
+        {/* Morphing Mobile Island Drawer */}
+        <div data-open={mobileMenuOpen} className="md:hidden faq-grid-panel">
+          <div className="faq-grid-inner">
+            <nav
+              aria-label="Navigazione mobile"
+              className="border-t border-border px-3 py-3 flex flex-col gap-1"
+            >
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href;
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    aria-current={isActive ? "location" : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`min-h-11 flex items-center justify-between px-4 py-2.5 rounded-2xl text-sm font-medium transition-colors ${
+                      isActive
+                        ? "bg-surface-hover text-foreground"
+                        : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && (
+                      <span
+                        className="inline-flex h-1.5 w-1.5 rounded-full bg-accent"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </a>
+                );
+              })}
+            </nav>
+          </div>
+        </div>
+      </div>
     </header>
   );
 }
 
 /* =========================================================================
-   2. HERO SECTION (Apple Dynamic Island Inspired — Centered Floating Monolith)
+   2. HERO SECTION (Full-Bleed Architectural Split — Bottom-Anchored Display + Full-Height Stage)
    ========================================================================= */
 function HeroCoreFallback() {
   return (
     <div
       role="status"
       aria-label="Caricamento 3D Core"
-      className="w-full h-full min-h-[290px] flex flex-col justify-between bg-background"
+      className="w-full max-w-md mx-auto border border-border bg-card/80 p-4"
     >
-      <div className="flex items-center justify-between px-4 py-3 border-b border-border text-[10px] uppercase tracking-[0.18em] font-mono text-muted-foreground">
+      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border text-[10px] uppercase tracking-[0.2em] font-mono text-muted-foreground">
         <span className="text-foreground">3D Core</span>
         <span>Caricamento</span>
       </div>
-      <div className="flex-1 flex items-center justify-center">
+      <div className="w-full aspect-square max-h-[340px] flex items-center justify-center bg-background border border-border">
         <Loader2 className="w-5 h-5 text-accent animate-spin" />
       </div>
     </div>
@@ -328,8 +344,8 @@ function HeroCoreFallback() {
 
 function HeroStaticFallback() {
   return (
-    <div className="w-full h-full flex flex-col justify-between bg-background font-mono text-xs">
-      <div className="flex items-center justify-between gap-2 px-5 py-3.5 border-b border-border text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+    <div className="w-full border border-border bg-card/90 font-mono text-xs">
+      <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
         <span className="flex items-center gap-2 text-foreground">
           <Terminal className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
           stack.config
@@ -339,28 +355,28 @@ function HeroStaticFallback() {
           Ready
         </span>
       </div>
-      <div className="divide-y divide-border flex-1 flex flex-col justify-center">
-        <div className="px-5 py-3.5 flex items-center justify-between gap-4">
-          <span className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-            Backend
+      <div className="divide-y divide-border">
+        <div className="px-4 py-3 flex items-center justify-between gap-4">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            01 / BACKEND
           </span>
           <span className="text-foreground text-right">Java 21 · Spring Boot 3</span>
         </div>
-        <div className="px-5 py-3.5 flex items-center justify-between gap-4">
-          <span className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-            Frontend
+        <div className="px-4 py-3 flex items-center justify-between gap-4">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            02 / FRONTEND
           </span>
-          <span className="text-foreground text-right">Angular · React · TS</span>
+          <span className="text-foreground text-right">Angular · React · TypeScript</span>
         </div>
-        <div className="px-5 py-3.5 flex items-center justify-between gap-4">
-          <span className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-            Desktop
+        <div className="px-4 py-3 flex items-center justify-between gap-4">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            03 / DESKTOP
           </span>
           <span className="text-foreground text-right">JavaFX Native · OSINT</span>
         </div>
-        <div className="px-5 py-3.5 flex items-center justify-between gap-4">
-          <span className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-            Database
+        <div className="px-4 py-3 flex items-center justify-between gap-4">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            04 / DATA
           </span>
           <span className="text-foreground text-right">PostgreSQL · SQL</span>
         </div>
@@ -371,8 +387,6 @@ function HeroStaticFallback() {
 
 function Hero() {
   const [enable3D, setEnable3D] = useState(false);
-  const [islandExpanded, setIslandExpanded] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     const desktopMq = window.matchMedia("(min-width: 1024px)");
@@ -393,196 +407,147 @@ function Hero() {
     };
   }, []);
 
-  const copyQuickEmail = () => {
-    navigator.clipboard?.writeText("info@walterfidadev.it");
-    setCopiedEmail(true);
-    toast.success("Email copiata negli appunti!");
-    setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
   return (
     <section
       id="top"
-      className="relative min-h-[calc(100svh-4rem)] flex flex-col items-center justify-center px-4 sm:px-6 py-12 sm:py-16 lg:py-20 bg-hero-blueprint border-b border-border scroll-mt-16 overflow-hidden"
+      className="relative pt-20 sm:pt-24 border-b border-border bg-background overflow-hidden"
     >
-      {/* Subtle Horizontal Blueprint Beam Across the Surrounding Dark Canvas */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/2 inset-x-0 h-px bg-border/35">
-          <div className="h-full w-48 bg-gradient-to-r from-transparent via-accent/55 to-transparent animate-beam-x" />
+      {/* Full-Bleed Structural Telemetry Bar */}
+      <div className="border-t border-b border-border grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+        <div className="px-4 sm:px-8 py-3 flex items-center gap-2">
+          <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" aria-hidden="true" />
+          <span className="text-foreground">DISPONIBILE PER PROGETTI</span>
+        </div>
+        <div className="px-4 sm:px-8 py-3 flex items-center sm:justify-center gap-2">
+          <span>LOC // CALABRIA, IT · 38.9°N</span>
+        </div>
+        <div className="px-4 sm:px-8 py-3 flex items-center sm:justify-end gap-2">
+          <span className="text-foreground">FULL-STACK + JAVAFX NATIVE</span>
         </div>
       </div>
 
-      {/* 1. Interactive Morphing Dynamic Island Status Capsule */}
-      <div className="relative z-10 w-full flex justify-center mb-6 sm:mb-8">
-        <div
-          className={`dynamic-island-capsule border border-border-hover ${
-            islandExpanded
-              ? "w-full max-w-xl rounded-[24px] p-4 sm:p-5"
-              : "w-fit max-w-full rounded-full px-3.5 py-2"
-          }`}
-        >
-          <div className="flex items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => setIslandExpanded((prev) => !prev)}
-              aria-expanded={islandExpanded}
-              className="flex items-center gap-2.5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
-            >
-              <span
-                className="inline-flex rounded-full h-2 w-2 bg-success shrink-0"
-                aria-hidden="true"
-              />
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-foreground">
-                Walter Fida
-              </span>
-              <span className="text-border-hover" aria-hidden="true">
-                |
-              </span>
-              <span className="font-mono text-[11px] text-muted-foreground">
-                Disponibile · Calabria, IT
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIslandExpanded((prev) => !prev)}
-              aria-label={islandExpanded ? "Comprimi Dynamic Island" : "Espandi Dynamic Island"}
-              className="inline-flex items-center justify-center h-7 w-7 rounded-full bg-card border border-border hover:border-border-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <ChevronRight
-                className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                  islandExpanded ? "rotate-90 text-accent" : ""
-                }`}
-                aria-hidden="true"
-              />
-            </button>
+      {/* Asymmetric 12-Col Full-Viewport Blueprint Split */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100svh-8.5rem)]">
+        {/* LEFT COLUMN (7 cols): Monumental Bottom-Anchored Editorial Typography */}
+        <div className="lg:col-span-7 lg:border-r border-border flex flex-col justify-between p-6 sm:p-10 lg:p-14 xl:p-16 relative">
+          {/* Top Coordinate Stamp */}
+          <div className="flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+            <span>[00] WALTER FIDA // PORTFOLIO</span>
+            <span className="hidden sm:inline">SOFTWARE ENGINEER</span>
           </div>
 
-          {/* Smooth Expanded Island Drawer */}
-          <div data-open={islandExpanded} className="faq-grid-panel">
-            <div className="faq-grid-inner">
-              <div className="pt-4 mt-3.5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-xs">
-                <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-accent">
-                    FULL-STACK &amp; JAVAFX NATIVE
-                  </p>
-                  <p className="text-muted-foreground">Java 21 · Spring Boot · Angular · React</p>
-                </div>
+          {/* Bottom-Anchored Monumental Headline + Action Split */}
+          <div className="mt-14 sm:mt-20 lg:mt-auto">
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
+              SOFTWARE &amp; FULL-STACK DEVELOPER
+            </p>
 
-                <button
-                  type="button"
-                  onClick={copyQuickEmail}
-                  className="inline-flex items-center justify-center gap-2 min-h-9 px-3.5 py-1.5 rounded-full bg-card border border-border hover:border-border-hover text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shrink-0"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-success" />
-                      <span>Copiata</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5 text-muted-foreground" />
-                      <span>info@walterfidadev.it</span>
-                    </>
-                  )}
-                </button>
+            <h1 className="text-[clamp(3.1rem,7.2vw,6.75rem)] font-semibold uppercase tracking-[-0.05em] leading-[0.92] text-foreground">
+              Codice
+              <br />
+              essenziale.
+            </h1>
+
+            <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
+              <div className="sm:col-span-7">
+                <p className="text-base sm:text-lg font-medium tracking-tight text-foreground mb-2">
+                  Software che funziona.
+                </p>
+                <p className="text-sm text-muted-foreground max-w-[46ch] leading-relaxed">
+                  Sviluppo web app ad alte prestazioni, backend robusti in{" "}
+                  <span className="text-foreground font-medium">Java &amp; Spring Boot</span> e
+                  applicativi desktop nativi in{" "}
+                  <span className="text-foreground font-medium">JavaFX</span>.
+                </p>
+              </div>
+
+              <div className="sm:col-span-5 flex flex-col gap-2.5">
+                <Button asChild size="lg" className="group min-h-11 w-full justify-between">
+                  <a href="#projects">
+                    <span>Esplora i progetti</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </Button>
+
+                <Button asChild variant="outline" size="lg" className="min-h-11 w-full">
+                  <a href="#contact">Parliamo del tuo progetto</a>
+                </Button>
               </div>
             </div>
           </div>
         </div>
+
+        {/* RIGHT COLUMN (5 cols): Full-Height Blueprint Stage + Embedded 2x2 Spec Matrix */}
+        <div className="lg:col-span-5 flex flex-col justify-between bg-hero-blueprint border-t lg:border-t-0 border-border relative">
+          {/* Scanning Blueprint Hairline */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="absolute top-[24%] inset-x-0 h-px bg-border/50">
+              <div className="h-full w-44 bg-gradient-to-r from-transparent via-accent/65 to-transparent animate-beam-x" />
+            </div>
+          </div>
+
+          {/* Full-Height Centerpiece Stage */}
+          <div className="relative flex-1 flex flex-col justify-center p-6 sm:p-10 lg:p-8 xl:p-10">
+            <div
+              aria-hidden="true"
+              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[10px] uppercase tracking-[0.18em] text-foreground self-start mb-4 animate-float-gentle"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+              JAVA 21 // SPRING BOOT 3
+            </div>
+
+            <SpotlightSurface className="w-full rounded-lg">
+              {enable3D ? (
+                <Suspense fallback={<HeroCoreFallback />}>
+                  <Interactive3DHeroCore />
+                </Suspense>
+              ) : (
+                <HeroStaticFallback />
+              )}
+            </SpotlightSurface>
+
+            <div
+              aria-hidden="true"
+              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground self-end mt-4 animate-float-delayed"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-foreground/60" />
+              <span className="text-foreground">JAVAFX NATIVE</span>
+              <span>· 60FPS</span>
+            </div>
+          </div>
+
+          {/* Embedded 2x2 Structural Ledger */}
+          <div className="border-t border-border bg-background/95 grid grid-cols-2 divide-x divide-y divide-border font-mono">
+            <div className="p-4 sm:p-5">
+              <p className="text-base sm:text-lg font-semibold text-foreground">04</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                PROGETTI REALI
+              </p>
+            </div>
+            <div className="p-4 sm:p-5">
+              <p className="text-base sm:text-lg font-semibold text-foreground">JAVA 21 + TS</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                FULL-STACK &amp; NATIVE
+              </p>
+            </div>
+            <div className="p-4 sm:p-5">
+              <p className="text-base sm:text-lg font-semibold text-foreground">CLEAN ARCH</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                MODULARE &amp; TIPIZZATO
+              </p>
+            </div>
+            <div className="p-4 sm:p-5">
+              <p className="text-base sm:text-lg font-semibold text-foreground">REMOTE IT</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                CALABRIA &amp; REMOTO
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
-
-      {/* 2. Centered Floating Hero Island (~55-65% desktop width, Apple sculptural framing) */}
-      <SpotlightSurface className="relative z-10 w-full max-w-4xl mx-auto rounded-[28px] sm:rounded-[32px] bg-card border border-border-hover dynamic-island-monolith overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          {/* Left Column (7 cols): Compressed Editorial Copy & Apple Pill CTAs */}
-          <div className="lg:col-span-7 p-7 sm:p-10 lg:p-11 flex flex-col justify-between gap-8">
-            <div>
-              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
-                SOFTWARE &amp; FULL-STACK DEVELOPER
-              </p>
-
-              <h1 className="text-[clamp(2.35rem,4.4vw,3.85rem)] font-semibold tracking-[-0.04em] leading-[0.98] text-foreground">
-                Codice essenziale.
-                <br />
-                <span className="text-muted-foreground">Software che funziona.</span>
-              </h1>
-
-              <p className="mt-5 text-sm sm:text-base text-muted-foreground max-w-[44ch] leading-relaxed">
-                Sviluppo web app ad alte prestazioni, backend robusti in{" "}
-                <span className="text-foreground font-medium">Java &amp; Spring Boot</span> e
-                applicativi desktop nativi in{" "}
-                <span className="text-foreground font-medium">JavaFX</span>.
-              </p>
-            </div>
-
-            {/* Apple-Style Pill CTAs */}
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3">
-              <Button
-                asChild
-                size="lg"
-                className="group min-h-11 rounded-full px-6 w-full sm:w-auto"
-              >
-                <a href="#projects">
-                  <span>Esplora i progetti</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </a>
-              </Button>
-
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="min-h-11 rounded-full px-6 w-full sm:w-auto bg-background"
-              >
-                <a href="#contact">Parliamo del tuo progetto</a>
-              </Button>
-            </div>
-          </div>
-
-          {/* Right Column (5 cols): Seamless Embedded 3D Core / Static Fallback */}
-          <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-border bg-background flex flex-col">
-            {enable3D ? (
-              <Suspense fallback={<HeroCoreFallback />}>
-                <Interactive3DHeroCore embedded />
-              </Suspense>
-            ) : (
-              <HeroStaticFallback />
-            )}
-          </div>
-        </div>
-
-        {/* Integrated Island Base Bar */}
-        <div className="border-t border-border bg-background/70 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 divide-x divide-border font-mono">
-          <div className="px-5 py-3.5">
-            <p className="text-sm font-semibold text-foreground">04</p>
-            <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-              Progetti reali
-            </p>
-          </div>
-          <div className="px-5 py-3.5">
-            <p className="text-sm font-semibold text-foreground">Java 21 + TS</p>
-            <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-              Full-Stack &amp; Native
-            </p>
-          </div>
-          <div className="px-5 py-3.5">
-            <p className="text-sm font-semibold text-foreground">Clean Arch</p>
-            <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-              Codice modulare
-            </p>
-          </div>
-          <div className="px-5 py-3.5">
-            <p className="text-sm font-semibold text-foreground">Remote IT</p>
-            <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-              Calabria &amp; Remoto
-            </p>
-          </div>
-        </div>
-      </SpotlightSurface>
     </section>
   );
 }
