@@ -2,7 +2,7 @@ import { jsxs, jsx } from "react/jsx-runtime";
 import { useRef, useState, useEffect } from "react";
 import * as THREE from "three";
 import { RefreshCw, Rotate3d, Sparkles, Box, Eye } from "lucide-react";
-function Interactive3DHeroCore() {
+function Interactive3DHeroCore({ embedded = false }) {
   const mountRef = useRef(null);
   const canvasRef = useRef(null);
   const [mode, setMode] = useState("metal");
@@ -258,134 +258,140 @@ function Interactive3DHeroCore() {
   const resetRotation = () => {
     stateRef.current.targetRotation = { x: 0.2, y: 0.4 };
   };
-  return /* @__PURE__ */ jsxs("div", { className: "relative w-full max-w-lg mx-auto border border-border bg-card overflow-hidden", children: [
-    /* @__PURE__ */ jsxs("div", { className: "relative z-10 flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[11px] font-mono select-none", children: [
-      /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
-        /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-full h-2 w-2 bg-accent", "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx("span", { className: "text-foreground uppercase tracking-[0.16em]", children: "3D Core" })
-      ] }),
-      /* @__PURE__ */ jsx(
-        "button",
-        {
-          type: "button",
-          onClick: resetRotation,
-          title: "Ripristina rotazione",
-          "aria-label": "Ripristina rotazione",
-          className: "p-1.5 rounded-sm border border-transparent hover:border-border hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          children: /* @__PURE__ */ jsx(RefreshCw, { className: "w-3.5 h-3.5" })
-        }
-      )
-    ] }),
-    /* @__PURE__ */ jsx(
-      "div",
-      {
-        ref: mountRef,
-        className: "relative w-full aspect-square max-h-[340px] sm:max-h-[380px] cursor-grab active:cursor-grabbing select-none touch-none flex items-center justify-center overflow-hidden bg-background",
-        children: webglError ? /* @__PURE__ */ jsx("div", { className: "p-6 text-center font-mono text-xs text-muted-foreground", children: "WebGL non disponibile su questo browser." }) : /* @__PURE__ */ jsx(
-          "canvas",
+  return /* @__PURE__ */ jsxs(
+    "div",
+    {
+      className: embedded ? "relative w-full h-full flex flex-col justify-between bg-background overflow-hidden" : "relative w-full max-w-lg mx-auto border border-border bg-card overflow-hidden",
+      children: [
+        /* @__PURE__ */ jsxs("div", { className: "relative z-10 flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[11px] font-mono select-none", children: [
+          /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
+            /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-full h-2 w-2 bg-accent", "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx("span", { className: "text-foreground uppercase tracking-[0.16em]", children: "3D Core" })
+          ] }),
+          /* @__PURE__ */ jsx(
+            "button",
+            {
+              type: "button",
+              onClick: resetRotation,
+              title: "Ripristina rotazione",
+              "aria-label": "Ripristina rotazione",
+              className: "p-1.5 rounded-full border border-transparent hover:border-border hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              children: /* @__PURE__ */ jsx(RefreshCw, { className: "w-3.5 h-3.5" })
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsx(
+          "div",
           {
-            ref: canvasRef,
-            "aria-label": "Modello 3D interattivo. Trascina per ruotare.",
-            className: "w-full h-full block"
+            ref: mountRef,
+            className: `relative w-full ${embedded ? "aspect-square max-h-[290px] flex-1" : "aspect-square max-h-[340px] sm:max-h-[380px]"} cursor-grab active:cursor-grabbing select-none touch-none flex items-center justify-center overflow-hidden bg-background`,
+            children: webglError ? /* @__PURE__ */ jsx("div", { className: "p-6 text-center font-mono text-xs text-muted-foreground", children: "WebGL non disponibile su questo browser." }) : /* @__PURE__ */ jsx(
+              "canvas",
+              {
+                ref: canvasRef,
+                "aria-label": "Modello 3D interattivo. Trascina per ruotare.",
+                className: "w-full h-full block"
+              }
+            )
           }
-        )
-      }
-    ),
-    /* @__PURE__ */ jsxs("div", { className: "relative z-10 p-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono bg-card", children: [
-      /* @__PURE__ */ jsxs(
-        "div",
-        {
-          role: "group",
-          "aria-label": "Seleziona geometria 3D",
-          className: "flex items-center gap-1 bg-background p-1 border border-border",
-          children: [
-            /* @__PURE__ */ jsxs(
-              "button",
-              {
-                type: "button",
-                "aria-pressed": shape === "knot",
-                onClick: () => setShape("knot"),
-                className: `px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "knot" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-                children: [
-                  /* @__PURE__ */ jsx(Rotate3d, { className: "w-3 h-3" }),
-                  /* @__PURE__ */ jsx("span", { children: "Knot" })
-                ]
-              }
-            ),
-            /* @__PURE__ */ jsxs(
-              "button",
-              {
-                type: "button",
-                "aria-pressed": shape === "sphere",
-                onClick: () => setShape("sphere"),
-                className: `px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "sphere" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-                children: [
-                  /* @__PURE__ */ jsx(Sparkles, { className: "w-3 h-3" }),
-                  /* @__PURE__ */ jsx("span", { children: "Sfera" })
-                ]
-              }
-            ),
-            /* @__PURE__ */ jsxs(
-              "button",
-              {
-                type: "button",
-                "aria-pressed": shape === "torus",
-                onClick: () => setShape("torus"),
-                className: `px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "torus" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-                children: [
-                  /* @__PURE__ */ jsx(Box, { className: "w-3 h-3" }),
-                  /* @__PURE__ */ jsx("span", { children: "Torus" })
-                ]
-              }
-            )
-          ]
-        }
-      ),
-      /* @__PURE__ */ jsxs(
-        "div",
-        {
-          role: "group",
-          "aria-label": "Seleziona materiale 3D",
-          className: "flex items-center gap-1 bg-background p-1 border border-border",
-          children: [
-            /* @__PURE__ */ jsx(
-              "button",
-              {
-                type: "button",
-                "aria-pressed": mode === "metal",
-                onClick: () => setMode("metal"),
-                className: `px-2.5 py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "metal" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-                children: "Titanio"
-              }
-            ),
-            /* @__PURE__ */ jsx(
-              "button",
-              {
-                type: "button",
-                "aria-pressed": mode === "brass",
-                onClick: () => setMode("brass"),
-                className: `px-2.5 py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "brass" ? "bg-accent/15 text-accent font-medium border border-accent/35" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-                children: "Ottone"
-              }
-            ),
-            /* @__PURE__ */ jsxs(
-              "button",
-              {
-                type: "button",
-                "aria-pressed": mode === "wireframe",
-                onClick: () => setMode("wireframe"),
-                className: `px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "wireframe" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-                children: [
-                  /* @__PURE__ */ jsx(Eye, { className: "w-3 h-3" }),
-                  /* @__PURE__ */ jsx("span", { children: "Mesh" })
-                ]
-              }
-            )
-          ]
-        }
-      )
-    ] })
-  ] });
+        ),
+        /* @__PURE__ */ jsxs("div", { className: "relative z-10 p-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono bg-card/70", children: [
+          /* @__PURE__ */ jsxs(
+            "div",
+            {
+              role: "group",
+              "aria-label": "Seleziona geometria 3D",
+              className: "flex items-center gap-0.5 bg-background p-0.5 rounded-full border border-border",
+              children: [
+                /* @__PURE__ */ jsxs(
+                  "button",
+                  {
+                    type: "button",
+                    "aria-pressed": shape === "knot",
+                    onClick: () => setShape("knot"),
+                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "knot" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    children: [
+                      /* @__PURE__ */ jsx(Rotate3d, { className: "w-3 h-3" }),
+                      /* @__PURE__ */ jsx("span", { children: "Knot" })
+                    ]
+                  }
+                ),
+                /* @__PURE__ */ jsxs(
+                  "button",
+                  {
+                    type: "button",
+                    "aria-pressed": shape === "sphere",
+                    onClick: () => setShape("sphere"),
+                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "sphere" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    children: [
+                      /* @__PURE__ */ jsx(Sparkles, { className: "w-3 h-3" }),
+                      /* @__PURE__ */ jsx("span", { children: "Sfera" })
+                    ]
+                  }
+                ),
+                /* @__PURE__ */ jsxs(
+                  "button",
+                  {
+                    type: "button",
+                    "aria-pressed": shape === "torus",
+                    onClick: () => setShape("torus"),
+                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "torus" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    children: [
+                      /* @__PURE__ */ jsx(Box, { className: "w-3 h-3" }),
+                      /* @__PURE__ */ jsx("span", { children: "Torus" })
+                    ]
+                  }
+                )
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsxs(
+            "div",
+            {
+              role: "group",
+              "aria-label": "Seleziona materiale 3D",
+              className: "flex items-center gap-0.5 bg-background p-0.5 rounded-full border border-border",
+              children: [
+                /* @__PURE__ */ jsx(
+                  "button",
+                  {
+                    type: "button",
+                    "aria-pressed": mode === "metal",
+                    onClick: () => setMode("metal"),
+                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "metal" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    children: "Titanio"
+                  }
+                ),
+                /* @__PURE__ */ jsx(
+                  "button",
+                  {
+                    type: "button",
+                    "aria-pressed": mode === "brass",
+                    onClick: () => setMode("brass"),
+                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "brass" ? "bg-accent/20 text-accent font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    children: "Ottone"
+                  }
+                ),
+                /* @__PURE__ */ jsxs(
+                  "button",
+                  {
+                    type: "button",
+                    "aria-pressed": mode === "wireframe",
+                    onClick: () => setMode("wireframe"),
+                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "wireframe" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    children: [
+                      /* @__PURE__ */ jsx(Eye, { className: "w-3 h-3" }),
+                      /* @__PURE__ */ jsx("span", { children: "Mesh" })
+                    ]
+                  }
+                )
+              ]
+            }
+          )
+        ] })
+      ]
+    }
+  );
 }
 export {
   Interactive3DHeroCore,

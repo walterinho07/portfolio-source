@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Sparkles, Rotate3d, Eye, Box, RefreshCw } from "lucide-react";
 
-export function Interactive3DHeroCore() {
+export function Interactive3DHeroCore({ embedded = false }: { embedded?: boolean }) {
   const mountRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -331,7 +331,13 @@ export function Interactive3DHeroCore() {
   };
 
   return (
-    <div className="relative w-full max-w-lg mx-auto border border-border bg-card overflow-hidden">
+    <div
+      className={
+        embedded
+          ? "relative w-full h-full flex flex-col justify-between bg-background overflow-hidden"
+          : "relative w-full max-w-lg mx-auto border border-border bg-card overflow-hidden"
+      }
+    >
       {/* Minimal Header */}
       <div className="relative z-10 flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[11px] font-mono select-none">
         <div className="flex items-center gap-2">
@@ -344,7 +350,7 @@ export function Interactive3DHeroCore() {
           onClick={resetRotation}
           title="Ripristina rotazione"
           aria-label="Ripristina rotazione"
-          className="p-1.5 rounded-sm border border-transparent hover:border-border hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="p-1.5 rounded-full border border-transparent hover:border-border hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <RefreshCw className="w-3.5 h-3.5" />
         </button>
@@ -353,7 +359,11 @@ export function Interactive3DHeroCore() {
       {/* WebGL Canvas Viewport (Zero text overlays) */}
       <div
         ref={mountRef}
-        className="relative w-full aspect-square max-h-[340px] sm:max-h-[380px] cursor-grab active:cursor-grabbing select-none touch-none flex items-center justify-center overflow-hidden bg-background"
+        className={`relative w-full ${
+          embedded
+            ? "aspect-square max-h-[290px] flex-1"
+            : "aspect-square max-h-[340px] sm:max-h-[380px]"
+        } cursor-grab active:cursor-grabbing select-none touch-none flex items-center justify-center overflow-hidden bg-background`}
       >
         {webglError ? (
           <div className="p-6 text-center font-mono text-xs text-muted-foreground">
@@ -369,21 +379,21 @@ export function Interactive3DHeroCore() {
       </div>
 
       {/* Interactive Controls Bar */}
-      <div className="relative z-10 p-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono bg-card">
+      <div className="relative z-10 p-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono bg-card/70">
         {/* Geometry Selector */}
         <div
           role="group"
           aria-label="Seleziona geometria 3D"
-          className="flex items-center gap-1 bg-background p-1 border border-border"
+          className="flex items-center gap-0.5 bg-background p-0.5 rounded-full border border-border"
         >
           <button
             type="button"
             aria-pressed={shape === "knot"}
             onClick={() => setShape("knot")}
-            className={`px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               shape === "knot"
-                ? "bg-surface-hover text-foreground font-medium border border-border-hover"
-                : "text-muted-foreground hover:text-foreground border border-transparent"
+                ? "bg-surface-hover text-foreground font-medium"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Rotate3d className="w-3 h-3" />
@@ -393,10 +403,10 @@ export function Interactive3DHeroCore() {
             type="button"
             aria-pressed={shape === "sphere"}
             onClick={() => setShape("sphere")}
-            className={`px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               shape === "sphere"
-                ? "bg-surface-hover text-foreground font-medium border border-border-hover"
-                : "text-muted-foreground hover:text-foreground border border-transparent"
+                ? "bg-surface-hover text-foreground font-medium"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Sparkles className="w-3 h-3" />
@@ -406,10 +416,10 @@ export function Interactive3DHeroCore() {
             type="button"
             aria-pressed={shape === "torus"}
             onClick={() => setShape("torus")}
-            className={`px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               shape === "torus"
-                ? "bg-surface-hover text-foreground font-medium border border-border-hover"
-                : "text-muted-foreground hover:text-foreground border border-transparent"
+                ? "bg-surface-hover text-foreground font-medium"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Box className="w-3 h-3" />
@@ -421,16 +431,16 @@ export function Interactive3DHeroCore() {
         <div
           role="group"
           aria-label="Seleziona materiale 3D"
-          className="flex items-center gap-1 bg-background p-1 border border-border"
+          className="flex items-center gap-0.5 bg-background p-0.5 rounded-full border border-border"
         >
           <button
             type="button"
             aria-pressed={mode === "metal"}
             onClick={() => setMode("metal")}
-            className={`px-2.5 py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               mode === "metal"
-                ? "bg-surface-hover text-foreground font-medium border border-border-hover"
-                : "text-muted-foreground hover:text-foreground border border-transparent"
+                ? "bg-surface-hover text-foreground font-medium"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             Titanio
@@ -439,10 +449,10 @@ export function Interactive3DHeroCore() {
             type="button"
             aria-pressed={mode === "brass"}
             onClick={() => setMode("brass")}
-            className={`px-2.5 py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               mode === "brass"
-                ? "bg-accent/15 text-accent font-medium border border-accent/35"
-                : "text-muted-foreground hover:text-foreground border border-transparent"
+                ? "bg-accent/20 text-accent font-medium"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             Ottone
@@ -451,10 +461,10 @@ export function Interactive3DHeroCore() {
             type="button"
             aria-pressed={mode === "wireframe"}
             onClick={() => setMode("wireframe")}
-            className={`px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               mode === "wireframe"
-                ? "bg-surface-hover text-foreground font-medium border border-border-hover"
-                : "text-muted-foreground hover:text-foreground border border-transparent"
+                ? "bg-surface-hover text-foreground font-medium"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Eye className="w-3 h-3" />
