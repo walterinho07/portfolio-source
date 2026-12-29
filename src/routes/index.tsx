@@ -390,7 +390,7 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 scroll-mt-24 bg-tech-dots"
+      className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 scroll-mt-24 bg-hero-blueprint"
     >
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -440,20 +440,32 @@ function Hero() {
           </div>
         </div>
 
-        {/* Specifications Bar */}
-        <div className="mt-14 pt-6 border-t border-border flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-muted-foreground">
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-foreground/60" aria-hidden="true" />
-            Architettura Pulita
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-            Full-Stack + Desktop Native
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true" />
-            Disponibilità Immediata
-          </span>
+        {/* Engineering Ledger Bar */}
+        <div className="mt-14 rounded-lg border border-border bg-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-border">
+          <div className="p-4 sm:p-5">
+            <p className="font-mono text-lg sm:text-xl font-semibold text-foreground">04</p>
+            <p className="mt-0.5 font-mono text-xs text-muted-foreground">
+              Progetti reali &amp; attivi
+            </p>
+          </div>
+          <div className="p-4 sm:p-5">
+            <p className="font-mono text-lg sm:text-xl font-semibold text-foreground">
+              Java 21 + TS
+            </p>
+            <p className="mt-0.5 font-mono text-xs text-muted-foreground">
+              Full-Stack &amp; Desktop Native
+            </p>
+          </div>
+          <div className="p-4 sm:p-5">
+            <p className="font-mono text-lg sm:text-xl font-semibold text-accent">Clean Arch</p>
+            <p className="mt-0.5 font-mono text-xs text-muted-foreground">
+              Codice modulare &amp; tipizzato
+            </p>
+          </div>
+          <div className="p-4 sm:p-5">
+            <p className="font-mono text-lg sm:text-xl font-semibold text-success">Attivo</p>
+            <p className="mt-0.5 font-mono text-xs text-muted-foreground">Calabria, IT · Remoto</p>
+          </div>
         </div>
       </div>
     </section>
@@ -461,59 +473,157 @@ function Hero() {
 }
 
 /* =========================================================================
-   3. PROJECTS SECTION (01 / PROGETTI)
+   3. PROJECTS SECTION (01 / PROGETTI — Flagship + Asymmetric Editorial Grid)
    ========================================================================= */
+function ProjectStatusBadge({ done, status }: { done: boolean; status: string }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md border shrink-0 ${
+        done
+          ? "border-success/30 bg-success/10 text-success"
+          : "border-warning/30 bg-warning/10 text-warning"
+      }`}
+    >
+      {done ? (
+        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+      ) : (
+        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+      )}
+      {status}
+    </span>
+  );
+}
+
+function FeaturedProjectCard({
+  project,
+  total,
+  onOpen,
+}: {
+  project: Project;
+  total: number;
+  onOpen: (p: Project) => void;
+}) {
+  return (
+    <article className="group rounded-lg bg-card border border-border overflow-hidden transition-colors hover:border-border-hover grid grid-cols-1 lg:grid-cols-12">
+      {/* Left: Framed Desktop Preview */}
+      {project.images && project.images.length > 0 && (
+        <div className="lg:col-span-7 bg-background border-b lg:border-b-0 lg:border-r border-border flex flex-col">
+          <div className="px-4 py-2.5 border-b border-border flex items-center justify-between font-mono text-[11px] text-muted-foreground">
+            <span className="flex items-center gap-2 text-foreground">
+              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
+              {project.name} · {project.type}
+            </span>
+            <span>01 / {`0${total}`}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => onOpen(project)}
+            aria-label={`Apri galleria screenshot di ${project.name}`}
+            className="w-full text-left cursor-pointer relative group/img aspect-video flex-1 block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <img
+              src={project.images[0]}
+              alt={`Anteprima ${project.name}`}
+              className="w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-[1.02]"
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="absolute inset-0 bg-background/70 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-end p-4">
+              <span className="text-xs font-mono text-foreground inline-flex items-center gap-1.5 bg-card px-3 py-1.5 rounded-md border border-border-hover">
+                Esplora screenshot <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
+            </div>
+          </button>
+        </div>
+      )}
+
+      {/* Right: Editorial Case Study Specs */}
+      <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span className="font-mono text-xs uppercase tracking-wider text-accent">
+              Flagship Case Study
+            </span>
+            <ProjectStatusBadge done={project.done} status={project.status} />
+          </div>
+
+          <h3 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-[-0.02em] mb-3">
+            {project.name}
+          </h3>
+
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-[65ch] mb-6">
+            {project.longDescription || project.description}
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3">
+          <Button variant="default" size="sm" onClick={() => onOpen(project)} className="min-h-10">
+            Dettagli progetto <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Button>
+
+          {project.github && (
+            <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
+              <a href={project.github} target="_blank" rel="noopener noreferrer">
+                <Github className="h-3.5 w-3.5" aria-hidden="true" /> Codice GitHub
+              </a>
+            </Button>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function ProjectCard({
   project,
   index,
   total,
   onOpen,
+  compact = false,
 }: {
   project: Project;
   index: number;
   total: number;
   onOpen: (p: Project) => void;
+  compact?: boolean;
 }) {
   return (
-    <article className="group rounded-lg bg-card border border-border p-6 flex flex-col justify-between transition-colors hover:border-border-hover hover:bg-surface-hover">
+    <article className="group rounded-lg bg-card border border-border p-5 sm:p-6 flex flex-col justify-between transition-colors hover:border-border-hover hover:bg-surface-hover h-full">
       <div>
-        <div className="flex items-start justify-between gap-4 mb-4">
+        <div className="flex items-start justify-between gap-3 mb-3">
           <div>
-            <div className="flex items-center gap-2 mb-1.5 font-mono text-xs">
+            <div className="flex items-center gap-2 mb-1 font-mono text-xs">
               <span className="text-accent font-medium">
                 {`0${index + 1}`} / {`0${total}`}
               </span>
               <span className="text-muted-foreground">·</span>
               <span className="uppercase tracking-wider text-muted-foreground">{project.type}</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+            <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight">
               {project.name}
             </h3>
           </div>
 
-          {/* Semantic Status Badge (Icon + Text) */}
-          <span
-            className={`inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md border shrink-0 ${
-              project.done
-                ? "border-success/30 bg-success/10 text-success"
-                : "border-warning/30 bg-warning/10 text-warning"
-            }`}
-          >
-            {project.done ? (
-              <CheckCircle2 className="h-3.5 w-3.5" />
-            ) : (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            )}
-            {project.status}
-          </span>
+          <ProjectStatusBadge done={project.done} status={project.status} />
         </div>
 
-        <p className="text-muted-foreground text-sm leading-relaxed max-w-[65ch] mb-5">
+        <p className="text-muted-foreground text-sm leading-relaxed max-w-[65ch] mb-4">
           {project.description}
         </p>
 
-        {/* Screenshot Preview */}
-        {project.images && project.images.length > 0 && (
+        {/* Screenshot Preview (Full aspect-video on wide card, omitted in compact rows for rhythm) */}
+        {!compact && project.images && project.images.length > 0 && (
           <button
             type="button"
             onClick={() => onOpen(project)}
@@ -536,7 +646,7 @@ function ProjectCard({
         )}
 
         {/* Monospace Tech Stack Badges */}
-        <div className="flex flex-wrap gap-2 mb-5">
+        <div className="flex flex-wrap gap-2 mb-4">
           {project.stack.map((tech) => (
             <span
               key={tech}
@@ -577,6 +687,8 @@ function Projects() {
     setOpen(true);
   };
 
+  const [flagship, secondary, ...compactProjects] = projects;
+
   return (
     <section
       id="projects"
@@ -599,17 +711,34 @@ function Projects() {
           </p>
         </div>
 
-        {/* Project Cards Grid */}
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((p, idx) => (
-            <ProjectCard
-              key={p.name}
-              project={p}
-              index={idx}
-              total={projects.length}
-              onOpen={openProject}
-            />
-          ))}
+        {/* Asymmetric Project Showcase: Flagship (12-col) + Secondary (7-col) + Compact Stack (5-col) */}
+        <div className="space-y-6">
+          <FeaturedProjectCard project={flagship} total={projects.length} onOpen={openProject} />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7">
+              <ProjectCard
+                project={secondary}
+                index={1}
+                total={projects.length}
+                onOpen={openProject}
+              />
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col gap-6">
+              {compactProjects.map((p, idx) => (
+                <div key={p.name} className="flex-1">
+                  <ProjectCard
+                    project={p}
+                    index={idx + 2}
+                    total={projects.length}
+                    onOpen={openProject}
+                    compact
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Project Gallery Modal */}
@@ -710,7 +839,7 @@ function Projects() {
 }
 
 /* =========================================================================
-   4. SERVICES & CAPABILITIES (04 / SERVIZI)
+   4. SERVICES & CAPABILITIES (04 / SERVIZI — Editorial Hairline Index)
    ========================================================================= */
 function Services() {
   return (
@@ -719,52 +848,63 @@ function Services() {
       className="relative px-4 sm:px-6 py-20 sm:py-24 border-t border-border scroll-mt-24"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-          <div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Sticky Left Overview */}
+          <div className="lg:col-span-4 lg:sticky lg:top-24">
             <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
               04 / Servizi &amp; Competenze
             </p>
             <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
               Soluzioni progettate per durare.
             </h2>
+            <p className="mt-4 text-muted-foreground max-w-[65ch] text-sm sm:text-base leading-relaxed">
+              Dalla digitalizzazione di attività locali fino ad architetture scalabili: software
+              stabile, veloce e senza dipendenze fragili.
+            </p>
+            <div className="mt-6">
+              <Button asChild variant="outline" size="sm" className="min-h-10">
+                <a href="#contact">
+                  Richiedi una valutazione <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
           </div>
-          <p className="text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed">
-            Dalla digitalizzazione di attività locali fino ad architetture scalabili: software
-            stabile, veloce e senza dipendenze fragili.
-          </p>
-        </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {services.map((s) => (
-            <article
-              key={s.title}
-              className="rounded-lg bg-card border border-border p-6 flex flex-col justify-between transition-colors hover:border-border-hover hover:bg-surface-hover"
-            >
-              <div>
-                <div className="w-10 h-10 rounded-md bg-background border border-border text-foreground flex items-center justify-center mb-4">
-                  <s.icon className="h-5 w-5" />
-                </div>
-                <h3 className="font-semibold text-base sm:text-lg mb-2 text-foreground tracking-tight">
-                  {s.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5 max-w-[65ch]">
-                  {s.desc}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-border space-y-1.5">
-                {s.highlights.map((h) => (
-                  <div
-                    key={h}
-                    className="flex items-center gap-2 text-xs font-mono text-muted-foreground"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent/70" aria-hidden="true" />
-                    <span>{h}</span>
+          {/* Right Hairline Specification List */}
+          <div className="lg:col-span-8 border-t border-border divide-y divide-border">
+            {services.map((s, idx) => (
+              <article
+                key={s.title}
+                className="group py-6 sm:py-7 px-3 -mx-3 rounded-lg transition-colors hover:bg-card flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6"
+              >
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="font-mono text-xs text-accent w-6">{`0${idx + 1}`}</span>
+                  <div className="w-10 h-10 rounded-md bg-card border border-border group-hover:border-border-hover text-foreground flex items-center justify-center transition-colors">
+                    <s.icon className="h-4 w-4" aria-hidden="true" />
                   </div>
-                ))}
-              </div>
-            </article>
-          ))}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-semibold text-base sm:text-lg text-foreground tracking-tight mb-1.5">
+                    {s.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed max-w-[65ch] mb-3.5">
+                    {s.desc}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {s.highlights.map((h) => (
+                      <span
+                        key={h}
+                        className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
+                      >
+                        {h}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -985,39 +1125,75 @@ function Contact() {
 }
 
 /* =========================================================================
-   6. FOOTER
+   6. FOOTER (Architectural 3-Column Sign-Off)
    ========================================================================= */
 function Footer() {
   return (
-    <footer className="relative px-4 sm:px-6 py-10 border-t border-border bg-background">
-      <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
-          <span className="text-foreground">
-            © {new Date().getFullYear()} Walter Fida · Software &amp; Full-Stack Developer
-          </span>
+    <footer className="relative px-4 sm:px-6 pt-14 pb-10 border-t border-border bg-background">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-border">
+          {/* Identity */}
+          <div className="md:col-span-5 space-y-3">
+            <a
+              href="#top"
+              className="inline-flex items-center gap-2 font-mono text-sm font-semibold text-foreground"
+            >
+              <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
+              Walter Fida <span className="text-muted-foreground font-normal">&lt;dev/&gt;</span>
+            </a>
+            <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
+              Sviluppo web app full-stack, backend Spring Boot e applicativi desktop JavaFX con
+              architettura pulita.
+            </p>
+          </div>
+
+          {/* Navigation */}
+          <div className="md:col-span-4">
+            <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-3">
+              Indice
+            </p>
+            <nav aria-label="Navigazione footer" className="grid grid-cols-2 gap-y-2 gap-x-4">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          {/* Direct Links & Top */}
+          <div className="md:col-span-3 flex flex-col items-start md:items-end justify-between gap-4">
+            <div className="flex items-center gap-2 flex-wrap">
+              <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
+                <a href="https://github.com/Walterinho07" target="_blank" rel="noopener noreferrer">
+                  <Github className="w-3.5 h-3.5" aria-hidden="true" /> GitHub
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
+                <a
+                  href="https://www.linkedin.com/in/walter-fida-a7749b1bb/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Linkedin className="w-3.5 h-3.5 text-accent" aria-hidden="true" /> LinkedIn
+                </a>
+              </Button>
+            </div>
+            <Button asChild variant="ghost" size="sm" className="font-mono min-h-10">
+              <a href="#top">Torna in cima ↑</a>
+            </Button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap justify-center">
-          <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
-            <a href="https://github.com/Walterinho07" target="_blank" rel="noopener noreferrer">
-              <Github className="w-3.5 h-3.5" aria-hidden="true" /> GitHub
-            </a>
-          </Button>
-
-          <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
-            <a
-              href="https://www.linkedin.com/in/walter-fida-a7749b1bb/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Linkedin className="w-3.5 h-3.5 text-accent" aria-hidden="true" /> LinkedIn
-            </a>
-          </Button>
-
-          <Button asChild variant="ghost" size="sm" className="font-mono min-h-10">
-            <a href="#top">Torna in cima ↑</a>
-          </Button>
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-muted-foreground">
+          <span>
+            © {new Date().getFullYear()} Walter Fida · Software &amp; Full-Stack Developer
+          </span>
+          <span>CALABRIA, IT · 38.9°N · REMOTE</span>
         </div>
       </div>
     </footer>

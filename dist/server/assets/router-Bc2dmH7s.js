@@ -9,7 +9,7 @@ import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-const appCss = "/assets/styles-Bym4XIaM.css";
+const appCss = "/assets/styles-BQo5rp8n.css";
 const Toaster = ({ ...props }) => {
   return /* @__PURE__ */ jsx(
     Toaster$1,
@@ -1097,7 +1097,7 @@ function Hero() {
     "section",
     {
       id: "top",
-      className: "relative pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 scroll-mt-24 bg-tech-dots",
+      className: "relative pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 scroll-mt-24 bg-hero-blueprint",
       children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-6xl", children: [
         /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center", children: [
           /* @__PURE__ */ jsxs("div", { className: "lg:col-span-7 flex flex-col items-start text-left", children: [
@@ -1131,35 +1131,127 @@ function Hero() {
           ] }),
           /* @__PURE__ */ jsx("div", { className: "lg:col-span-5 w-full flex justify-center", children: enable3D ? /* @__PURE__ */ jsx(Suspense, { fallback: /* @__PURE__ */ jsx(HeroCoreFallback, {}), children: /* @__PURE__ */ jsx(Interactive3DHeroCore, {}) }) : /* @__PURE__ */ jsx(HeroStaticFallback, {}) })
         ] }),
-        /* @__PURE__ */ jsxs("div", { className: "mt-14 pt-6 border-t border-border flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-muted-foreground", children: [
-          /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-2", children: [
-            /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-foreground/60", "aria-hidden": "true" }),
-            "Architettura Pulita"
+        /* @__PURE__ */ jsxs("div", { className: "mt-14 rounded-lg border border-border bg-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-border", children: [
+          /* @__PURE__ */ jsxs("div", { className: "p-4 sm:p-5", children: [
+            /* @__PURE__ */ jsx("p", { className: "font-mono text-lg sm:text-xl font-semibold text-foreground", children: "04" }),
+            /* @__PURE__ */ jsx("p", { className: "mt-0.5 font-mono text-xs text-muted-foreground", children: "Progetti reali & attivi" })
           ] }),
-          /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-2", children: [
-            /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-accent", "aria-hidden": "true" }),
-            "Full-Stack + Desktop Native"
+          /* @__PURE__ */ jsxs("div", { className: "p-4 sm:p-5", children: [
+            /* @__PURE__ */ jsx("p", { className: "font-mono text-lg sm:text-xl font-semibold text-foreground", children: "Java 21 + TS" }),
+            /* @__PURE__ */ jsx("p", { className: "mt-0.5 font-mono text-xs text-muted-foreground", children: "Full-Stack & Desktop Native" })
           ] }),
-          /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-2", children: [
-            /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-success", "aria-hidden": "true" }),
-            "Disponibilità Immediata"
+          /* @__PURE__ */ jsxs("div", { className: "p-4 sm:p-5", children: [
+            /* @__PURE__ */ jsx("p", { className: "font-mono text-lg sm:text-xl font-semibold text-accent", children: "Clean Arch" }),
+            /* @__PURE__ */ jsx("p", { className: "mt-0.5 font-mono text-xs text-muted-foreground", children: "Codice modulare & tipizzato" })
+          ] }),
+          /* @__PURE__ */ jsxs("div", { className: "p-4 sm:p-5", children: [
+            /* @__PURE__ */ jsx("p", { className: "font-mono text-lg sm:text-xl font-semibold text-success", children: "Attivo" }),
+            /* @__PURE__ */ jsx("p", { className: "mt-0.5 font-mono text-xs text-muted-foreground", children: "Calabria, IT · Remoto" })
           ] })
         ] })
       ] })
     }
   );
 }
+function ProjectStatusBadge({ done, status }) {
+  return /* @__PURE__ */ jsxs(
+    "span",
+    {
+      className: `inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md border shrink-0 ${done ? "border-success/30 bg-success/10 text-success" : "border-warning/30 bg-warning/10 text-warning"}`,
+      children: [
+        done ? /* @__PURE__ */ jsx(CheckCircle2, { className: "h-3.5 w-3.5", "aria-hidden": "true" }) : /* @__PURE__ */ jsx(Loader2, { className: "h-3.5 w-3.5 animate-spin", "aria-hidden": "true" }),
+        status
+      ]
+    }
+  );
+}
+function FeaturedProjectCard({
+  project,
+  total,
+  onOpen
+}) {
+  return /* @__PURE__ */ jsxs("article", { className: "group rounded-lg bg-card border border-border overflow-hidden transition-colors hover:border-border-hover grid grid-cols-1 lg:grid-cols-12", children: [
+    project.images && project.images.length > 0 && /* @__PURE__ */ jsxs("div", { className: "lg:col-span-7 bg-background border-b lg:border-b-0 lg:border-r border-border flex flex-col", children: [
+      /* @__PURE__ */ jsxs("div", { className: "px-4 py-2.5 border-b border-border flex items-center justify-between font-mono text-[11px] text-muted-foreground", children: [
+        /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-2 text-foreground", children: [
+          /* @__PURE__ */ jsx("span", { className: "w-2 h-2 rounded-full bg-accent", "aria-hidden": "true" }),
+          project.name,
+          " · ",
+          project.type
+        ] }),
+        /* @__PURE__ */ jsxs("span", { children: [
+          "01 / ",
+          `0${total}`
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs(
+        "button",
+        {
+          type: "button",
+          onClick: () => onOpen(project),
+          "aria-label": `Apri galleria screenshot di ${project.name}`,
+          className: "w-full text-left cursor-pointer relative group/img aspect-video flex-1 block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          children: [
+            /* @__PURE__ */ jsx(
+              "img",
+              {
+                src: project.images[0],
+                alt: `Anteprima ${project.name}`,
+                className: "w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-[1.02]",
+                loading: "lazy",
+                decoding: "async"
+              }
+            ),
+            /* @__PURE__ */ jsx("div", { className: "absolute inset-0 bg-background/70 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-end p-4", children: /* @__PURE__ */ jsxs("span", { className: "text-xs font-mono text-foreground inline-flex items-center gap-1.5 bg-card px-3 py-1.5 rounded-md border border-border-hover", children: [
+              "Esplora screenshot ",
+              /* @__PURE__ */ jsx(ExternalLink, { className: "w-3.5 h-3.5", "aria-hidden": "true" })
+            ] }) })
+          ]
+        }
+      )
+    ] }),
+    /* @__PURE__ */ jsxs("div", { className: "lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6", children: [
+      /* @__PURE__ */ jsxs("div", { children: [
+        /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center justify-between gap-2 mb-4", children: [
+          /* @__PURE__ */ jsx("span", { className: "font-mono text-xs uppercase tracking-wider text-accent", children: "Flagship Case Study" }),
+          /* @__PURE__ */ jsx(ProjectStatusBadge, { done: project.done, status: project.status })
+        ] }),
+        /* @__PURE__ */ jsx("h3", { className: "text-2xl sm:text-3xl font-semibold text-foreground tracking-[-0.02em] mb-3", children: project.name }),
+        /* @__PURE__ */ jsx("p", { className: "text-muted-foreground text-sm sm:text-base leading-relaxed max-w-[65ch] mb-6", children: project.longDescription || project.description }),
+        /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2", children: project.stack.map((tech) => /* @__PURE__ */ jsx(
+          "span",
+          {
+            className: "font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground",
+            children: tech
+          },
+          tech
+        )) })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3", children: [
+        /* @__PURE__ */ jsxs(Button, { variant: "default", size: "sm", onClick: () => onOpen(project), className: "min-h-10", children: [
+          "Dettagli progetto ",
+          /* @__PURE__ */ jsx(ChevronRight, { className: "h-3.5 w-3.5", "aria-hidden": "true" })
+        ] }),
+        project.github && /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsxs("a", { href: project.github, target: "_blank", rel: "noopener noreferrer", children: [
+          /* @__PURE__ */ jsx(Github, { className: "h-3.5 w-3.5", "aria-hidden": "true" }),
+          " Codice GitHub"
+        ] }) })
+      ] })
+    ] })
+  ] });
+}
 function ProjectCard({
   project,
   index,
   total,
-  onOpen
+  onOpen,
+  compact = false
 }) {
-  return /* @__PURE__ */ jsxs("article", { className: "group rounded-lg bg-card border border-border p-6 flex flex-col justify-between transition-colors hover:border-border-hover hover:bg-surface-hover", children: [
+  return /* @__PURE__ */ jsxs("article", { className: "group rounded-lg bg-card border border-border p-5 sm:p-6 flex flex-col justify-between transition-colors hover:border-border-hover hover:bg-surface-hover h-full", children: [
     /* @__PURE__ */ jsxs("div", { children: [
-      /* @__PURE__ */ jsxs("div", { className: "flex items-start justify-between gap-4 mb-4", children: [
+      /* @__PURE__ */ jsxs("div", { className: "flex items-start justify-between gap-3 mb-3", children: [
         /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 mb-1.5 font-mono text-xs", children: [
+          /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 mb-1 font-mono text-xs", children: [
             /* @__PURE__ */ jsxs("span", { className: "text-accent font-medium", children: [
               `0${index + 1}`,
               " / ",
@@ -1168,21 +1260,12 @@ function ProjectCard({
             /* @__PURE__ */ jsx("span", { className: "text-muted-foreground", children: "·" }),
             /* @__PURE__ */ jsx("span", { className: "uppercase tracking-wider text-muted-foreground", children: project.type })
           ] }),
-          /* @__PURE__ */ jsx("h3", { className: "text-xl sm:text-2xl font-semibold text-foreground tracking-tight", children: project.name })
+          /* @__PURE__ */ jsx("h3", { className: "text-lg sm:text-xl font-semibold text-foreground tracking-tight", children: project.name })
         ] }),
-        /* @__PURE__ */ jsxs(
-          "span",
-          {
-            className: `inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md border shrink-0 ${project.done ? "border-success/30 bg-success/10 text-success" : "border-warning/30 bg-warning/10 text-warning"}`,
-            children: [
-              project.done ? /* @__PURE__ */ jsx(CheckCircle2, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsx(Loader2, { className: "h-3.5 w-3.5 animate-spin" }),
-              project.status
-            ]
-          }
-        )
+        /* @__PURE__ */ jsx(ProjectStatusBadge, { done: project.done, status: project.status })
       ] }),
-      /* @__PURE__ */ jsx("p", { className: "text-muted-foreground text-sm leading-relaxed max-w-[65ch] mb-5", children: project.description }),
-      project.images && project.images.length > 0 && /* @__PURE__ */ jsxs(
+      /* @__PURE__ */ jsx("p", { className: "text-muted-foreground text-sm leading-relaxed max-w-[65ch] mb-4", children: project.description }),
+      !compact && project.images && project.images.length > 0 && /* @__PURE__ */ jsxs(
         "button",
         {
           type: "button",
@@ -1207,7 +1290,7 @@ function ProjectCard({
           ]
         }
       ),
-      /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2 mb-5", children: project.stack.map((tech) => /* @__PURE__ */ jsx(
+      /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2 mb-4", children: project.stack.map((tech) => /* @__PURE__ */ jsx(
         "span",
         {
           className: "font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground",
@@ -1237,6 +1320,7 @@ function Projects() {
     setActiveImageIndex(0);
     setOpen(true);
   };
+  const [flagship, secondary, ...compactProjects] = projects;
   return /* @__PURE__ */ jsx(
     "section",
     {
@@ -1250,16 +1334,30 @@ function Projects() {
           ] }),
           /* @__PURE__ */ jsx("p", { className: "text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed", children: "Una selezione di progetti reali sviluppati con attenzione a architettura, prestazioni e usabilità." })
         ] }),
-        /* @__PURE__ */ jsx("div", { className: "grid md:grid-cols-2 gap-6", children: projects.map((p, idx) => /* @__PURE__ */ jsx(
-          ProjectCard,
-          {
-            project: p,
-            index: idx,
-            total: projects.length,
-            onOpen: openProject
-          },
-          p.name
-        )) }),
+        /* @__PURE__ */ jsxs("div", { className: "space-y-6", children: [
+          /* @__PURE__ */ jsx(FeaturedProjectCard, { project: flagship, total: projects.length, onOpen: openProject }),
+          /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch", children: [
+            /* @__PURE__ */ jsx("div", { className: "lg:col-span-7", children: /* @__PURE__ */ jsx(
+              ProjectCard,
+              {
+                project: secondary,
+                index: 1,
+                total: projects.length,
+                onOpen: openProject
+              }
+            ) }),
+            /* @__PURE__ */ jsx("div", { className: "lg:col-span-5 flex flex-col gap-6", children: compactProjects.map((p, idx) => /* @__PURE__ */ jsx("div", { className: "flex-1", children: /* @__PURE__ */ jsx(
+              ProjectCard,
+              {
+                project: p,
+                index: idx + 2,
+                total: projects.length,
+                onOpen: openProject,
+                compact: true
+              }
+            ) }, p.name)) })
+          ] })
+        ] }),
         /* @__PURE__ */ jsx(
           Dialog,
           {
@@ -1336,40 +1434,42 @@ function Services() {
     {
       id: "services",
       className: "relative px-4 sm:px-6 py-20 sm:py-24 border-t border-border scroll-mt-24",
-      children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-6xl", children: [
-        /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12", children: [
-          /* @__PURE__ */ jsxs("div", { children: [
-            /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-accent mb-2", children: "04 / Servizi & Competenze" }),
-            /* @__PURE__ */ jsx("h2", { className: "text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground", children: "Soluzioni progettate per durare." })
-          ] }),
-          /* @__PURE__ */ jsx("p", { className: "text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed", children: "Dalla digitalizzazione di attività locali fino ad architetture scalabili: software stabile, veloce e senza dipendenze fragili." })
+      children: /* @__PURE__ */ jsx("div", { className: "mx-auto max-w-6xl", children: /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start", children: [
+        /* @__PURE__ */ jsxs("div", { className: "lg:col-span-4 lg:sticky lg:top-24", children: [
+          /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-accent mb-2", children: "04 / Servizi & Competenze" }),
+          /* @__PURE__ */ jsx("h2", { className: "text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground", children: "Soluzioni progettate per durare." }),
+          /* @__PURE__ */ jsx("p", { className: "mt-4 text-muted-foreground max-w-[65ch] text-sm sm:text-base leading-relaxed", children: "Dalla digitalizzazione di attività locali fino ad architetture scalabili: software stabile, veloce e senza dipendenze fragili." }),
+          /* @__PURE__ */ jsx("div", { className: "mt-6", children: /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "min-h-10", children: /* @__PURE__ */ jsxs("a", { href: "#contact", children: [
+            "Richiedi una valutazione ",
+            /* @__PURE__ */ jsx(ArrowRight, { className: "h-3.5 w-3.5", "aria-hidden": "true" })
+          ] }) }) })
         ] }),
-        /* @__PURE__ */ jsx("div", { className: "grid sm:grid-cols-2 lg:grid-cols-3 gap-4", children: services.map((s) => /* @__PURE__ */ jsxs(
+        /* @__PURE__ */ jsx("div", { className: "lg:col-span-8 border-t border-border divide-y divide-border", children: services.map((s, idx) => /* @__PURE__ */ jsxs(
           "article",
           {
-            className: "rounded-lg bg-card border border-border p-6 flex flex-col justify-between transition-colors hover:border-border-hover hover:bg-surface-hover",
+            className: "group py-6 sm:py-7 px-3 -mx-3 rounded-lg transition-colors hover:bg-card flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6",
             children: [
-              /* @__PURE__ */ jsxs("div", { children: [
-                /* @__PURE__ */ jsx("div", { className: "w-10 h-10 rounded-md bg-background border border-border text-foreground flex items-center justify-center mb-4", children: /* @__PURE__ */ jsx(s.icon, { className: "h-5 w-5" }) }),
-                /* @__PURE__ */ jsx("h3", { className: "font-semibold text-base sm:text-lg mb-2 text-foreground tracking-tight", children: s.title }),
-                /* @__PURE__ */ jsx("p", { className: "text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5 max-w-[65ch]", children: s.desc })
+              /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-3 shrink-0", children: [
+                /* @__PURE__ */ jsx("span", { className: "font-mono text-xs text-accent w-6", children: `0${idx + 1}` }),
+                /* @__PURE__ */ jsx("div", { className: "w-10 h-10 rounded-md bg-card border border-border group-hover:border-border-hover text-foreground flex items-center justify-center transition-colors", children: /* @__PURE__ */ jsx(s.icon, { className: "h-4 w-4", "aria-hidden": "true" }) })
               ] }),
-              /* @__PURE__ */ jsx("div", { className: "pt-4 border-t border-border space-y-1.5", children: s.highlights.map((h) => /* @__PURE__ */ jsxs(
-                "div",
-                {
-                  className: "flex items-center gap-2 text-xs font-mono text-muted-foreground",
-                  children: [
-                    /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-accent/70", "aria-hidden": "true" }),
-                    /* @__PURE__ */ jsx("span", { children: h })
-                  ]
-                },
-                h
-              )) })
+              /* @__PURE__ */ jsxs("div", { className: "min-w-0 flex-1", children: [
+                /* @__PURE__ */ jsx("h3", { className: "font-semibold text-base sm:text-lg text-foreground tracking-tight mb-1.5", children: s.title }),
+                /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground leading-relaxed max-w-[65ch] mb-3.5", children: s.desc }),
+                /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2", children: s.highlights.map((h) => /* @__PURE__ */ jsx(
+                  "span",
+                  {
+                    className: "font-mono text-[11px] px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground",
+                    children: h
+                  },
+                  h
+                )) })
+              ] })
             ]
           },
           s.title
         )) })
-      ] })
+      ] }) })
     }
   );
 }
@@ -1571,33 +1671,64 @@ function Contact() {
   );
 }
 function Footer() {
-  return /* @__PURE__ */ jsx("footer", { className: "relative px-4 sm:px-6 py-10 border-t border-border bg-background", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted-foreground", children: [
-    /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2.5", children: [
-      /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-full h-2 w-2 bg-success", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsxs("span", { className: "text-foreground", children: [
+  return /* @__PURE__ */ jsx("footer", { className: "relative px-4 sm:px-6 pt-14 pb-10 border-t border-border bg-background", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-6xl", children: [
+    /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-border", children: [
+      /* @__PURE__ */ jsxs("div", { className: "md:col-span-5 space-y-3", children: [
+        /* @__PURE__ */ jsxs(
+          "a",
+          {
+            href: "#top",
+            className: "inline-flex items-center gap-2 font-mono text-sm font-semibold text-foreground",
+            children: [
+              /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-full h-2 w-2 bg-success", "aria-hidden": "true" }),
+              "Walter Fida ",
+              /* @__PURE__ */ jsx("span", { className: "text-muted-foreground font-normal", children: "<dev/>" })
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground max-w-sm leading-relaxed", children: "Sviluppo web app full-stack, backend Spring Boot e applicativi desktop JavaFX con architettura pulita." })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "md:col-span-4", children: [
+        /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-muted-foreground mb-3", children: "Indice" }),
+        /* @__PURE__ */ jsx("nav", { "aria-label": "Navigazione footer", className: "grid grid-cols-2 gap-y-2 gap-x-4", children: navLinks.map((link) => /* @__PURE__ */ jsx(
+          "a",
+          {
+            href: link.href,
+            className: "text-sm text-muted-foreground hover:text-foreground transition-colors",
+            children: link.label
+          },
+          link.href
+        )) })
+      ] }),
+      /* @__PURE__ */ jsxs("div", { className: "md:col-span-3 flex flex-col items-start md:items-end justify-between gap-4", children: [
+        /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 flex-wrap", children: [
+          /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsxs("a", { href: "https://github.com/Walterinho07", target: "_blank", rel: "noopener noreferrer", children: [
+            /* @__PURE__ */ jsx(Github, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
+            " GitHub"
+          ] }) }),
+          /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsxs(
+            "a",
+            {
+              href: "https://www.linkedin.com/in/walter-fida-a7749b1bb/",
+              target: "_blank",
+              rel: "noopener noreferrer",
+              children: [
+                /* @__PURE__ */ jsx(Linkedin, { className: "w-3.5 h-3.5 text-accent", "aria-hidden": "true" }),
+                " LinkedIn"
+              ]
+            }
+          ) })
+        ] }),
+        /* @__PURE__ */ jsx(Button, { asChild: true, variant: "ghost", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsx("a", { href: "#top", children: "Torna in cima ↑" }) })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxs("div", { className: "pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-muted-foreground", children: [
+      /* @__PURE__ */ jsxs("span", { children: [
         "© ",
         (/* @__PURE__ */ new Date()).getFullYear(),
         " Walter Fida · Software & Full-Stack Developer"
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 flex-wrap justify-center", children: [
-      /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsxs("a", { href: "https://github.com/Walterinho07", target: "_blank", rel: "noopener noreferrer", children: [
-        /* @__PURE__ */ jsx(Github, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
-        " GitHub"
-      ] }) }),
-      /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsxs(
-        "a",
-        {
-          href: "https://www.linkedin.com/in/walter-fida-a7749b1bb/",
-          target: "_blank",
-          rel: "noopener noreferrer",
-          children: [
-            /* @__PURE__ */ jsx(Linkedin, { className: "w-3.5 h-3.5 text-accent", "aria-hidden": "true" }),
-            " LinkedIn"
-          ]
-        }
-      ) }),
-      /* @__PURE__ */ jsx(Button, { asChild: true, variant: "ghost", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsx("a", { href: "#top", children: "Torna in cima ↑" }) })
+      ] }),
+      /* @__PURE__ */ jsx("span", { children: "CALABRIA, IT · 38.9°N · REMOTE" })
     ] })
   ] }) });
 }

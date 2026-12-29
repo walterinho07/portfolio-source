@@ -169,11 +169,15 @@ All interactive components reuse existing shadcn/ui primitives (`button.tsx`, `b
 ## 5. Layout Principles
 
 - **Base Unit:** `4px` (primary structural rhythm in `8px` multiples)
-- **Spacing Scale:** `4px` / `8px` / `12px` / `16px` / `24px` / `32px` / `48px` / `64px` / `96px`
+- **Spacing Scale:** `4px` / `8px` / `12px` / `16px` / `24px` / `32px` / `48px` / `64px` / `96px` / `128px`
 - **Max Container Width:** `1152px` (`max-w-6xl`, ~`1200px` with horizontal padding) for Public Portfolio; fluid `1440px` max for `/admin` data tables
 - **Grid Columns:** `12` columns, `16px`–`24px` (`gap-4` / `gap-6`) gutter
 - **Section Spacing:** `80px` (`py-20`) on mobile, `96px` (`py-24`) on desktop between major public sections, separated by `1px solid rgba(255, 255, 255, 0.08)` top borders
 - **Prose Measure:** `65ch` maximum width on all body paragraphs and descriptions
+- **Asymmetric Composition (Anti-Template Rule):** Never stack identical symmetrical card grids across consecutive sections. Alternate rhythms:
+  - **Hero:** 12-col split (`7 / 5`) + unified 4-cell engineering ledger bar with `1px` hairline dividers.
+  - **`01 / Progetti`:** Full-width 12-col **Featured Flagship** (`7 / 5` framed window preview + specs) above an asymmetric `7 / 5` grid (wide secondary case study + stacked compact project rows).
+  - **`04 / Servizi`:** Sticky 4-col overview + 8-col **Hairline Specification Index** (numbered rows `01`–`06` separated by `1px` dividers, zero repetitive card boxes).
 - **Background Texture (Public Hero only):** Pure-CSS dot grid (`radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px)` at `24px x 24px`) — zero JS/GPU cost
 - **Border-Radius Scale:**
   - Small (inline code, tabs): `4px` (`rounded-sm`)
@@ -218,27 +222,39 @@ On dark surfaces, traditional drop shadows disappear. Following Linear's luminan
 - Don't nest bordered cards inside bordered cards; use whitespace and typographic hierarchy instead.
 - Don't rely on color alone for status, and don't install extra UI/motion/icon packages without explicit approval.
 
+### The AI Slop Test
+> If someone saw this and was told AI made it, would they believe it? If yes, redesign.
+
+- Avoid perfectly symmetrical 3×2 feature card grids — use hairline-divided editorial lists or asymmetric 12-col compositions instead.
+- Avoid generic centered hero blocks over stock purple/teal gradients or decorative SVG blobs.
+- Give flagship work dominant visual hierarchy (full-width featured case study) rather than equal-weight boxes.
+
 ---
 
 ## 8. Responsive Behavior
 
 ### Breakpoints
 
-| Name | Width | Key Changes |
-|---|---|---|
-| Mobile | `< 640px` (`375px` baseline) | Single column, hamburger drawer nav, static Hero fallback (zero WebGL download), static vertical Architecture stack, `py-20` section spacing |
-| Tablet | `640px - 1023px` | 2-column project/service grids, compact header, static Hero fallback until `1024px`, scroll-driven Exploded View activates at `>= 768px` |
-| Desktop | `1024px - 1279px` | Full 12-col Hero with lazy `Interactive3DHeroCore`, persistent horizontal nav, 3-col service grid, 4-col Bento grid |
-| Wide | `>= 1280px` | Max container width (`1152px` public / `1440px` `/admin`) centered with generous dark canvas margins |
+| Name | Width | Columns | Container Padding | Key Changes |
+|---|---|---|---|---|
+| Mobile | `375px` (`< 640px`) | `4` | `16px` | Single column, hamburger drawer nav, static Hero fallback (zero WebGL download), static vertical Architecture stack |
+| Tablet | `768px` (`640px - 1023px`) | `8` | `24px` | 2-column grids where appropriate, Exploded View activates at `>= 768px`, static Hero fallback until `1024px` |
+| Desktop | `1024px` (`1024px - 1279px`) | `12` | `24px` | Full 12-col Hero with lazy `Interactive3DHeroCore`, persistent horizontal nav, asymmetric Projects & sticky Services index |
+| Large | `1280px` (`1280px - 1535px`) | `12` | `24px` | Max container width (`1152px` public) centered with balanced dark margins |
+| XL | `1536px+` | `12` | `32px` | Wide canvas margins; `/admin` expands up to `1440px` for dense data tables |
 
 ### Touch Targets
 - Minimum touch target size on mobile: `44x44px` (`h-11 w-11` for icon buttons, `min-h-11` for inputs and drawer links) — WCAG 2.5.8 compliant.
 - Minimum spacing between adjacent interactive targets: `8px` (`gap-2`).
 
-### Font Scaling
-- **Mobile (`< 640px`):** Body `15px–16px`, Hero Display `36px` (`text-4xl`), H2 `28px–30px` (`text-3xl`), inputs `16px`.
-- **Tablet (`640px - 1023px`):** Body `16px`, Hero Display `48px` (`text-5xl`), H2 `36px` (`text-4xl`).
-- **Desktop+ (`>= 1024px`):** Full type scale as defined in Section 3 (Hero Display `60px` / `text-6xl`).
+### Typography Scaling
+
+| Role | Mobile (`375px`) | Tablet (`768px`) | Desktop (`1024px+`) |
+|---|---|---|---|
+| Display Hero | `2.25rem` (`36px`) | `3rem` (`48px`) | `3.75rem` (`60px`) |
+| H1 / Display Large | `2rem` (`32px`) | `2.5rem` (`40px`) | `3rem` (`48px`) |
+| H2 / Section Heading | `1.75rem` (`28px`) | `2rem` (`32px`) | `2.25rem` (`36px`) |
+| Body | `1rem` (`16px`) | `1rem` (`16px`) | `1rem` (`16px`) |
 
 ### Collapsing Strategy
 - **Navigation:** Horizontal links + CTA collapse into a `44x44px` toggle button and solid `#111114` drawer below `768px`.
