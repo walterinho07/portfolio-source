@@ -7,61 +7,61 @@
 
 ## 1. Visual Theme & Atmosphere
 
-Walter Fida's platform embodies **Dark Minimalist + Technical Blueprint** engineering — a dark-mode-native interface where every pixel serves clarity, speed, and structural precision. The visual language communicates calm technical authority through high-contrast typography, razor-sharp `1px` translucent borders, and surface luminance stepping rather than decorative gradients or heavy glassmorphism.
+Walter Fida's platform embodies **Graphite & Warm Brass** (derived from `Modern Minimalist` + calibrated warm accent from `Golden Hour` in `04-theme-factory`) — a dark-mode-native architectural blueprint interface where every pixel serves clarity, speed, and structural precision. Unlike generic AI dark-cyan templates, warm graphite surfaces (`#0A0A0B` -> `#131315` -> `#1C1C20`) paired with paper-white typography (`#F4F3EE`) and a single restrained **Warm Brass (`#E5A93B`)** signature accent communicate senior craftsmanship and quiet authority.
 
 The system serves **two distinct user contexts** using the same token foundation and component primitives:
-- **Public Portfolio (recruiter / client in micro-pauses):** Scannable, clear, and trustworthy, accented by a pure-CSS dot-grid texture (`3-5%` opacity), monospace section indices (`01 / PROGETTI`, `02 / ARCHITETTURA`), and a single lazy-loaded Three.js hero centerpiece on desktop.
+- **Public Portfolio (recruiter / client in micro-pauses):** Scannable, clear, and trustworthy, framed by full-bleed `1px` warm hairlines, monospace section indices (`01 // PROGETTI`, `02 // ARCHITETTURA`), subtle pure-CSS dot-grid texture (`4%` opacity), and a single lazy-loaded Three.js hero centerpiece on desktop.
 - **`/admin` Workspace (daily power user):** Ultra-fast, flat, keyboard-first, and operational — zero WebGL, zero decorative grids, zero entrance animations, prioritizing tables, filters, drafts, and safe destructive confirmations.
 
 **Key Characteristics:**
-- Dark-mode-native canvas (`#09090B`) with deliberate surface elevation steps (`#111114` -> `#18181D`), never pure `#000000`
-- Crisp `1px solid` semi-transparent white borders (`rgba(255, 255, 255, 0.08)` -> `0.18` on hover/focus) inspired by Linear and Vercel
-- Distinctive `Geist` + `JetBrains Mono` typographic pairing with compressed negative tracking on display headlines and strict `<= 65ch` prose measure
-- Achromatic UI chrome with ice-white (`#E4E4E7`) primary CTAs and a single restrained technical cyan accent (`#38BDF8`)
-- Semantic status indicators (`#22C55E`, `#F59E0B`, `#EF4444`) always paired with a Lucide icon and explicit text label — never color alone
+- Warm-graphite dark canvas (`#0A0A0B`) with unified undertone surface steps (`#131315` -> `#1C1C20`), never pure `#000000`
+- Crisp `1px solid` warm paper-white alpha borders (`rgba(244, 243, 238, 0.08)` -> `0.19` on hover/focus)
+- Distinctive `Geist` + `JetBrains Mono` typographic pairing with aggressive display scale (`leading-[0.92]`, `tracking-[-0.05em]`) and strict `<= 65ch` prose measure
+- Strict 60-30-10 color discipline: 60% graphite surfaces, 30% warm paper/stone typography, 10% **Warm Brass (`#E5A93B`)** focal accent only
+- Gestalt-locked semantic colors: green (`#22C55E`) strictly for positive live states (*Disponibile*, *Completato*, *Copiato*), slate-blue (`#60A5FA`) for *In sviluppo*, red (`#EF4444`) for errors/destructive actions — never used decoratively on categories
 - Strict Performance Budget: single lazy-loaded WebGL canvas (`Interactive3DHeroCore`) on desktop Hero (`>= 1024px`) only; static fallback on mobile and `prefers-reduced-motion`; zero WebGL and zero `backdrop-blur` on cards or `/admin`
 
 ---
 
 ## 2. Color Palette & Roles
 
-All colors are mapped to Tailwind v4 `@theme inline` tokens in `src/styles.css` (stored in `oklch` equivalents) and pass **WCAG AA** contrast requirements (`>= 4.5:1` for body text, `>= 3:1` for large text and UI controls).
+All colors are mapped to Tailwind v4 `@theme inline` tokens in `src/styles.css` (stored in `oklch` equivalents with unified warm hue) and pass **WCAG AA/AAA** contrast requirements (`>= 4.5:1` for body text, `>= 3:1` for large text and UI controls).
 
 ### Primary
-- **Ice Primary** (`#E4E4E7`): `--color-primary` -- Primary CTA button background and high-emphasis solid actions (paired with `#09090B` foreground; contrast `15.5:1`)
-- **Primary Foreground** (`#09090B`): `--color-primary-foreground` -- Text and icons inside primary CTA buttons
-- **Secondary Surface** (`#18181D`): `--color-secondary` -- Secondary button fills, active tab pills, and subtle interactive backgrounds
+- **Paper White Primary** (`#F4F3EE`): `--color-primary` -- Primary CTA button background and high-emphasis solid actions (paired with `#0A0A0B` foreground; contrast `17.5:1`)
+- **Primary Foreground** (`#0A0A0B`): `--color-primary-foreground` -- Text and icons inside primary CTA buttons
+- **Secondary Surface** (`#1C1C20`): `--color-secondary` -- Secondary button fills, active tab pills, and subtle interactive backgrounds
 
 ### Accent
-- **Technical Cyan** (`#38BDF8`): `--color-accent` -- Section indices (`01 /`), active indicators, focus rings, and technical highlights (used sparingly; contrast `9.8:1` on `#09090B`)
-- **Cyan Hover** (`#7DD3FC`): `--color-accent-hover` -- Hover state for inline cyan links and highlighted interactive controls
+- **Warm Brass** (`#E5A93B`): `--color-accent` -- Section indices (`01 //`), focus rings, active tab counters, hover rails, and 3D Core accent (used sparingly; contrast `9.2:1` on `#0A0A0B`)
+- **Warm Brass Hover** (`#F0C36A`): `--color-accent-hover` -- Hover state for inline accent links and highlighted controls (contrast `11.7:1` on `#0A0A0B`)
 
 ### Interactive
-- **Link Default** (`#38BDF8`): `--color-link` -- Inline text links and external code references
-- **Link Hover** (`#7DD3FC`): `--color-link-hover` -- Hover state for inline text links (paired with underline)
-- **Focus Ring** (`#38BDF8`): `--color-ring` -- Universal `2px` keyboard `focus-visible` indicator across public site and `/admin`
+- **Link Default** (`#E5A93B`): `--color-link` -- Inline text links and active highlights
+- **Link Hover** (`#F0C36A`): `--color-link-hover` -- Link hover state (paired with underline)
+- **Focus Ring** (`#E5A93B`): `--color-ring` -- Universal `2px` keyboard `focus-visible` indicator across public site and `/admin`
 
-### Semantic Status (Always paired with Lucide icon + text label)
-- **Success** (`#22C55E`): `--color-success` -- Completed projects, active status, saved confirmations (contrast `8.6:1` on `#111114`)
-- **Warning** (`#F59E0B`): `--color-warning` -- In-progress status, upcoming renewals, cautionary notices (contrast `9.5:1` on `#111114`)
-- **Destructive / Error** (`#EF4444`): `--color-destructive` -- Validation errors, irreversible delete actions in `/admin` (contrast `4.8:1` on `#111114`)
+### Semantic Status (Gestalt-locked: always paired with Lucide icon + text label, never decorative)
+- **Success** (`#22C55E`): `--color-success` -- Completed projects, active availability, clipboard confirmations (contrast `8.5:1` on `#131315`)
+- **In Progress / Info** (`#60A5FA`): `--color-info` -- Projects in development, informational badges (distinct from Warm Brass accent; contrast `7.4:1` on `#131315`)
+- **Warning** (`#FB923C`): `--color-warning` -- Upcoming renewals and cautionary notices in `/admin` (contrast `8.2:1` on `#131315`)
+- **Destructive / Error** (`#EF4444`): `--color-destructive` -- Validation errors, irreversible delete actions in `/admin` (contrast `4.7:1` on `#131315`)
 
-### Neutral Scale
-- **Neutral 950 / Canvas** (`#09090B`): `--color-background` -- Primary page background (never pure `#000000`)
-- **Neutral 900 / Surface** (`#111114`): `--color-card` -- Cards, panels, modals, drawers, and form containers
-- **Neutral 850 / Surface Hover** (`#18181D`): `--color-surface-hover` -- Hovered cards, active list items, secondary buttons, and table row hover
-- **Neutral 700 / Solid Divider** (`#27272A`): `--color-neutral-700` -- High-visibility structural dividers where alpha borders are unsuitable
-- **Neutral 500 / Subtle Text** (`#71717A`): `--color-neutral-500` -- Placeholders, timestamps, disabled labels (`4.6:1` on `#09090B`)
-- **Neutral 400 / Muted Text** (`#A1A1AA`): `--color-muted-foreground` -- Secondary body copy, descriptions, metadata (`7.9:1` on `#09090B`)
-- **Neutral 200 / Ice** (`#E4E4E7`): `--color-primary` -- Primary button fills, strong UI chrome
-- **Neutral 100 / Primary Text** (`#F4F4F5`): `--color-foreground` -- Headings, primary body copy, active navigation links (`18.1:1` on `#09090B`)
+### Neutral Scale (Unified Warm Graphite Undertone)
+- **Graphite 950 / Canvas** (`#0A0A0B`): `--color-background` -- Primary page background (never pure `#000000`)
+- **Graphite 900 / Surface** (`#131315`): `--color-card` -- Elevated sections, panels, modals, drawers, and form areas
+- **Graphite 850 / Surface Hover** (`#1C1C20`): `--color-surface-hover` -- Hovered rows/tiles, active tabs, secondary buttons, and table row hover
+- **Graphite 700 / Structural Index** (`#4A4844`): `--color-index-ghost` -- Oversized monospace indices (`01`–`04`); passes WCAG 3:1 large graphic contrast (`3.1:1` on `#0A0A0B`)
+- **Stone 500 / Subtle Text** (`#73706B`): `--color-neutral-500` -- Placeholders, timestamps, disabled labels (`4.55:1` on `#0A0A0B`)
+- **Stone 400 / Muted Text** (`#A3A09A`): `--color-muted-foreground` -- Secondary body copy, descriptions, metadata (`7.4:1` on `#0A0A0B`)
+- **Paper 100 / Primary Text** (`#F4F3EE`): `--color-foreground` -- Headings, primary body copy, active navigation links (`17.5:1` on `#0A0A0B`)
 
 ### Surface & Borders
-- **Surface Primary** (`#09090B`): `--background` -- Main canvas background
-- **Surface Elevated** (`#111114`): `--card` / `--popover` -- Cards, dialogs, dropdown panels
-- **Surface Interactive** (`#18181D`): `--surface-hover` -- Hovered cards, active tabs, selected rows
-- **Border Default** (`rgba(255, 255, 255, 0.08)`): `--border` -- Standard `1px solid` structural border on cards, inputs, and section dividers
-- **Border Hover / Focus** (`rgba(255, 255, 255, 0.18)`): `--border-hover` -- Emphasized `1px solid` border on hover or active state
+- **Surface Primary** (`#0A0A0B`): `--background` -- Main canvas background
+- **Surface Elevated** (`#131315`): `--card` / `--popover` -- Panels, dialogs, dropdowns
+- **Surface Interactive** (`#1C1C20`): `--surface-hover` -- Hovered interactive rows, active tabs
+- **Border Default** (`rgba(244, 243, 238, 0.08)`): `--border` -- Standard `1px solid` structural border on blueprint grid, inputs, and section dividers
+- **Border Hover / Focus** (`rgba(244, 243, 238, 0.19)`): `--border-hover` -- Emphasized `1px solid` border on hover or active state
 - **Overlay Backdrop** (`rgba(0, 0, 0, 0.80)`): `--overlay-backdrop` -- Radix Dialog backdrop for focus isolation
 
 ### Shadow Colors
@@ -269,12 +269,13 @@ On dark surfaces, traditional drop shadows disappear. Following Linear's luminan
 
 ### Quick Color Reference
 ```text
-Background: #09090B    Surface:    #111114    Hover:      #18181D
-Primary:    #E4E4E7    PrimaryFG:  #09090B    Accent:     #38BDF8
-Text:       #F4F4F5    Muted:      #A1A1AA    Subtle:     #71717A
-Border:     rgba(255,255,255,0.08)            BorderHov:  rgba(255,255,255,0.18)
-Success:    #22C55E    Warning:    #F59E0B    Error:      #EF4444
-Focus:      #38BDF8    Overlay:    rgba(0,0,0,0.80)
+Background: #0A0A0B    Surface:    #131315    Hover:      #1C1C20
+Primary:    #F4F3EE    PrimaryFG:  #0A0A0B    Accent:     #E5A93B
+Text:       #F4F3EE    Muted:      #A3A09A    Subtle:     #73706B
+GhostIdx:   #4A4844    Border:     rgba(244,243,238,0.08)
+BorderHov:  rgba(244,243,238,0.19)            Focus:      #E5A93B
+Success:    #22C55E    InProgress: #60A5FA    Warning:    #FB923C
+Error:      #EF4444    Overlay:    rgba(0,0,0,0.80)
 ```
 
 ### Component Prompts

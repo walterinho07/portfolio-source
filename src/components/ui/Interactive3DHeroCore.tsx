@@ -6,7 +6,7 @@ export function Interactive3DHeroCore() {
   const mountRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const [mode, setMode] = useState<"metal" | "wireframe" | "emerald">("metal");
+  const [mode, setMode] = useState<"metal" | "wireframe" | "brass">("metal");
   const [shape, setShape] = useState<"torus" | "sphere" | "knot">("knot");
   const [webglError, setWebglError] = useState(false);
 
@@ -69,9 +69,9 @@ export function Interactive3DHeroCore() {
     const sphereGeo = new THREE.IcosahedronGeometry(1.65, 8);
     const torusGeo = new THREE.TorusGeometry(1.6, 0.5, 32, 100);
 
-    // 3. Materials
+    // 3. Materials (Graphite & Warm Brass palette)
     const metalMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0xe4e4e7),
+      color: new THREE.Color(0xe7e5e0),
       metalness: 0.92,
       roughness: 0.14,
       clearcoat: 0.9,
@@ -80,34 +80,34 @@ export function Interactive3DHeroCore() {
       wireframe: false,
     });
 
-    const emeraldMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x22c55e),
-      metalness: 0.85,
-      roughness: 0.16,
-      clearcoat: 0.9,
-      clearcoatRoughness: 0.1,
-      reflectivity: 0.9,
-      emissive: new THREE.Color(0x052e16),
-      emissiveIntensity: 0.25,
+    const brassMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(0xe5a93b),
+      metalness: 0.9,
+      roughness: 0.18,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.12,
+      reflectivity: 0.95,
+      emissive: new THREE.Color(0x3b2608),
+      emissiveIntensity: 0.22,
       wireframe: false,
     });
 
     const wireMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
+      color: 0xf0c36a,
       wireframe: true,
-      emissive: 0x0284c7,
-      emissiveIntensity: 0.5,
+      emissive: 0x9a6b1b,
+      emissiveIntensity: 0.45,
     });
 
     // Main 3D Mesh
     const mainMesh = new THREE.Mesh<THREE.BufferGeometry, THREE.Material>(knotGeo, metalMat);
     scene.add(mainMesh);
 
-    // Orbital Gyroscope Rings (aligned to DESIGN.md: cyan #38BDF8 & ice #E4E4E7)
+    // Orbital Gyroscope Rings (Warm Brass #E5A93B & Paper Titanium #F4F3EE)
     const ring1Geo = new THREE.TorusGeometry(2.4, 0.025, 16, 90);
     const ring1Mat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0284c7,
+      color: 0xe5a93b,
+      emissive: 0x8a5e14,
       emissiveIntensity: 0.35,
       metalness: 0.9,
       roughness: 0.2,
@@ -118,8 +118,8 @@ export function Interactive3DHeroCore() {
 
     const ring2Geo = new THREE.TorusGeometry(2.8, 0.02, 16, 90);
     const ring2Mat = new THREE.MeshStandardMaterial({
-      color: 0xe4e4e7,
-      emissive: 0x71717a,
+      color: 0xf4f3ee,
+      emissive: 0x73706b,
       emissiveIntensity: 0.2,
       metalness: 0.9,
       roughness: 0.25,
@@ -130,27 +130,27 @@ export function Interactive3DHeroCore() {
 
     // Orbiting Satellite Beacon Spheres
     const beaconGeo = new THREE.SphereGeometry(0.1, 16, 16);
-    const beaconMat1 = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const beaconMat1 = new THREE.MeshBasicMaterial({ color: 0xe5a93b });
     const beacon1 = new THREE.Mesh(beaconGeo, beaconMat1);
     scene.add(beacon1);
 
-    const beaconMat2 = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+    const beaconMat2 = new THREE.MeshBasicMaterial({ color: 0xf4f3ee });
     const beacon2 = new THREE.Mesh(beaconGeo, beaconMat2);
     scene.add(beacon2);
 
-    // Orbiting Lights (aligned to DESIGN.md palette)
-    const ambientLight = new THREE.AmbientLight(0x18181d, 1.5);
+    // Orbiting Lights (Warm Brass + Warm Paper + Subtle Cool Rim)
+    const ambientLight = new THREE.AmbientLight(0x1c1c20, 1.5);
     scene.add(ambientLight);
 
-    const light1 = new THREE.PointLight(0x38bdf8, 4.2, 20);
+    const light1 = new THREE.PointLight(0xe5a93b, 4.4, 20);
     light1.position.set(4, 4, 5);
     scene.add(light1);
 
-    const light2 = new THREE.PointLight(0xe4e4e7, 3.6, 20);
+    const light2 = new THREE.PointLight(0xf4f3ee, 3.6, 20);
     light2.position.set(-4, -4, 4);
     scene.add(light2);
 
-    const light3 = new THREE.PointLight(0x22c55e, 2.5, 18);
+    const light3 = new THREE.PointLight(0x60a5fa, 2.0, 18);
     light3.position.set(0, 5, -3);
     scene.add(light3);
 
@@ -245,8 +245,8 @@ export function Interactive3DHeroCore() {
       // Update material dynamically if changed
       if (state.mode === "metal" && mainMesh.material !== metalMat) {
         mainMesh.material = metalMat;
-      } else if (state.mode === "emerald" && mainMesh.material !== emeraldMat) {
-        mainMesh.material = emeraldMat;
+      } else if (state.mode === "brass" && mainMesh.material !== brassMat) {
+        mainMesh.material = brassMat;
       } else if (state.mode === "wireframe" && mainMesh.material !== wireMat) {
         mainMesh.material = wireMat;
       }
@@ -313,7 +313,7 @@ export function Interactive3DHeroCore() {
       sphereGeo.dispose();
       torusGeo.dispose();
       metalMat.dispose();
-      emeraldMat.dispose();
+      brassMat.dispose();
       wireMat.dispose();
       ring1Geo.dispose();
       ring1Mat.dispose();
@@ -386,7 +386,7 @@ export function Interactive3DHeroCore() {
                 : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
-            <Rotate3d className="w-3 h-3 text-accent" />
+            <Rotate3d className="w-3 h-3" />
             <span>Knot</span>
           </button>
           <button
@@ -399,7 +399,7 @@ export function Interactive3DHeroCore() {
                 : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
-            <Sparkles className="w-3 h-3 text-success" />
+            <Sparkles className="w-3 h-3" />
             <span>Sfera</span>
           </button>
           <button
@@ -412,7 +412,7 @@ export function Interactive3DHeroCore() {
                 : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
-            <Box className="w-3 h-3 text-foreground" />
+            <Box className="w-3 h-3" />
             <span>Torus</span>
           </button>
         </div>
@@ -437,15 +437,15 @@ export function Interactive3DHeroCore() {
           </button>
           <button
             type="button"
-            aria-pressed={mode === "emerald"}
-            onClick={() => setMode("emerald")}
+            aria-pressed={mode === "brass"}
+            onClick={() => setMode("brass")}
             className={`px-2.5 py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              mode === "emerald"
-                ? "bg-success/15 text-success font-medium border border-success/30"
+              mode === "brass"
+                ? "bg-accent/15 text-accent font-medium border border-accent/35"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >
-            Smeraldo
+            Ottone
           </button>
           <button
             type="button"
@@ -453,7 +453,7 @@ export function Interactive3DHeroCore() {
             onClick={() => setMode("wireframe")}
             className={`px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               mode === "wireframe"
-                ? "bg-accent/15 text-accent font-medium border border-accent/30"
+                ? "bg-surface-hover text-foreground font-medium border border-border-hover"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
             }`}
           >

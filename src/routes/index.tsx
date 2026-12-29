@@ -406,7 +406,7 @@ function Hero() {
           <span>LOC // CALABRIA, IT · 38.9°N</span>
         </div>
         <div className="px-4 sm:px-8 py-3 flex items-center sm:justify-end gap-2">
-          <span className="text-accent">FULL-STACK + JAVAFX NATIVE</span>
+          <span className="text-foreground">FULL-STACK + JAVAFX NATIVE</span>
         </div>
       </div>
 
@@ -498,7 +498,7 @@ function Hero() {
               aria-hidden="true"
               className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground self-end mt-4 animate-float-delayed"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-success" />
+              <span className="w-1.5 h-1.5 rounded-full bg-foreground/60" />
               <span className="text-foreground">JAVAFX NATIVE</span>
               <span>· 60FPS</span>
             </div>
@@ -519,13 +519,13 @@ function Hero() {
               </p>
             </div>
             <div className="p-4 sm:p-5">
-              <p className="text-base sm:text-lg font-semibold text-accent">CLEAN ARCH</p>
+              <p className="text-base sm:text-lg font-semibold text-foreground">CLEAN ARCH</p>
               <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                 MODULARE &amp; TIPIZZATO
               </p>
             </div>
             <div className="p-4 sm:p-5">
-              <p className="text-base sm:text-lg font-semibold text-success">REMOTE IT</p>
+              <p className="text-base sm:text-lg font-semibold text-foreground">REMOTE IT</p>
               <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                 CALABRIA &amp; REMOTO
               </p>
@@ -546,7 +546,7 @@ function ProjectStatusBadge({ done, status }: { done: boolean; status: string })
       className={`inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] font-mono px-2.5 py-1 border shrink-0 ${
         done
           ? "border-success/35 bg-success/10 text-success"
-          : "border-warning/35 bg-warning/10 text-warning"
+          : "border-info/35 bg-info/10 text-info"
       }`}
     >
       {done ? (
@@ -679,7 +679,7 @@ function Projects() {
             <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/40 border-t lg:border-t-0 border-border">
               <div>
                 <div className="flex items-start justify-between gap-4 mb-8">
-                  <span className="font-mono text-5xl sm:text-6xl font-semibold tracking-tighter leading-none text-neutral-700 group-hover:text-accent transition-colors">
+                  <span className="font-mono text-5xl sm:text-6xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
                     {getIndexLabel(leadProject)}
                   </span>
                   <ProjectStatusBadge done={leadProject.done} status={leadProject.status} />
@@ -751,7 +751,7 @@ function Projects() {
               >
                 {/* Col 1 (2 cols): Oversized Monospace Index */}
                 <div className="lg:col-span-2 lg:border-r border-border p-6 sm:p-8 flex lg:flex-col justify-between items-baseline lg:items-start gap-4">
-                  <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-neutral-700 group-hover:text-accent transition-colors">
+                  <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
                     {getIndexLabel(project)}
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
@@ -981,7 +981,7 @@ function Services() {
                 />
 
                 <div className="flex items-center gap-4 shrink-0">
-                  <span className="font-mono text-2xl font-semibold tracking-tighter text-neutral-700 group-hover:text-accent transition-colors w-8">
+                  <span className="font-mono text-2xl font-semibold tracking-tighter text-index-ghost group-hover:text-accent transition-colors w-8">
                     {`0${idx + 1}`}
                   </span>
                   <div className="w-10 h-10 bg-card border border-border group-hover:border-accent/50 group-hover:text-accent text-foreground flex items-center justify-center transition-colors">
@@ -1288,7 +1288,7 @@ function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Linkedin className="w-3.5 h-3.5 text-accent" aria-hidden="true" /> LinkedIn
+                <Linkedin className="w-3.5 h-3.5" aria-hidden="true" /> LinkedIn
               </a>
             </Button>
           </div>

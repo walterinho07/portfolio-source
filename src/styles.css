@@ -5,21 +5,21 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition — Dark Minimalist + Technical + Hero 3D
+ * Design system definition — Graphite & Warm Brass (Technical Blueprint)
  *
- * The @theme inline block maps CSS custom properties to Tailwind v4 utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * All palette colors use oklch equivalents of the tokens in design-token.md:
- * - Background:    #09090B -> oklch(0.141 0.005 285.823)
- * - Surface/Card:  #111114 -> oklch(0.178 0.006 285.8)
- * - Surface Hover: #18181D -> oklch(0.213 0.008 285.9)
- * - Foreground:    #F4F4F5 -> oklch(0.967 0.001 286.375)
- * - Muted text:    #A1A1AA -> oklch(0.705 0.015 286.067)
- * - Primary (Ice): #E4E4E7 -> oklch(0.92 0.004 286.32)
- * - Accent (Cyan): #38BDF8 -> oklch(0.746 0.16 232.661)
+ * All palette colors use unified warm-hue oklch equivalents of DESIGN.md:
+ * - Background:    #0A0A0B -> oklch(0.145 0.004 80)
+ * - Surface/Card:  #131315 -> oklch(0.186 0.005 80)
+ * - Surface Hover: #1C1C20 -> oklch(0.228 0.006 80)
+ * - Foreground:    #F4F3EE -> oklch(0.962 0.007 95)
+ * - Muted text:    #A3A09A -> oklch(0.706 0.009 85)
+ * - Subtle text:   #73706B -> oklch(0.545 0.008 85)
+ * - Ghost index:   #4A4844 -> oklch(0.405 0.007 85)  (>= 3.1:1 large numeral contrast)
+ * - Accent Brass:  #E5A93B -> oklch(0.775 0.148 80)  (9.2:1 on canvas)
+ * - Accent Hover:  #F0C36A -> oklch(0.842 0.125 82)
  * - Success:       #22C55E -> oklch(0.723 0.219 149.579)
- * - Warning:       #F59E0B -> oklch(0.769 0.188 70.08)
+ * - Info/Dev:      #60A5FA -> oklch(0.707 0.165 254.624)
+ * - Warning:       #FB923C -> oklch(0.750 0.183 55.934)
  * - Destructive:   #EF4444 -> oklch(0.637 0.237 25.331)
  */
 
@@ -48,7 +48,9 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-neutral-500: var(--neutral-500);
   --color-neutral-700: var(--neutral-700);
+  --color-index-ghost: var(--index-ghost);
   --color-success: var(--success);
+  --color-info: var(--info);
   --color-warning: var(--warning);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -66,32 +68,34 @@
 .dark {
   color-scheme: dark;
   --radius: 0.5rem;
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.967 0.001 286.375);
-  --card: oklch(0.178 0.006 285.8);
-  --card-foreground: oklch(0.967 0.001 286.375);
-  --surface-hover: oklch(0.213 0.008 285.9);
-  --popover: oklch(0.178 0.006 285.8);
-  --popover-foreground: oklch(0.967 0.001 286.375);
-  --primary: oklch(0.92 0.004 286.32);
-  --primary-foreground: oklch(0.141 0.005 285.823);
-  --secondary: oklch(0.213 0.008 285.9);
-  --secondary-foreground: oklch(0.967 0.001 286.375);
-  --muted: oklch(0.213 0.008 285.9);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --neutral-500: oklch(0.552 0.016 285.938);
-  --neutral-700: oklch(0.274 0.006 286.033);
-  --accent: oklch(0.746 0.16 232.661);
-  --accent-hover: oklch(0.828 0.111 230.318);
-  --accent-foreground: oklch(0.141 0.005 285.823);
+  --background: oklch(0.145 0.004 80);
+  --foreground: oklch(0.962 0.007 95);
+  --card: oklch(0.186 0.005 80);
+  --card-foreground: oklch(0.962 0.007 95);
+  --surface-hover: oklch(0.228 0.006 80);
+  --popover: oklch(0.186 0.005 80);
+  --popover-foreground: oklch(0.962 0.007 95);
+  --primary: oklch(0.962 0.007 95);
+  --primary-foreground: oklch(0.145 0.004 80);
+  --secondary: oklch(0.228 0.006 80);
+  --secondary-foreground: oklch(0.962 0.007 95);
+  --muted: oklch(0.228 0.006 80);
+  --muted-foreground: oklch(0.706 0.009 85);
+  --neutral-500: oklch(0.545 0.008 85);
+  --neutral-700: oklch(0.32 0.006 85);
+  --index-ghost: oklch(0.405 0.007 85);
+  --accent: oklch(0.775 0.148 80);
+  --accent-hover: oklch(0.842 0.125 82);
+  --accent-foreground: oklch(0.145 0.004 80);
   --success: oklch(0.723 0.219 149.579);
-  --warning: oklch(0.769 0.188 70.08);
+  --info: oklch(0.707 0.165 254.624);
+  --warning: oklch(0.75 0.183 55.934);
   --destructive: oklch(0.637 0.237 25.331);
-  --destructive-foreground: oklch(0.967 0.001 286.375);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.18);
-  --input: rgba(255, 255, 255, 0.08);
-  --ring: oklch(0.746 0.16 232.661);
+  --destructive-foreground: oklch(0.962 0.007 95);
+  --border: rgba(244, 243, 238, 0.08);
+  --border-hover: rgba(244, 243, 238, 0.19);
+  --input: rgba(244, 243, 238, 0.09);
+  --ring: oklch(0.775 0.148 80);
   --overlay-backdrop: rgba(0, 0, 0, 0.8);
 
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
@@ -150,17 +154,17 @@
   }
 }
 
-/* Pure-CSS technical dot-grid texture (3.5% opacity, zero JS/GPU overhead) */
+/* Pure-CSS technical dot-grid texture (4% warm paper opacity, zero JS/GPU) */
 @utility bg-tech-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(244, 243, 238, 0.045) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Subtle top hairline radial wash for Hero focal framing (zero blur/GPU cost) */
+/* Subtle top hairline warm-brass wash for Hero focal framing (zero blur/GPU) */
 @utility bg-hero-blueprint {
   background-image:
-    radial-gradient(60% 50% at 50% 0%, rgba(56, 189, 248, 0.06), transparent 70%),
-    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    radial-gradient(60% 50% at 50% 0%, rgba(229, 169, 59, 0.065), transparent 70%),
+    radial-gradient(rgba(244, 243, 238, 0.045) 1px, transparent 1px);
   background-size: 100% 100%, 24px 24px;
 }
 
@@ -184,7 +188,7 @@
     transition: opacity 260ms ease;
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(56, 189, 248, 0.085),
+      rgba(229, 169, 59, 0.075),
       transparent 65%
     );
     z-index: 1;
@@ -201,8 +205,8 @@
     transition: opacity 260ms ease;
     background: radial-gradient(
       260px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(56, 189, 248, 0.48),
-      rgba(228, 228, 231, 0.14) 42%,
+      rgba(229, 169, 59, 0.45),
+      rgba(244, 243, 238, 0.14) 42%,
       transparent 72%
     );
     -webkit-mask:

@@ -183,10 +183,10 @@ export function ArchitectureExplodedView() {
               >
                 <div>
                   <div className="flex items-start justify-between gap-4 mb-8">
-                    <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-neutral-700 group-hover:text-accent transition-colors">
+                    <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
                       {layer.code}
                     </span>
-                    <div className="w-10 h-10 bg-card border border-border group-hover:border-accent/50 flex items-center justify-center text-accent transition-colors">
+                    <div className="w-10 h-10 bg-card border border-border group-hover:border-accent/50 flex items-center justify-center text-muted-foreground group-hover:text-accent transition-colors">
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
@@ -194,7 +194,7 @@ export function ArchitectureExplodedView() {
                   <h3 className="text-xl font-semibold tracking-[-0.02em] text-foreground mb-2">
                     {layer.name}
                   </h3>
-                  <p className="font-mono text-[11px] text-accent mb-4">{layer.tech}</p>
+                  <p className="font-mono text-[11px] text-muted-foreground mb-4">{layer.tech}</p>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                     {layer.summary}
                   </p>

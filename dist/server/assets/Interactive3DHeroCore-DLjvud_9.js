@@ -55,7 +55,7 @@ function Interactive3DHeroCore() {
     const sphereGeo = new THREE.IcosahedronGeometry(1.65, 8);
     const torusGeo = new THREE.TorusGeometry(1.6, 0.5, 32, 100);
     const metalMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(15000807),
+      color: new THREE.Color(15197664),
       metalness: 0.92,
       roughness: 0.14,
       clearcoat: 0.9,
@@ -63,29 +63,29 @@ function Interactive3DHeroCore() {
       reflectivity: 0.95,
       wireframe: false
     });
-    const emeraldMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(2278750),
-      metalness: 0.85,
-      roughness: 0.16,
-      clearcoat: 0.9,
-      clearcoatRoughness: 0.1,
-      reflectivity: 0.9,
-      emissive: new THREE.Color(339478),
-      emissiveIntensity: 0.25,
+    const brassMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(15051067),
+      metalness: 0.9,
+      roughness: 0.18,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.12,
+      reflectivity: 0.95,
+      emissive: new THREE.Color(3876360),
+      emissiveIntensity: 0.22,
       wireframe: false
     });
     const wireMat = new THREE.MeshStandardMaterial({
-      color: 3718648,
+      color: 15778666,
       wireframe: true,
-      emissive: 165063,
-      emissiveIntensity: 0.5
+      emissive: 10119963,
+      emissiveIntensity: 0.45
     });
     const mainMesh = new THREE.Mesh(knotGeo, metalMat);
     scene.add(mainMesh);
     const ring1Geo = new THREE.TorusGeometry(2.4, 0.025, 16, 90);
     const ring1Mat = new THREE.MeshStandardMaterial({
-      color: 3718648,
-      emissive: 165063,
+      color: 15051067,
+      emissive: 9068052,
       emissiveIntensity: 0.35,
       metalness: 0.9,
       roughness: 0.2
@@ -95,8 +95,8 @@ function Interactive3DHeroCore() {
     scene.add(ring1);
     const ring2Geo = new THREE.TorusGeometry(2.8, 0.02, 16, 90);
     const ring2Mat = new THREE.MeshStandardMaterial({
-      color: 15000807,
-      emissive: 7434618,
+      color: 16053230,
+      emissive: 7565419,
       emissiveIntensity: 0.2,
       metalness: 0.9,
       roughness: 0.25
@@ -105,21 +105,21 @@ function Interactive3DHeroCore() {
     ring2.rotation.y = Math.PI / 4;
     scene.add(ring2);
     const beaconGeo = new THREE.SphereGeometry(0.1, 16, 16);
-    const beaconMat1 = new THREE.MeshBasicMaterial({ color: 3718648 });
+    const beaconMat1 = new THREE.MeshBasicMaterial({ color: 15051067 });
     const beacon1 = new THREE.Mesh(beaconGeo, beaconMat1);
     scene.add(beacon1);
-    const beaconMat2 = new THREE.MeshBasicMaterial({ color: 2278750 });
+    const beaconMat2 = new THREE.MeshBasicMaterial({ color: 16053230 });
     const beacon2 = new THREE.Mesh(beaconGeo, beaconMat2);
     scene.add(beacon2);
-    const ambientLight = new THREE.AmbientLight(1579037, 1.5);
+    const ambientLight = new THREE.AmbientLight(1842208, 1.5);
     scene.add(ambientLight);
-    const light1 = new THREE.PointLight(3718648, 4.2, 20);
+    const light1 = new THREE.PointLight(15051067, 4.4, 20);
     light1.position.set(4, 4, 5);
     scene.add(light1);
-    const light2 = new THREE.PointLight(15000807, 3.6, 20);
+    const light2 = new THREE.PointLight(16053230, 3.6, 20);
     light2.position.set(-4, -4, 4);
     scene.add(light2);
-    const light3 = new THREE.PointLight(2278750, 2.5, 18);
+    const light3 = new THREE.PointLight(6333946, 2, 18);
     light3.position.set(0, 5, -3);
     scene.add(light3);
     const dirLight = new THREE.DirectionalLight(16777215, 1.2);
@@ -191,8 +191,8 @@ function Interactive3DHeroCore() {
       }
       if (state.mode === "metal" && mainMesh.material !== metalMat) {
         mainMesh.material = metalMat;
-      } else if (state.mode === "emerald" && mainMesh.material !== emeraldMat) {
-        mainMesh.material = emeraldMat;
+      } else if (state.mode === "brass" && mainMesh.material !== brassMat) {
+        mainMesh.material = brassMat;
       } else if (state.mode === "wireframe" && mainMesh.material !== wireMat) {
         mainMesh.material = wireMat;
       }
@@ -243,7 +243,7 @@ function Interactive3DHeroCore() {
       sphereGeo.dispose();
       torusGeo.dispose();
       metalMat.dispose();
-      emeraldMat.dispose();
+      brassMat.dispose();
       wireMat.dispose();
       ring1Geo.dispose();
       ring1Mat.dispose();
@@ -307,7 +307,7 @@ function Interactive3DHeroCore() {
                 onClick: () => setShape("knot"),
                 className: `px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "knot" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
                 children: [
-                  /* @__PURE__ */ jsx(Rotate3d, { className: "w-3 h-3 text-accent" }),
+                  /* @__PURE__ */ jsx(Rotate3d, { className: "w-3 h-3" }),
                   /* @__PURE__ */ jsx("span", { children: "Knot" })
                 ]
               }
@@ -320,7 +320,7 @@ function Interactive3DHeroCore() {
                 onClick: () => setShape("sphere"),
                 className: `px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "sphere" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
                 children: [
-                  /* @__PURE__ */ jsx(Sparkles, { className: "w-3 h-3 text-success" }),
+                  /* @__PURE__ */ jsx(Sparkles, { className: "w-3 h-3" }),
                   /* @__PURE__ */ jsx("span", { children: "Sfera" })
                 ]
               }
@@ -333,7 +333,7 @@ function Interactive3DHeroCore() {
                 onClick: () => setShape("torus"),
                 className: `px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "torus" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
                 children: [
-                  /* @__PURE__ */ jsx(Box, { className: "w-3 h-3 text-foreground" }),
+                  /* @__PURE__ */ jsx(Box, { className: "w-3 h-3" }),
                   /* @__PURE__ */ jsx("span", { children: "Torus" })
                 ]
               }
@@ -362,10 +362,10 @@ function Interactive3DHeroCore() {
               "button",
               {
                 type: "button",
-                "aria-pressed": mode === "emerald",
-                onClick: () => setMode("emerald"),
-                className: `px-2.5 py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "emerald" ? "bg-success/15 text-success font-medium border border-success/30" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-                children: "Smeraldo"
+                "aria-pressed": mode === "brass",
+                onClick: () => setMode("brass"),
+                className: `px-2.5 py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "brass" ? "bg-accent/15 text-accent font-medium border border-accent/35" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
+                children: "Ottone"
               }
             ),
             /* @__PURE__ */ jsxs(
@@ -374,7 +374,7 @@ function Interactive3DHeroCore() {
                 type: "button",
                 "aria-pressed": mode === "wireframe",
                 onClick: () => setMode("wireframe"),
-                className: `px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "wireframe" ? "bg-accent/15 text-accent font-medium border border-accent/30" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
+                className: `px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "wireframe" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
                 children: [
                   /* @__PURE__ */ jsx(Eye, { className: "w-3 h-3" }),
                   /* @__PURE__ */ jsx("span", { children: "Mesh" })

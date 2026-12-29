@@ -51,7 +51,7 @@ export function BentoAbout() {
 
           <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-muted-foreground">
             <span className="inline-flex items-center gap-2 text-foreground">
-              <MapPin className="w-3.5 h-3.5 text-success" aria-hidden="true" />
+              <MapPin className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
               Calabria, Italia · Remoto
             </span>
             <span className="inline-flex items-center gap-1.5 text-success">
@@ -76,7 +76,12 @@ export function BentoAbout() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                   01 / BACKEND
                 </span>
-                <Server className="w-4 h-4 text-accent" aria-hidden="true" />
+                <Server
+                  className={`w-4 h-4 transition-colors ${
+                    activeDomain === "backend" ? "text-accent" : "text-muted-foreground"
+                  }`}
+                  aria-hidden="true"
+                />
               </div>
               <h3 className="text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3">
                 Java &amp; Spring Boot
@@ -87,7 +92,7 @@ export function BentoAbout() {
               </p>
             </div>
             <div className="pt-4 border-t border-border flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
-              <Database className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
+              <Database className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
               <span>Java 21 LTS · PostgreSQL</span>
             </div>
           </SpotlightSurface>
@@ -105,7 +110,12 @@ export function BentoAbout() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                   02 / DESKTOP &amp; OSINT
                 </span>
-                <Monitor className="w-4 h-4 text-success" aria-hidden="true" />
+                <Monitor
+                  className={`w-4 h-4 transition-colors ${
+                    activeDomain === "desktop" ? "text-accent" : "text-muted-foreground"
+                  }`}
+                  aria-hidden="true"
+                />
               </div>
               <h3 className="text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3">
                 JavaFX &amp; Tools Nativi
@@ -116,7 +126,7 @@ export function BentoAbout() {
               </p>
             </div>
             <div className="pt-4 border-t border-border flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
-              <Shield className="w-3.5 h-3.5 text-success" aria-hidden="true" />
+              <Shield className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
               <span>Zero browser overhead</span>
             </div>
           </SpotlightSurface>
@@ -134,7 +144,12 @@ export function BentoAbout() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                   03 / FRONTEND
                 </span>
-                <Layers className="w-4 h-4 text-foreground" aria-hidden="true" />
+                <Layers
+                  className={`w-4 h-4 transition-colors ${
+                    activeDomain === "frontend" ? "text-accent" : "text-muted-foreground"
+                  }`}
+                  aria-hidden="true"
+                />
               </div>
               <h3 className="text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3">
                 Angular, React &amp; TypeScript
