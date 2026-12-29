@@ -307,20 +307,20 @@ function Nav() {
 }
 
 /* =========================================================================
-   2. HERO SECTION (Desktop-Only Lazy 3D Core + Static Technical Fallback)
+   2. HERO SECTION (Full-Bleed Architectural Split — Bottom-Anchored Display + Full-Height Stage)
    ========================================================================= */
 function HeroCoreFallback() {
   return (
     <div
       role="status"
       aria-label="Caricamento WebGL 3D Core"
-      className="w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-4 sm:p-5"
+      className="w-full max-w-md mx-auto border border-border bg-card/80 p-4"
     >
-      <div className="flex items-center justify-between pb-3 mb-2 border-b border-border text-xs font-mono text-muted-foreground">
-        <span className="text-foreground font-medium">WebGL 3D Core</span>
-        <span>Caricamento...</span>
+      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border text-[10px] uppercase tracking-[0.2em] font-mono text-muted-foreground">
+        <span className="text-foreground">WEBGL // 3D CORE</span>
+        <span>LOADING</span>
       </div>
-      <div className="w-full aspect-square max-h-[340px] sm:max-h-[380px] flex items-center justify-center rounded-md bg-background/60 border border-border">
+      <div className="w-full aspect-square max-h-[340px] flex items-center justify-center bg-background border border-border">
         <Loader2 className="w-5 h-5 text-accent animate-spin" />
       </div>
     </div>
@@ -329,38 +329,42 @@ function HeroCoreFallback() {
 
 function HeroStaticFallback() {
   return (
-    <div className="w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-5 font-mono text-xs">
-      <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-border text-muted-foreground">
-        <span className="flex items-center gap-2 text-foreground font-medium">
-          <Terminal className="w-3.5 h-3.5 text-accent" />
-          stack.config
+    <div className="w-full border border-border bg-card/90 font-mono text-xs">
+      <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+        <span className="flex items-center gap-2 text-foreground">
+          <Terminal className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
+          SYSTEM // STACK.CONFIG
         </span>
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-success/30 bg-success/10 text-success">
-          <CheckCircle2 className="w-3 h-3" />
-          Ready
+        <span className="inline-flex items-center gap-1.5 text-success">
+          <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
+          READY
         </span>
       </div>
-      <div className="space-y-2.5 text-muted-foreground">
-        <div className="flex items-center justify-between gap-4">
-          <span>backend</span>
+      <div className="divide-y divide-border">
+        <div className="px-4 py-3 flex items-center justify-between gap-4">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            01 / BACKEND
+          </span>
           <span className="text-foreground text-right">Java 21 · Spring Boot 3</span>
         </div>
-        <div className="flex items-center justify-between gap-4">
-          <span>frontend</span>
+        <div className="px-4 py-3 flex items-center justify-between gap-4">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            02 / FRONTEND
+          </span>
           <span className="text-foreground text-right">Angular · React · TypeScript</span>
         </div>
-        <div className="flex items-center justify-between gap-4">
-          <span>desktop</span>
+        <div className="px-4 py-3 flex items-center justify-between gap-4">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            03 / DESKTOP
+          </span>
           <span className="text-foreground text-right">JavaFX Native · OSINT</span>
         </div>
-        <div className="flex items-center justify-between gap-4">
-          <span>database</span>
+        <div className="px-4 py-3 flex items-center justify-between gap-4">
+          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            04 / DATA
+          </span>
           <span className="text-foreground text-right">PostgreSQL · SQL</span>
         </div>
-      </div>
-      <div className="mt-4 pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
-        <span>Clean Architecture</span>
-        <span className="text-accent">Calabria, IT · Remote</span>
       </div>
     </div>
   );
@@ -391,352 +395,168 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 scroll-mt-24 bg-hero-blueprint overflow-hidden"
+      className="relative border-b border-border bg-background scroll-mt-16 overflow-hidden"
     >
-      {/* Pure-CSS Blueprint Hairline Scanning Beams (Zero blur, compositor-only) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute top-[28%] inset-x-0 h-px bg-border/40">
-          <div className="h-full w-48 bg-gradient-to-r from-transparent via-accent/60 to-transparent animate-beam-x" />
+      {/* Full-Bleed Structural Telemetry Bar */}
+      <div className="border-b border-border grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+        <div className="px-4 sm:px-8 py-3 flex items-center gap-2">
+          <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" aria-hidden="true" />
+          <span className="text-foreground">DISPONIBILE PER PROGETTI</span>
         </div>
-        <div className="hidden lg:block absolute inset-y-0 left-[58%] w-px bg-border/35">
-          <div className="w-full h-44 bg-gradient-to-b from-transparent via-accent/50 to-transparent animate-beam-y" />
+        <div className="px-4 sm:px-8 py-3 flex items-center sm:justify-center gap-2">
+          <span>LOC // CALABRIA, IT · 38.9°N</span>
+        </div>
+        <div className="px-4 sm:px-8 py-3 flex items-center sm:justify-end gap-2">
+          <span className="text-accent">FULL-STACK + JAVAFX NATIVE</span>
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column: Headline, Description & CTAs */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-md bg-card border border-border text-xs font-mono text-muted-foreground mb-6">
-              <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" aria-hidden="true" />
-              <span className="text-foreground">Software &amp; Full-Stack Developer</span>
-              <span aria-hidden="true">·</span>
-              <span>Calabria, IT</span>
-            </div>
-
-            <h1 className="text-[var(--text-hero)] font-semibold tracking-[-0.03em] text-foreground leading-[1.08] max-w-2xl">
-              Codice essenziale. <br />
-              <span className="text-muted-foreground">Software che funziona.</span>
-            </h1>
-
-            <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-[65ch] leading-relaxed">
-              Sviluppo web app ad alte prestazioni, backend robusti in{" "}
-              <span className="text-foreground font-medium">Java &amp; Spring Boot</span> e
-              applicativi desktop nativi in{" "}
-              <span className="text-foreground font-medium">JavaFX</span>.
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3 w-full sm:w-auto">
-              <Button asChild size="lg" className="group min-h-11 w-full sm:w-auto">
-                <a href="#projects">
-                  Esplora i progetti{" "}
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              </Button>
-
-              <Button asChild variant="outline" size="lg" className="min-h-11 w-full sm:w-auto">
-                <a href="#contact">Parliamo del tuo progetto</a>
-              </Button>
-            </div>
+      {/* Asymmetric 12-Col Full-Viewport Blueprint Split */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100svh-7.25rem)]">
+        {/* LEFT COLUMN (7 cols): Monumental Bottom-Anchored Editorial Typography */}
+        <div className="lg:col-span-7 lg:border-r border-border flex flex-col justify-between p-6 sm:p-10 lg:p-14 xl:p-16 relative">
+          {/* Top Coordinate Stamp */}
+          <div className="flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+            <span>[00] WALTER FIDA // PORTFOLIO</span>
+            <span className="hidden sm:inline">SOFTWARE ENGINEER</span>
           </div>
 
-          {/* Right Column: Desktop-Only Lazy WebGL 3D Core + Floating Satellite Chips */}
-          <div className="lg:col-span-5 w-full flex justify-center">
-            <div className="relative w-full max-w-lg py-2">
-              {/* Floating Top-Right Satellite Chip */}
-              <div
-                aria-hidden="true"
-                className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-card border border-border-hover shadow-sm font-mono text-[11px] text-foreground absolute -top-3 right-3 z-20 animate-float-gentle pointer-events-none"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                <span>Java 21 · Spring Boot 3</span>
+          {/* Bottom-Anchored Monumental Headline + Action Split */}
+          <div className="mt-14 sm:mt-20 lg:mt-auto">
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
+              SOFTWARE &amp; FULL-STACK DEVELOPER
+            </p>
+
+            <h1 className="text-[clamp(3.1rem,7.2vw,6.75rem)] font-semibold uppercase tracking-[-0.05em] leading-[0.92] text-foreground">
+              Codice
+              <br />
+              essenziale.
+            </h1>
+
+            <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
+              <div className="sm:col-span-7">
+                <p className="text-base sm:text-lg font-medium tracking-tight text-foreground mb-2">
+                  Software che funziona.
+                </p>
+                <p className="text-sm text-muted-foreground max-w-[46ch] leading-relaxed">
+                  Sviluppo web app ad alte prestazioni, backend robusti in{" "}
+                  <span className="text-foreground font-medium">Java &amp; Spring Boot</span> e
+                  applicativi desktop nativi in{" "}
+                  <span className="text-foreground font-medium">JavaFX</span>.
+                </p>
               </div>
 
-              {/* Main 3D Core (Desktop) or Lightweight Static Fallback (Mobile) */}
-              <SpotlightSurface className="rounded-lg">
-                {enable3D ? (
-                  <Suspense fallback={<HeroCoreFallback />}>
-                    <Interactive3DHeroCore />
-                  </Suspense>
-                ) : (
-                  <HeroStaticFallback />
-                )}
-              </SpotlightSurface>
+              <div className="sm:col-span-5 flex flex-col gap-2.5">
+                <Button asChild size="lg" className="group min-h-11 w-full justify-between">
+                  <a href="#projects">
+                    <span>Esplora i progetti</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </Button>
 
-              {/* Floating Bottom-Left Satellite Chip */}
-              <div
-                aria-hidden="true"
-                className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-card border border-border-hover shadow-sm font-mono text-[11px] text-muted-foreground absolute -bottom-3 left-3 z-20 animate-float-delayed pointer-events-none"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-success" />
-                <span className="text-foreground">JavaFX Native</span>
-                <span>·</span>
-                <span>60FPS</span>
+                <Button asChild variant="outline" size="lg" className="min-h-11 w-full">
+                  <a href="#contact">Parliamo del tuo progetto</a>
+                </Button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Engineering Ledger Bar */}
-        <SpotlightSurface className="mt-14 rounded-lg border border-border bg-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-border">
-          <div className="p-4 sm:p-5 transition-colors hover:bg-surface-hover/50">
-            <p className="font-mono text-lg sm:text-xl font-semibold text-foreground">04</p>
-            <p className="mt-0.5 font-mono text-xs text-muted-foreground">
-              Progetti reali &amp; attivi
-            </p>
+        {/* RIGHT COLUMN (5 cols): Full-Height Blueprint Stage + Embedded 2x2 Spec Matrix */}
+        <div className="lg:col-span-5 flex flex-col justify-between bg-hero-blueprint border-t lg:border-t-0 border-border relative">
+          {/* Scanning Blueprint Hairline */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="absolute top-[24%] inset-x-0 h-px bg-border/50">
+              <div className="h-full w-44 bg-gradient-to-r from-transparent via-accent/65 to-transparent animate-beam-x" />
+            </div>
           </div>
-          <div className="p-4 sm:p-5 transition-colors hover:bg-surface-hover/50">
-            <p className="font-mono text-lg sm:text-xl font-semibold text-foreground">
-              Java 21 + TS
-            </p>
-            <p className="mt-0.5 font-mono text-xs text-muted-foreground">
-              Full-Stack &amp; Desktop Native
-            </p>
+
+          {/* Full-Height Centerpiece Stage */}
+          <div className="relative flex-1 flex flex-col justify-center p-6 sm:p-10 lg:p-8 xl:p-10">
+            {/* Floating Coordinate Satellites */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[10px] uppercase tracking-[0.18em] text-foreground self-start mb-4 animate-float-gentle"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+              JAVA 21 // SPRING BOOT 3
+            </div>
+
+            <SpotlightSurface className="w-full rounded-lg">
+              {enable3D ? (
+                <Suspense fallback={<HeroCoreFallback />}>
+                  <Interactive3DHeroCore />
+                </Suspense>
+              ) : (
+                <HeroStaticFallback />
+              )}
+            </SpotlightSurface>
+
+            <div
+              aria-hidden="true"
+              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground self-end mt-4 animate-float-delayed"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-success" />
+              <span className="text-foreground">JAVAFX NATIVE</span>
+              <span>· 60FPS</span>
+            </div>
           </div>
-          <div className="p-4 sm:p-5 transition-colors hover:bg-surface-hover/50">
-            <p className="font-mono text-lg sm:text-xl font-semibold text-accent">Clean Arch</p>
-            <p className="mt-0.5 font-mono text-xs text-muted-foreground">
-              Codice modulare &amp; tipizzato
-            </p>
+
+          {/* Embedded 2x2 Structural Ledger (No floating box) */}
+          <div className="border-t border-border bg-background/95 grid grid-cols-2 divide-x divide-y divide-border font-mono">
+            <div className="p-4 sm:p-5">
+              <p className="text-base sm:text-lg font-semibold text-foreground">04</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                PROGETTI REALI
+              </p>
+            </div>
+            <div className="p-4 sm:p-5">
+              <p className="text-base sm:text-lg font-semibold text-foreground">JAVA 21 + TS</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                FULL-STACK &amp; NATIVE
+              </p>
+            </div>
+            <div className="p-4 sm:p-5">
+              <p className="text-base sm:text-lg font-semibold text-accent">CLEAN ARCH</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                MODULARE &amp; TIPIZZATO
+              </p>
+            </div>
+            <div className="p-4 sm:p-5">
+              <p className="text-base sm:text-lg font-semibold text-success">REMOTE IT</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                CALABRIA &amp; REMOTO
+              </p>
+            </div>
           </div>
-          <div className="p-4 sm:p-5 transition-colors hover:bg-surface-hover/50">
-            <p className="font-mono text-lg sm:text-xl font-semibold text-success">Attivo</p>
-            <p className="mt-0.5 font-mono text-xs text-muted-foreground">Calabria, IT · Remoto</p>
-          </div>
-        </SpotlightSurface>
+        </div>
       </div>
     </section>
   );
 }
 
 /* =========================================================================
-   3. PROJECTS SECTION (01 / PROGETTI — Flagship + Asymmetric Editorial Grid)
+   3. PROJECTS SECTION (01 / PROGETTI — Full-Bleed Editorial Monograph + Blueprint Rows)
    ========================================================================= */
 function ProjectStatusBadge({ done, status }: { done: boolean; status: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-md border shrink-0 ${
+      className={`inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] font-mono px-2.5 py-1 border shrink-0 ${
         done
-          ? "border-success/30 bg-success/10 text-success"
-          : "border-warning/30 bg-warning/10 text-warning"
+          ? "border-success/35 bg-success/10 text-success"
+          : "border-warning/35 bg-warning/10 text-warning"
       }`}
     >
       {done ? (
-        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+        <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
       ) : (
-        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+        <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
       )}
       {status}
     </span>
-  );
-}
-
-function FeaturedProjectCard({
-  project,
-  total,
-  onOpen,
-}: {
-  project: Project;
-  total: number;
-  onOpen: (p: Project) => void;
-}) {
-  return (
-    <SpotlightSurface
-      as="article"
-      className="group rounded-lg bg-card border border-border overflow-hidden transition-all duration-200 hover:border-border-hover hover:-translate-y-0.5 grid grid-cols-1 lg:grid-cols-12"
-    >
-      {/* Left: Framed Desktop Preview */}
-      {project.images && project.images.length > 0 && (
-        <div className="lg:col-span-7 bg-background border-b lg:border-b-0 lg:border-r border-border flex flex-col">
-          <div className="px-4 py-2.5 border-b border-border flex items-center justify-between font-mono text-[11px] text-muted-foreground">
-            <span className="flex items-center gap-2 text-foreground">
-              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
-              {project.name} · {project.type}
-            </span>
-            <span>01 / {`0${total}`}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            aria-label={`Apri galleria screenshot di ${project.name}`}
-            className="w-full text-left cursor-pointer relative group/img aspect-video flex-1 block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <img
-              src={project.images[0]}
-              alt={`Anteprima ${project.name}`}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-[1.02]"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="absolute inset-0 bg-background/70 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-end p-4">
-              <span className="text-xs font-mono text-foreground inline-flex items-center gap-1.5 bg-card px-3 py-1.5 rounded-md border border-border-hover">
-                Esplora screenshot <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </div>
-          </button>
-        </div>
-      )}
-
-      {/* Right: Editorial Case Study Specs */}
-      <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
-        <div>
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <span className="font-mono text-xs uppercase tracking-wider text-accent">
-              Flagship Case Study
-            </span>
-            <ProjectStatusBadge done={project.done} status={project.status} />
-          </div>
-
-          <h3 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-[-0.02em] mb-3">
-            {project.name}
-          </h3>
-
-          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-[65ch] mb-6">
-            {project.longDescription || project.description}
-          </p>
-
-          <div className="flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3">
-          <Button
-            variant="default"
-            size="sm"
-            onClick={() => onOpen(project)}
-            className="group/btn min-h-10"
-          >
-            Dettagli progetto{" "}
-            <ChevronRight
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Button>
-
-          {project.github && (
-            <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
-              <a href={project.github} target="_blank" rel="noopener noreferrer">
-                <Github className="h-3.5 w-3.5" aria-hidden="true" /> Codice GitHub
-              </a>
-            </Button>
-          )}
-        </div>
-      </div>
-    </SpotlightSurface>
-  );
-}
-
-function ProjectCard({
-  project,
-  index,
-  total,
-  onOpen,
-  compact = false,
-}: {
-  project: Project;
-  index: number;
-  total: number;
-  onOpen: (p: Project) => void;
-  compact?: boolean;
-}) {
-  return (
-    <SpotlightSurface
-      as="article"
-      className="group rounded-lg bg-card border border-border p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 hover:border-border-hover hover:bg-surface-hover hover:-translate-y-0.5 h-full"
-    >
-      <div>
-        <div className="flex items-start justify-between gap-3 mb-3">
-          <div>
-            <div className="flex items-center gap-2 mb-1 font-mono text-xs">
-              <span className="text-accent font-medium">
-                {`0${index + 1}`} / {`0${total}`}
-              </span>
-              <span className="text-muted-foreground">·</span>
-              <span className="uppercase tracking-wider text-muted-foreground">{project.type}</span>
-            </div>
-            <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight">
-              {project.name}
-            </h3>
-          </div>
-
-          <ProjectStatusBadge done={project.done} status={project.status} />
-        </div>
-
-        <p className="text-muted-foreground text-sm leading-relaxed max-w-[65ch] mb-4">
-          {project.description}
-        </p>
-
-        {/* Screenshot Preview (Full aspect-video on wide card, omitted in compact rows for rhythm) */}
-        {!compact && project.images && project.images.length > 0 && (
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            aria-label={`Apri galleria screenshot di ${project.name}`}
-            className="w-full text-left cursor-pointer mb-5 rounded-md overflow-hidden border border-border bg-background relative group/img aspect-video block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <img
-              src={project.images[0]}
-              alt={`Anteprima ${project.name}`}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-[1.02]"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="absolute inset-0 bg-background/70 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-end p-3">
-              <span className="text-xs font-mono text-foreground inline-flex items-center gap-1.5 bg-card px-3 py-1.5 rounded-md border border-border-hover">
-                Esplora screenshot <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </div>
-          </button>
-        )}
-
-        {/* Monospace Tech Stack Badges */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Bottom Actions */}
-      <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => onOpen(project)}
-          className="group/btn min-h-10"
-        >
-          Dettagli progetto{" "}
-          <ChevronRight
-            className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </Button>
-
-        {project.github && (
-          <Button asChild variant="ghost" size="sm" className="font-mono min-h-10">
-            <a href={project.github} target="_blank" rel="noopener noreferrer">
-              <Github className="h-3.5 w-3.5" aria-hidden="true" /> Codice GitHub
-            </a>
-          </Button>
-        )}
-      </div>
-    </SpotlightSurface>
   );
 }
 
@@ -754,43 +574,53 @@ function Projects() {
     setOpen(true);
   };
 
-  const [flagship, secondary, ...compactProjects] = projects;
   const webProjects = projects.filter((p) => p.type === "Web Application");
   const desktopProjects = projects.filter((p) => p.type === "Desktop Application");
-  const filteredProjects = filter === "web" ? webProjects : desktopProjects;
+  const visibleProjects =
+    filter === "all" ? projects : filter === "web" ? webProjects : desktopProjects;
+
+  const [leadProject, ...ledgerProjects] = visibleProjects;
 
   const filterOptions: { id: ProjectFilter; label: string; count: number }[] = [
     { id: "all", label: "Tutti", count: projects.length },
     { id: "web", label: "Web App", count: webProjects.length },
-    { id: "desktop", label: "Desktop Native", count: desktopProjects.length },
+    { id: "desktop", label: "Desktop", count: desktopProjects.length },
   ];
 
-  return (
-    <section
-      id="projects"
-      className="relative px-4 sm:px-6 py-20 sm:py-24 border-t border-border scroll-mt-24"
-    >
-      <div className="mx-auto max-w-6xl">
-        {/* Section Header + Interactive Filter Tabs */}
-        <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
-                01 / Progetti
-              </p>
-              <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
-                Cosa ho costruito.
-              </h2>
-              <p className="mt-2 text-muted-foreground max-w-[65ch] text-sm sm:text-base leading-relaxed">
-                Una selezione di progetti reali sviluppati con attenzione a architettura,
-                prestazioni e usabilità.
-              </p>
-            </div>
+  const getIndexLabel = (project: Project) => {
+    const idx = projects.findIndex((item) => item.name === project.name);
+    return `0${idx + 1}`;
+  };
 
+  return (
+    <section id="projects" className="relative bg-background scroll-mt-16">
+      {/* Full-Bleed Asymmetric Masthead */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-border">
+        <div className="lg:col-span-8 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
+          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
+            01 // SELECTED WORKS [2024–2026]
+          </p>
+          <h2 className="text-[clamp(2.5rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
+            Cosa ho
+            <br />
+            costruito.
+          </h2>
+        </div>
+
+        <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/30 border-t lg:border-t-0 border-border">
+          <p className="text-sm text-muted-foreground max-w-[42ch] leading-relaxed">
+            Una selezione di progetti reali sviluppati con attenzione a architettura, prestazioni e
+            usabilità.
+          </p>
+
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2.5">
+              FILTRO TIPOLOGIA
+            </p>
             <div
               role="tablist"
               aria-label="Filtra progetti per tipologia"
-              className="inline-flex items-center gap-1 p-1 rounded-md bg-card border border-border font-mono text-xs self-start lg:self-end"
+              className="grid grid-cols-3 border border-border divide-x divide-border bg-background font-mono text-[11px] uppercase tracking-[0.14em]"
             >
               {filterOptions.map((opt) => {
                 const isActive = filter === opt.id;
@@ -801,10 +631,10 @@ function Projects() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setFilter(opt.id)}
-                    className={`min-h-10 sm:min-h-9 px-3 py-1.5 rounded-sm transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    className={`min-h-11 px-2 py-2 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       isActive
-                        ? "bg-surface-hover text-foreground border border-border-hover font-medium"
-                        : "text-muted-foreground hover:text-foreground border border-transparent"
+                        ? "bg-surface-hover text-foreground font-medium"
+                        : "text-muted-foreground hover:text-foreground hover:bg-card"
                     }`}
                   >
                     <span>{opt.label}</span>
@@ -816,154 +646,312 @@ function Projects() {
               })}
             </div>
           </div>
-        </Reveal>
+        </div>
+      </div>
 
-        {/* Asymmetric Project Showcase (All) or Clean Filtered Grid */}
-        {filter === "all" ? (
-          <div className="space-y-6">
-            <Reveal delayMs={40}>
-              <FeaturedProjectCard
-                project={flagship}
-                total={projects.length}
-                onOpen={openProject}
-              />
-            </Reveal>
+      {/* PART A: Monumental Full-Bleed Lead Monograph (8 / 4 Split) */}
+      {leadProject && (
+        <Reveal>
+          <SpotlightSurface
+            as="article"
+            className="grid grid-cols-1 lg:grid-cols-12 border-b border-border group"
+          >
+            {/* Left 8 Cols: Edge-to-Edge Framed Preview */}
+            <div className="lg:col-span-8 lg:border-r border-border bg-background relative overflow-hidden">
+              {leadProject.images && leadProject.images.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => openProject(leadProject)}
+                  aria-label={`Apri galleria screenshot di ${leadProject.name}`}
+                  className="w-full h-full min-h-[280px] sm:min-h-[400px] lg:min-h-[540px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <img
+                    src={leadProject.images[0]}
+                    alt={`Anteprima ${leadProject.name}`}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
+                    loading="lazy"
+                    decoding="async"
+                  />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <Reveal className="lg:col-span-7" delayMs={100}>
-                <ProjectCard
-                  project={secondary}
-                  index={1}
-                  total={projects.length}
-                  onOpen={openProject}
-                />
-              </Reveal>
-
-              <div className="lg:col-span-5 flex flex-col gap-6">
-                {compactProjects.map((p, idx) => (
-                  <Reveal key={p.name} className="flex-1" delayMs={140 + idx * 60}>
-                    <ProjectCard
-                      project={p}
-                      index={idx + 2}
-                      total={projects.length}
-                      onOpen={openProject}
-                      compact
-                    />
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filteredProjects.map((p) => {
-              const originalIndex = projects.findIndex((item) => item.name === p.name);
-              return (
-                <ProjectCard
-                  key={p.name}
-                  project={p}
-                  index={originalIndex}
-                  total={projects.length}
-                  onOpen={openProject}
-                />
-              );
-            })}
-          </div>
-        )}
-
-        {/* Project Gallery Modal */}
-        <Dialog
-          open={open}
-          onOpenChange={(val) => {
-            if (!val) setSelected(null);
-            setOpen(val);
-          }}
-        >
-          <DialogContent className="max-w-4xl w-[95vw] sm:w-[90vw] max-h-[88vh] overflow-hidden flex flex-col bg-card text-foreground rounded-lg p-0 border border-border">
-            <div className="relative p-6 sm:p-8 overflow-y-auto custom-scrollbar flex-1 space-y-6">
-              <DialogHeader className="text-left space-y-2 pr-10">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-accent px-2.5 py-0.5 rounded-md bg-accent/10 border border-accent/25">
-                    {selected?.type}
-                  </span>
-                  <span className="text-xs font-mono px-2.5 py-0.5 rounded-md border border-border bg-background text-muted-foreground">
-                    {selected?.status}
-                  </span>
-                </div>
-                <DialogTitle className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-                  {selected?.name}
-                </DialogTitle>
-                <DialogDescription className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-[65ch]">
-                  {selected?.longDescription || selected?.description}
-                </DialogDescription>
-              </DialogHeader>
-
-              {/* Screenshots Gallery */}
-              {selected?.images && selected.images.length > 0 && (
-                <div className="space-y-3">
-                  <div className="overflow-hidden rounded-md border border-border bg-background relative aspect-video max-h-[380px] flex items-center justify-center">
-                    <img
-                      src={selected.images[activeImageIndex]}
-                      alt={`${selected.name} preview`}
-                      decoding="async"
-                      className="w-full h-full object-contain mx-auto"
-                    />
+                  {/* Top-Left Blueprint Overlay Tag */}
+                  <div className="absolute top-4 left-4 px-3 py-1.5 bg-background/90 border border-border-hover font-mono text-[10px] uppercase tracking-[0.2em] text-foreground">
+                    [{getIndexLabel(leadProject)}] FLAGSHIP // {leadProject.type}
                   </div>
 
-                  {selected.images.length > 1 && (
-                    <div className="flex gap-2.5 overflow-x-auto pb-1 custom-scrollbar">
-                      {selected.images.map((src, idx) => (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => setActiveImageIndex(idx)}
-                          aria-pressed={idx === activeImageIndex}
-                          aria-label={`Mostra screenshot ${idx + 1} di ${selected.name}`}
-                          className={`rounded-md overflow-hidden border p-0 w-24 h-16 shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                            idx === activeImageIndex
-                              ? "border-accent ring-1 ring-accent"
-                              : "border-border opacity-60 hover:opacity-100"
-                          }`}
-                        >
-                          <img
-                            src={src}
-                            alt={`${selected.name} miniatura ${idx + 1}`}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-cover"
-                          />
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Tech Stack & GitHub Action */}
-              <div className="pt-5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex flex-wrap gap-2">
-                  {selected?.stack.map((s) => (
-                    <span
-                      key={s}
-                      className="font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
-                    >
-                      {s}
+                  {/* Bottom Interactive Inspect Bar */}
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 bg-gradient-to-t from-background/95 via-background/60 to-transparent flex items-center justify-between">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-foreground inline-flex items-center gap-2">
+                      Apri galleria screenshot{" "}
+                      <ExternalLink
+                        className="w-3.5 h-3.5 text-accent transition-transform duration-200 group-hover/img:translate-x-0.5 group-hover/img:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
                     </span>
-                  ))}
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground hidden sm:inline">
+                      {leadProject.images.length} SCREENSHOT
+                    </span>
+                  </div>
+                </button>
+              )}
+            </div>
+
+            {/* Right 4 Cols: Editorial Dossier */}
+            <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/40 border-t lg:border-t-0 border-border">
+              <div>
+                <div className="flex items-start justify-between gap-4 mb-8">
+                  <span className="font-mono text-5xl sm:text-6xl font-semibold tracking-tighter leading-none text-neutral-700 group-hover:text-accent transition-colors">
+                    {getIndexLabel(leadProject)}
+                  </span>
+                  <ProjectStatusBadge done={leadProject.done} status={leadProject.status} />
                 </div>
 
-                {selected?.github && (
-                  <Button asChild size="sm" className="min-h-10">
-                    <a href={selected.github} target="_blank" rel="noopener noreferrer">
-                      <Github className="h-4 w-4" aria-hidden="true" /> Vedi Codice GitHub
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2">
+                  {leadProject.type}
+                </p>
+                <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.0] text-foreground mb-4">
+                  {leadProject.name}
+                </h3>
+
+                <p className="text-sm text-muted-foreground leading-relaxed max-w-[46ch] mb-6">
+                  {leadProject.longDescription || leadProject.description}
+                </p>
+
+                <div className="pt-5 border-t border-border">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3">
+                    ARCHITETTURA &amp; STACK
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {leadProject.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono text-[11px] px-2.5 py-1 bg-background border border-border text-muted-foreground"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-5 border-t border-border flex flex-col gap-2.5">
+                <Button
+                  variant="default"
+                  size="lg"
+                  onClick={() => openProject(leadProject)}
+                  className="group/btn min-h-11 w-full justify-between"
+                >
+                  <span>Dettagli progetto</span>
+                  <ChevronRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Button>
+
+                {leadProject.github && (
+                  <Button asChild variant="outline" size="lg" className="font-mono min-h-11 w-full">
+                    <a href={leadProject.github} target="_blank" rel="noopener noreferrer">
+                      <Github className="h-4 w-4" aria-hidden="true" /> Codice GitHub
                     </a>
                   </Button>
                 )}
               </div>
             </div>
-          </DialogContent>
-        </Dialog>
-      </div>
+          </SpotlightSurface>
+        </Reveal>
+      )}
+
+      {/* PART B: Full-Width Architectural Ledger Rows (Zero Card Grid) */}
+      {ledgerProjects.length > 0 && (
+        <div className="divide-y divide-border border-b border-border">
+          {ledgerProjects.map((project, idx) => (
+            <Reveal key={project.name} delayMs={idx * 60}>
+              <SpotlightSurface
+                as="article"
+                className="group grid grid-cols-1 lg:grid-cols-12 transition-colors hover:bg-card/50"
+              >
+                {/* Col 1 (2 cols): Oversized Monospace Index */}
+                <div className="lg:col-span-2 lg:border-r border-border p-6 sm:p-8 flex lg:flex-col justify-between items-baseline lg:items-start gap-4">
+                  <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-neutral-700 group-hover:text-accent transition-colors">
+                    {getIndexLabel(project)}
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                    {project.type}
+                  </span>
+                </div>
+
+                {/* Col 2 (5 cols): Editorial Copy, Stack & Actions */}
+                <div className="lg:col-span-5 lg:border-r border-border p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-border">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                      <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] leading-[1.05] text-foreground">
+                        {project.name}
+                      </h3>
+                      <ProjectStatusBadge done={project.done} status={project.status} />
+                    </div>
+
+                    <p className="text-sm text-muted-foreground leading-relaxed max-w-[52ch] mb-5">
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono text-[11px] px-2.5 py-1 bg-background border border-border text-muted-foreground"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => openProject(project)}
+                      className="group/btn min-h-10"
+                    >
+                      Dettagli progetto{" "}
+                      <ChevronRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Button>
+
+                    {project.github && (
+                      <Button asChild variant="ghost" size="sm" className="font-mono min-h-10">
+                        <a href={project.github} target="_blank" rel="noopener noreferrer">
+                          <Github className="h-3.5 w-3.5" aria-hidden="true" /> Codice GitHub
+                        </a>
+                      </Button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Col 3 (5 cols): Full-Bleed Clickable Visual Strip */}
+                <div className="lg:col-span-5 bg-background relative overflow-hidden border-t lg:border-t-0 border-border">
+                  {project.images && project.images.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => openProject(project)}
+                      aria-label={`Apri galleria screenshot di ${project.name}`}
+                      className="w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[280px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <img
+                        src={project.images[0]}
+                        alt={`Anteprima ${project.name}`}
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.04]"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="absolute inset-0 bg-background/60 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-end justify-between p-4">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground bg-card px-3 py-1.5 border border-border-hover inline-flex items-center gap-1.5">
+                          Esplora screenshot{" "}
+                          <ExternalLink className="w-3 h-3 text-accent" aria-hidden="true" />
+                        </span>
+                      </div>
+                    </button>
+                  )}
+                </div>
+              </SpotlightSurface>
+            </Reveal>
+          ))}
+        </div>
+      )}
+
+      {/* Project Gallery Modal (Logic & Radix Dialog preserved intact) */}
+      <Dialog
+        open={open}
+        onOpenChange={(val) => {
+          if (!val) setSelected(null);
+          setOpen(val);
+        }}
+      >
+        <DialogContent className="max-w-4xl w-[95vw] sm:w-[90vw] max-h-[88vh] overflow-hidden flex flex-col bg-card text-foreground rounded-lg p-0 border border-border">
+          <div className="relative p-6 sm:p-8 overflow-y-auto custom-scrollbar flex-1 space-y-6">
+            <DialogHeader className="text-left space-y-2 pr-10">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs uppercase tracking-wider text-accent px-2.5 py-0.5 rounded-md bg-accent/10 border border-accent/25">
+                  {selected?.type}
+                </span>
+                <span className="text-xs font-mono px-2.5 py-0.5 rounded-md border border-border bg-background text-muted-foreground">
+                  {selected?.status}
+                </span>
+              </div>
+              <DialogTitle className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+                {selected?.name}
+              </DialogTitle>
+              <DialogDescription className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-[65ch]">
+                {selected?.longDescription || selected?.description}
+              </DialogDescription>
+            </DialogHeader>
+
+            {/* Screenshots Gallery */}
+            {selected?.images && selected.images.length > 0 && (
+              <div className="space-y-3">
+                <div className="overflow-hidden rounded-md border border-border bg-background relative aspect-video max-h-[380px] flex items-center justify-center">
+                  <img
+                    src={selected.images[activeImageIndex]}
+                    alt={`${selected.name} preview`}
+                    decoding="async"
+                    className="w-full h-full object-contain mx-auto"
+                  />
+                </div>
+
+                {selected.images.length > 1 && (
+                  <div className="flex gap-2.5 overflow-x-auto pb-1 custom-scrollbar">
+                    {selected.images.map((src, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveImageIndex(idx)}
+                        aria-pressed={idx === activeImageIndex}
+                        aria-label={`Mostra screenshot ${idx + 1} di ${selected.name}`}
+                        className={`rounded-md overflow-hidden border p-0 w-24 h-16 shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                          idx === activeImageIndex
+                            ? "border-accent ring-1 ring-accent"
+                            : "border-border opacity-60 hover:opacity-100"
+                        }`}
+                      >
+                        <img
+                          src={src}
+                          alt={`${selected.name} miniatura ${idx + 1}`}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Tech Stack & GitHub Action */}
+            <div className="pt-5 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex flex-wrap gap-2">
+                {selected?.stack.map((s) => (
+                  <span
+                    key={s}
+                    className="font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+
+              {selected?.github && (
+                <Button asChild size="sm" className="min-h-10">
+                  <a href={selected.github} target="_blank" rel="noopener noreferrer">
+                    <Github className="h-4 w-4" aria-hidden="true" /> Vedi Codice GitHub
+                  </a>
+                </Button>
+              )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
