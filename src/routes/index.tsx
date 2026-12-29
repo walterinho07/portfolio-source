@@ -35,6 +35,7 @@ import {
 import { toast } from "sonner";
 import { ArchitectureExplodedView } from "@/components/ui/ArchitectureExplodedView";
 import { BentoAbout } from "@/components/ui/BentoAbout";
+import { Reveal, SpotlightSurface } from "@/components/ui/MotionPrimitives";
 import Faq from "@/components/ui/Faq";
 
 const Interactive3DHeroCore = lazy(() => import("@/components/ui/Interactive3DHeroCore"));
@@ -390,9 +391,19 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 scroll-mt-24 bg-hero-blueprint"
+      className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 scroll-mt-24 bg-hero-blueprint overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl">
+      {/* Pure-CSS Blueprint Hairline Scanning Beams (Zero blur, compositor-only) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-[28%] inset-x-0 h-px bg-border/40">
+          <div className="h-full w-48 bg-gradient-to-r from-transparent via-accent/60 to-transparent animate-beam-x" />
+        </div>
+        <div className="hidden lg:block absolute inset-y-0 left-[58%] w-px bg-border/35">
+          <div className="w-full h-44 bg-gradient-to-b from-transparent via-accent/50 to-transparent animate-beam-y" />
+        </div>
+      </div>
+
+      <div className="relative mx-auto max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Headline, Description & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
@@ -416,9 +427,13 @@ function Hero() {
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3 w-full sm:w-auto">
-              <Button asChild size="lg" className="min-h-11 w-full sm:w-auto">
+              <Button asChild size="lg" className="group min-h-11 w-full sm:w-auto">
                 <a href="#projects">
-                  Esplora i progetti <ArrowRight className="h-4 w-4" />
+                  Esplora i progetti{" "}
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </a>
               </Button>
 
@@ -428,27 +443,52 @@ function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Desktop-Only Lazy WebGL 3D Core */}
+          {/* Right Column: Desktop-Only Lazy WebGL 3D Core + Floating Satellite Chips */}
           <div className="lg:col-span-5 w-full flex justify-center">
-            {enable3D ? (
-              <Suspense fallback={<HeroCoreFallback />}>
-                <Interactive3DHeroCore />
-              </Suspense>
-            ) : (
-              <HeroStaticFallback />
-            )}
+            <div className="relative w-full max-w-lg py-2">
+              {/* Floating Top-Right Satellite Chip */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-card border border-border-hover shadow-sm font-mono text-[11px] text-foreground absolute -top-3 right-3 z-20 animate-float-gentle pointer-events-none"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                <span>Java 21 · Spring Boot 3</span>
+              </div>
+
+              {/* Main 3D Core (Desktop) or Lightweight Static Fallback (Mobile) */}
+              <SpotlightSurface className="rounded-lg">
+                {enable3D ? (
+                  <Suspense fallback={<HeroCoreFallback />}>
+                    <Interactive3DHeroCore />
+                  </Suspense>
+                ) : (
+                  <HeroStaticFallback />
+                )}
+              </SpotlightSurface>
+
+              {/* Floating Bottom-Left Satellite Chip */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-card border border-border-hover shadow-sm font-mono text-[11px] text-muted-foreground absolute -bottom-3 left-3 z-20 animate-float-delayed pointer-events-none"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-success" />
+                <span className="text-foreground">JavaFX Native</span>
+                <span>·</span>
+                <span>60FPS</span>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Engineering Ledger Bar */}
-        <div className="mt-14 rounded-lg border border-border bg-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-border">
-          <div className="p-4 sm:p-5">
+        <SpotlightSurface className="mt-14 rounded-lg border border-border bg-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-border">
+          <div className="p-4 sm:p-5 transition-colors hover:bg-surface-hover/50">
             <p className="font-mono text-lg sm:text-xl font-semibold text-foreground">04</p>
             <p className="mt-0.5 font-mono text-xs text-muted-foreground">
               Progetti reali &amp; attivi
             </p>
           </div>
-          <div className="p-4 sm:p-5">
+          <div className="p-4 sm:p-5 transition-colors hover:bg-surface-hover/50">
             <p className="font-mono text-lg sm:text-xl font-semibold text-foreground">
               Java 21 + TS
             </p>
@@ -456,17 +496,17 @@ function Hero() {
               Full-Stack &amp; Desktop Native
             </p>
           </div>
-          <div className="p-4 sm:p-5">
+          <div className="p-4 sm:p-5 transition-colors hover:bg-surface-hover/50">
             <p className="font-mono text-lg sm:text-xl font-semibold text-accent">Clean Arch</p>
             <p className="mt-0.5 font-mono text-xs text-muted-foreground">
               Codice modulare &amp; tipizzato
             </p>
           </div>
-          <div className="p-4 sm:p-5">
+          <div className="p-4 sm:p-5 transition-colors hover:bg-surface-hover/50">
             <p className="font-mono text-lg sm:text-xl font-semibold text-success">Attivo</p>
             <p className="mt-0.5 font-mono text-xs text-muted-foreground">Calabria, IT · Remoto</p>
           </div>
-        </div>
+        </SpotlightSurface>
       </div>
     </section>
   );
@@ -504,7 +544,10 @@ function FeaturedProjectCard({
   onOpen: (p: Project) => void;
 }) {
   return (
-    <article className="group rounded-lg bg-card border border-border overflow-hidden transition-colors hover:border-border-hover grid grid-cols-1 lg:grid-cols-12">
+    <SpotlightSurface
+      as="article"
+      className="group rounded-lg bg-card border border-border overflow-hidden transition-all duration-200 hover:border-border-hover hover:-translate-y-0.5 grid grid-cols-1 lg:grid-cols-12"
+    >
       {/* Left: Framed Desktop Preview */}
       {project.images && project.images.length > 0 && (
         <div className="lg:col-span-7 bg-background border-b lg:border-b-0 lg:border-r border-border flex flex-col">
@@ -568,8 +611,17 @@ function FeaturedProjectCard({
         </div>
 
         <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3">
-          <Button variant="default" size="sm" onClick={() => onOpen(project)} className="min-h-10">
-            Dettagli progetto <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <Button
+            variant="default"
+            size="sm"
+            onClick={() => onOpen(project)}
+            className="group/btn min-h-10"
+          >
+            Dettagli progetto{" "}
+            <ChevronRight
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Button>
 
           {project.github && (
@@ -581,7 +633,7 @@ function FeaturedProjectCard({
           )}
         </div>
       </div>
-    </article>
+    </SpotlightSurface>
   );
 }
 
@@ -599,7 +651,10 @@ function ProjectCard({
   compact?: boolean;
 }) {
   return (
-    <article className="group rounded-lg bg-card border border-border p-5 sm:p-6 flex flex-col justify-between transition-colors hover:border-border-hover hover:bg-surface-hover h-full">
+    <SpotlightSurface
+      as="article"
+      className="group rounded-lg bg-card border border-border p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 hover:border-border-hover hover:bg-surface-hover hover:-translate-y-0.5 h-full"
+    >
       <div>
         <div className="flex items-start justify-between gap-3 mb-3">
           <div>
@@ -660,8 +715,17 @@ function ProjectCard({
 
       {/* Bottom Actions */}
       <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
-        <Button variant="outline" size="sm" onClick={() => onOpen(project)} className="min-h-10">
-          Dettagli progetto <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => onOpen(project)}
+          className="group/btn min-h-10"
+        >
+          Dettagli progetto{" "}
+          <ChevronRight
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+            aria-hidden="true"
+          />
         </Button>
 
         {project.github && (
@@ -672,14 +736,17 @@ function ProjectCard({
           </Button>
         )}
       </div>
-    </article>
+    </SpotlightSurface>
   );
 }
+
+type ProjectFilter = "all" | "web" | "desktop";
 
 function Projects() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Project | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [filter, setFilter] = useState<ProjectFilter>("all");
 
   const openProject = (p: Project) => {
     setSelected(p);
@@ -688,6 +755,15 @@ function Projects() {
   };
 
   const [flagship, secondary, ...compactProjects] = projects;
+  const webProjects = projects.filter((p) => p.type === "Web Application");
+  const desktopProjects = projects.filter((p) => p.type === "Desktop Application");
+  const filteredProjects = filter === "web" ? webProjects : desktopProjects;
+
+  const filterOptions: { id: ProjectFilter; label: string; count: number }[] = [
+    { id: "all", label: "Tutti", count: projects.length },
+    { id: "web", label: "Web App", count: webProjects.length },
+    { id: "desktop", label: "Desktop Native", count: desktopProjects.length },
+  ];
 
   return (
     <section
@@ -695,51 +771,105 @@ function Projects() {
       className="relative px-4 sm:px-6 py-20 sm:py-24 border-t border-border scroll-mt-24"
     >
       <div className="mx-auto max-w-6xl">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
-              01 / Progetti
-            </p>
-            <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
-              Cosa ho costruito.
-            </h2>
+        {/* Section Header + Interactive Filter Tabs */}
+        <Reveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+                01 / Progetti
+              </p>
+              <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
+                Cosa ho costruito.
+              </h2>
+              <p className="mt-2 text-muted-foreground max-w-[65ch] text-sm sm:text-base leading-relaxed">
+                Una selezione di progetti reali sviluppati con attenzione a architettura,
+                prestazioni e usabilità.
+              </p>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Filtra progetti per tipologia"
+              className="inline-flex items-center gap-1 p-1 rounded-md bg-card border border-border font-mono text-xs self-start lg:self-end"
+            >
+              {filterOptions.map((opt) => {
+                const isActive = filter === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setFilter(opt.id)}
+                    className={`min-h-10 sm:min-h-9 px-3 py-1.5 rounded-sm transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      isActive
+                        ? "bg-surface-hover text-foreground border border-border-hover font-medium"
+                        : "text-muted-foreground hover:text-foreground border border-transparent"
+                    }`}
+                  >
+                    <span>{opt.label}</span>
+                    <span className={isActive ? "text-accent" : "text-neutral-500"}>
+                      {opt.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <p className="text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed">
-            Una selezione di progetti reali sviluppati con attenzione a architettura, prestazioni e
-            usabilità.
-          </p>
-        </div>
+        </Reveal>
 
-        {/* Asymmetric Project Showcase: Flagship (12-col) + Secondary (7-col) + Compact Stack (5-col) */}
-        <div className="space-y-6">
-          <FeaturedProjectCard project={flagship} total={projects.length} onOpen={openProject} />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-7">
-              <ProjectCard
-                project={secondary}
-                index={1}
+        {/* Asymmetric Project Showcase (All) or Clean Filtered Grid */}
+        {filter === "all" ? (
+          <div className="space-y-6">
+            <Reveal delayMs={40}>
+              <FeaturedProjectCard
+                project={flagship}
                 total={projects.length}
                 onOpen={openProject}
               />
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-5 flex flex-col gap-6">
-              {compactProjects.map((p, idx) => (
-                <div key={p.name} className="flex-1">
-                  <ProjectCard
-                    project={p}
-                    index={idx + 2}
-                    total={projects.length}
-                    onOpen={openProject}
-                    compact
-                  />
-                </div>
-              ))}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <Reveal className="lg:col-span-7" delayMs={100}>
+                <ProjectCard
+                  project={secondary}
+                  index={1}
+                  total={projects.length}
+                  onOpen={openProject}
+                />
+              </Reveal>
+
+              <div className="lg:col-span-5 flex flex-col gap-6">
+                {compactProjects.map((p, idx) => (
+                  <Reveal key={p.name} className="flex-1" delayMs={140 + idx * 60}>
+                    <ProjectCard
+                      project={p}
+                      index={idx + 2}
+                      total={projects.length}
+                      onOpen={openProject}
+                      compact
+                    />
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {filteredProjects.map((p) => {
+              const originalIndex = projects.findIndex((item) => item.name === p.name);
+              return (
+                <ProjectCard
+                  key={p.name}
+                  project={p}
+                  index={originalIndex}
+                  total={projects.length}
+                  onOpen={openProject}
+                />
+              );
+            })}
+          </div>
+        )}
 
         {/* Project Gallery Modal */}
         <Dialog
@@ -873,36 +1003,44 @@ function Services() {
           {/* Right Hairline Specification List */}
           <div className="lg:col-span-8 border-t border-border divide-y divide-border">
             {services.map((s, idx) => (
-              <article
-                key={s.title}
-                className="group py-6 sm:py-7 px-3 -mx-3 rounded-lg transition-colors hover:bg-card flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6"
-              >
-                <div className="flex items-center gap-3 shrink-0">
-                  <span className="font-mono text-xs text-accent w-6">{`0${idx + 1}`}</span>
-                  <div className="w-10 h-10 rounded-md bg-card border border-border group-hover:border-border-hover text-foreground flex items-center justify-center transition-colors">
-                    <s.icon className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                </div>
+              <Reveal key={s.title} delayMs={idx * 45}>
+                <SpotlightSurface
+                  as="article"
+                  className="group relative py-6 sm:py-7 px-4 -mx-4 rounded-lg transition-colors hover:bg-card flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6"
+                >
+                  {/* Hover Cyan Accent Rail */}
+                  <span
+                    aria-hidden="true"
+                    className="hidden sm:block absolute left-0 top-5 bottom-5 w-0.5 rounded-full bg-accent origin-center scale-y-0 transition-transform duration-200 group-hover:scale-y-100"
+                  />
 
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-semibold text-base sm:text-lg text-foreground tracking-tight mb-1.5">
-                    {s.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-[65ch] mb-3.5">
-                    {s.desc}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {s.highlights.map((h) => (
-                      <span
-                        key={h}
-                        className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
-                      >
-                        {h}
-                      </span>
-                    ))}
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="font-mono text-xs text-accent w-6">{`0${idx + 1}`}</span>
+                    <div className="w-10 h-10 rounded-md bg-card border border-border group-hover:border-accent/50 group-hover:text-accent text-foreground flex items-center justify-center transition-colors">
+                      <s.icon className="h-4 w-4" aria-hidden="true" />
+                    </div>
                   </div>
-                </div>
-              </article>
+
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-semibold text-base sm:text-lg text-foreground tracking-tight mb-1.5">
+                      {s.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed max-w-[65ch] mb-3.5">
+                      {s.desc}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {s.highlights.map((h) => (
+                        <span
+                          key={h}
+                          className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground group-hover:border-border-hover transition-colors"
+                        >
+                          {h}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </SpotlightSurface>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -986,138 +1124,136 @@ function Contact() {
             </p>
 
             <div className="mt-8 space-y-3 max-w-md">
-              {channels.map((c) => (
-                <div
-                  key={c.label}
-                  className="group flex items-center justify-between gap-3 rounded-lg bg-card border border-border p-3.5 transition-colors hover:border-border-hover hover:bg-surface-hover"
-                >
-                  <a
-                    href={c.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
-                  >
-                    <div className="w-10 h-10 rounded-md bg-background border border-border text-foreground flex items-center justify-center shrink-0">
-                      <c.icon className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs font-mono text-muted-foreground">{c.label}</p>
-                      <p className="font-medium text-sm truncate text-foreground">{c.value}</p>
-                    </div>
-                  </a>
-
-                  {c.copyValue ? (
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard(c.copyValue!, c.label)}
-                      title={`Copia ${c.label}`}
-                      aria-label={`Copia ${c.label}`}
-                      className="inline-flex items-center justify-center h-11 w-11 rounded-md border border-transparent hover:border-border hover:bg-background text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shrink-0"
+              {channels.map((c, idx) => (
+                <Reveal key={c.label} delayMs={idx * 45}>
+                  <SpotlightSurface className="group flex items-center justify-between gap-3 rounded-lg bg-card border border-border p-3.5 transition-all duration-200 hover:border-border-hover hover:bg-surface-hover hover:-translate-y-0.5">
+                    <a
+                      href={c.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
                     >
-                      {copiedChannel === c.label ? (
-                        <Check className="w-4 h-4 text-success" />
-                      ) : (
-                        <Copy className="w-4 h-4" />
-                      )}
-                    </button>
-                  ) : (
-                    <ArrowRight
-                      className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0 mr-2"
-                      aria-hidden="true"
-                    />
-                  )}
-                </div>
+                      <div className="w-10 h-10 rounded-md bg-background border border-border text-foreground flex items-center justify-center shrink-0">
+                        <c.icon className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-mono text-muted-foreground">{c.label}</p>
+                        <p className="font-medium text-sm truncate text-foreground">{c.value}</p>
+                      </div>
+                    </a>
+
+                    {c.copyValue ? (
+                      <button
+                        type="button"
+                        onClick={() => copyToClipboard(c.copyValue!, c.label)}
+                        title={`Copia ${c.label}`}
+                        aria-label={`Copia ${c.label}`}
+                        className="inline-flex items-center justify-center h-11 w-11 rounded-md border border-transparent hover:border-border hover:bg-background text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shrink-0"
+                      >
+                        {copiedChannel === c.label ? (
+                          <Check className="w-4 h-4 text-success" />
+                        ) : (
+                          <Copy className="w-4 h-4" />
+                        )}
+                      </button>
+                    ) : (
+                      <ArrowRight
+                        className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-transform duration-200 group-hover:translate-x-0.5 shrink-0 mr-2"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </SpotlightSurface>
+                </Reveal>
               ))}
             </div>
           </div>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-6">
-            <form
-              onSubmit={onSubmit}
-              className="rounded-lg bg-card border border-border p-6 sm:p-8"
-            >
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-1 tracking-tight">
-                Invia un messaggio diretto
-              </h3>
-              <p className="text-sm text-muted-foreground mb-6">
-                Compila i campi obbligatori (*). Rispondo di solito entro 24 ore.
-              </p>
+          <Reveal className="lg:col-span-6" delayMs={80}>
+            <SpotlightSurface className="rounded-lg bg-card border border-border p-6 sm:p-8">
+              <form onSubmit={onSubmit}>
+                <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-1 tracking-tight">
+                  Invia un messaggio diretto
+                </h3>
+                <p className="text-sm text-muted-foreground mb-6">
+                  Compila i campi obbligatori (*). Rispondo di solito entro 24 ore.
+                </p>
 
-              <div className="space-y-4">
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
-                  >
-                    Nome o Azienda *
-                  </label>
-                  <Input
-                    id="contact-name"
-                    required
-                    name="name"
-                    autoComplete="name"
-                    placeholder="Mario Rossi"
-                  />
-                </div>
+                <div className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
+                    >
+                      Nome o Azienda *
+                    </label>
+                    <Input
+                      id="contact-name"
+                      required
+                      name="name"
+                      autoComplete="name"
+                      placeholder="Mario Rossi"
+                    />
+                  </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
-                  >
-                    Indirizzo Email *
-                  </label>
-                  <Input
-                    id="contact-email"
-                    required
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                    spellCheck={false}
-                    placeholder="mario@azienda.it"
-                  />
-                </div>
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
+                    >
+                      Indirizzo Email *
+                    </label>
+                    <Input
+                      id="contact-email"
+                      required
+                      type="email"
+                      name="email"
+                      autoComplete="email"
+                      spellCheck={false}
+                      placeholder="mario@azienda.it"
+                    />
+                  </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-message"
-                    className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
-                  >
-                    Dettagli del Progetto *
-                  </label>
-                  <Textarea
-                    id="contact-message"
-                    required
-                    name="message"
-                    rows={4}
-                    placeholder="Descrivi brevemente l'idea, le tempistiche o gli obiettivi del software..."
-                    className="resize-none"
-                  />
-                </div>
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
+                    >
+                      Dettagli del Progetto *
+                    </label>
+                    <Textarea
+                      id="contact-message"
+                      required
+                      name="message"
+                      rows={4}
+                      placeholder="Descrivi brevemente l'idea, le tempistiche o gli obiettivi del software..."
+                      className="resize-none"
+                    />
+                  </div>
 
-                <div className="pt-2">
-                  <Button
-                    type="submit"
-                    disabled={sending}
-                    aria-busy={sending}
-                    size="lg"
-                    className="w-full min-h-11"
-                  >
-                    {sending ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" /> Invio in corso...
-                      </>
-                    ) : (
-                      <>
-                        Invia messaggio <ArrowRight className="h-4 w-4" />
-                      </>
-                    )}
-                  </Button>
+                  <div className="pt-2">
+                    <Button
+                      type="submit"
+                      disabled={sending}
+                      aria-busy={sending}
+                      size="lg"
+                      className="w-full min-h-11"
+                    >
+                      {sending ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" /> Invio in corso...
+                        </>
+                      ) : (
+                        <>
+                          Invia messaggio <ArrowRight className="h-4 w-4" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            </form>
-          </div>
+              </form>
+            </SpotlightSurface>
+          </Reveal>
         </div>
       </div>
     </section>

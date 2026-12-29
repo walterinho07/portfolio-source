@@ -1,5 +1,6 @@
 import { useState, type ComponentType } from "react";
 import { ChevronDown, HelpCircle, Sparkles, Layers, ShieldCheck, Zap } from "lucide-react";
+import { Reveal, SpotlightSurface } from "@/components/ui/MotionPrimitives";
 
 interface FaqItem {
   tag: string;
@@ -60,86 +61,95 @@ export default function Faq() {
     >
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">05 / FAQ</p>
-            <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
-              Domande frequenti.
-            </h2>
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
+                05 / FAQ
+              </p>
+              <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
+                Domande frequenti.
+              </h2>
+            </div>
+            <p className="text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed">
+              Risposte trasparenti su architettura software, modalità di collaborazione e tempi di
+              consegna.
+            </p>
           </div>
-          <p className="text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed">
-            Risposte trasparenti su architettura software, modalità di collaborazione e tempi di
-            consegna.
-          </p>
-        </div>
+        </Reveal>
 
-        {/* Clean 1px Accordion List */}
+        {/* Smooth CSS Grid Accordion List */}
         <div className="max-w-4xl space-y-3">
           {faqItems.map((item, idx) => {
             const isOpen = openIndex === idx;
             const ItemIcon = item.icon;
 
             return (
-              <div
-                key={item.question}
-                className={`rounded-lg border transition-colors ${
-                  isOpen
-                    ? "bg-surface-hover border-border-hover"
-                    : "bg-card border-border hover:border-border-hover"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  className="w-full min-h-11 flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${idx}`}
+              <Reveal key={item.question} delayMs={idx * 45}>
+                <SpotlightSurface
+                  className={`rounded-lg border transition-colors ${
+                    isOpen
+                      ? "bg-surface-hover border-border-hover"
+                      : "bg-card border-border hover:border-border-hover"
+                  }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => toggle(idx)}
+                    className="w-full min-h-11 flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${idx}`}
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div
+                        className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 border transition-colors ${
+                          isOpen
+                            ? "bg-background border-accent/50 text-accent"
+                            : "bg-background border-border text-muted-foreground"
+                        }`}
+                      >
+                        <ItemIcon className="w-4 h-4" />
+                      </div>
+
+                      <div className="min-w-0">
+                        <span className="font-mono text-xs text-muted-foreground block mb-0.5">
+                          {item.tag}
+                        </span>
+                        <h3 className="font-medium text-sm sm:text-base text-foreground leading-snug">
+                          {item.question}
+                        </h3>
+                      </div>
+                    </div>
+
                     <div
-                      className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 border transition-colors ${
+                      className={`shrink-0 w-9 h-9 rounded-md flex items-center justify-center border transition-transform duration-200 ${
                         isOpen
-                          ? "bg-background border-border-hover text-accent"
+                          ? "rotate-180 bg-background border-border-hover text-foreground"
                           : "bg-background border-border text-muted-foreground"
                       }`}
+                      aria-hidden="true"
                     >
-                      <ItemIcon className="w-4 h-4" />
+                      <ChevronDown className="w-4 h-4" />
                     </div>
+                  </button>
 
-                    <div className="min-w-0">
-                      <span className="font-mono text-xs text-muted-foreground block mb-0.5">
-                        {item.tag}
-                      </span>
-                      <h3 className="font-medium text-sm sm:text-base text-foreground leading-snug">
-                        {item.question}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`shrink-0 w-9 h-9 rounded-md flex items-center justify-center border transition-transform duration-200 ${
-                      isOpen
-                        ? "rotate-180 bg-background border-border-hover text-foreground"
-                        : "bg-background border-border text-muted-foreground"
-                    }`}
-                    aria-hidden="true"
-                  >
-                    <ChevronDown className="w-4 h-4" />
-                  </div>
-                </button>
-
-                {isOpen && (
                   <div
                     id={`faq-panel-${idx}`}
                     role="region"
-                    className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-border"
+                    aria-hidden={!isOpen}
+                    data-open={isOpen}
+                    className="faq-grid-panel"
                   >
-                    <p className="pt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch]">
-                      {item.answer}
-                    </p>
+                    <div className="faq-grid-inner">
+                      <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-border">
+                        <p className="pt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch]">
+                          {item.answer}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                )}
-              </div>
+                </SpotlightSurface>
+              </Reveal>
             );
           })}
         </div>
