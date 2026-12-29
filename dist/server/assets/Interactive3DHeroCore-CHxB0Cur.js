@@ -263,7 +263,7 @@ function Interactive3DHeroCore({ embedded = false }) {
     {
       className: embedded ? "relative w-full h-full flex flex-col justify-between bg-background overflow-hidden" : "relative w-full max-w-lg mx-auto border border-border bg-card overflow-hidden",
       children: [
-        /* @__PURE__ */ jsxs("div", { className: "relative z-10 flex items-center justify-between gap-2 px-4 py-2 border-b border-border text-xs font-mono select-none", children: [
+        /* @__PURE__ */ jsxs("div", { className: "relative z-10 flex items-center justify-between gap-2 px-4 py-2 border-b border-border text-xs font-medium select-none", children: [
           /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
             /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-full h-2 w-2 bg-accent", "aria-hidden": "true" }),
             /* @__PURE__ */ jsx("span", { className: "text-foreground uppercase tracking-[0.16em]", children: "3D Core" })
@@ -285,7 +285,7 @@ function Interactive3DHeroCore({ embedded = false }) {
           {
             ref: mountRef,
             className: `relative w-full ${embedded ? "aspect-square max-h-[290px] flex-1" : "aspect-square max-h-[340px] sm:max-h-[380px]"} cursor-grab active:cursor-grabbing select-none touch-none flex items-center justify-center overflow-hidden bg-background`,
-            children: webglError ? /* @__PURE__ */ jsx("div", { className: "p-6 text-center font-mono text-xs text-muted-foreground", children: "WebGL non disponibile su questo browser." }) : /* @__PURE__ */ jsx(
+            children: webglError ? /* @__PURE__ */ jsx("div", { className: "p-6 text-center text-xs text-muted-foreground", children: "WebGL non disponibile su questo browser." }) : /* @__PURE__ */ jsx(
               "canvas",
               {
                 ref: canvasRef,
@@ -295,7 +295,7 @@ function Interactive3DHeroCore({ embedded = false }) {
             )
           }
         ),
-        /* @__PURE__ */ jsxs("div", { className: "relative z-10 p-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono bg-card/70", children: [
+        /* @__PURE__ */ jsxs("div", { className: "relative z-10 p-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-medium bg-card/70", children: [
           /* @__PURE__ */ jsxs(
             "div",
             {

@@ -237,7 +237,7 @@ function Nav() {
           {/* Brand Pill */}
           <a
             href="#top"
-            className="flex items-center gap-2 min-h-11 font-display text-sm sm:text-[0.95rem] tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-2.5 shrink-0"
+            className="flex items-center gap-2 min-h-11 text-sm sm:text-[0.95rem] tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-2.5 shrink-0"
           >
             <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
             <span className="font-semibold">Walter Fida</span>
@@ -339,7 +339,7 @@ function HeroCoreFallback() {
       aria-label="Caricamento 3D Core"
       className="w-full max-w-md mx-auto border border-border bg-card/80 p-4"
     >
-      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border text-[0.6875rem] uppercase tracking-[0.18em] font-mono text-muted-foreground">
+      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
         <span className="text-foreground">3D Core</span>
         <span>Caricamento</span>
       </div>
@@ -352,7 +352,7 @@ function HeroCoreFallback() {
 
 function HeroStaticFallback() {
   return (
-    <div className="w-full border border-border bg-card/90 font-mono text-xs">
+    <div className="w-full border border-border bg-card/90 text-xs">
       <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground">
         <span className="flex items-center gap-2 text-foreground">
           <Terminal className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
@@ -427,9 +427,7 @@ function Hero() {
           <span className="text-foreground">Disponibile per nuovi progetti</span>
         </div>
         <div className="px-4 sm:px-8 py-3 flex items-center sm:justify-center gap-2">
-          <span>
-            Calabria, Italia · <span className="font-mono text-[0.7rem]">38.9°N</span>
-          </span>
+          <span className="tabular-nums">Calabria, Italia · 38.9°N</span>
         </div>
         <div className="px-4 sm:px-8 py-3 flex items-center sm:justify-end gap-2">
           <span className="text-foreground">Full-Stack &amp; JavaFX Native</span>
@@ -460,7 +458,7 @@ function Hero() {
 
             <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
               <div className="sm:col-span-7">
-                <p className="font-editorial italic text-xl sm:text-2xl text-foreground mb-2.5">
+                <p className="italic text-xl sm:text-2xl text-foreground mb-2.5">
                   Software che funziona.
                 </p>
                 <p className="text-base text-muted-foreground max-w-[46ch] leading-relaxed">
@@ -503,10 +501,10 @@ function Hero() {
           <div className="relative flex-1 flex flex-col justify-center p-6 sm:p-10 lg:p-8 xl:p-10">
             <div
               aria-hidden="true"
-              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-foreground self-start mb-4 animate-float-gentle"
+              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-foreground self-start mb-4 animate-float-gentle"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              JAVA 21 // SPRING BOOT 3
+              JAVA 21 · SPRING BOOT 3
             </div>
 
             <SpotlightSurface className="w-full rounded-lg">
@@ -521,7 +519,7 @@ function Hero() {
 
             <div
               aria-hidden="true"
-              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground self-end mt-4 animate-float-delayed"
+              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-muted-foreground self-end mt-4 animate-float-delayed"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-foreground/60" />
               <span className="text-foreground">JAVAFX NATIVE</span>
@@ -625,7 +623,7 @@ function Projects() {
         </div>
 
         <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border">
-          <p className="font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[40ch] leading-relaxed">
+          <p className="text-lg sm:text-[1.125rem] text-foreground/85 max-w-[40ch] leading-relaxed">
             Una selezione di progetti reali sviluppati con attenzione ad architettura, prestazioni e
             usabilità.
           </p>
@@ -654,7 +652,7 @@ function Projects() {
                   >
                     <span>{opt.label}</span>
                     <span
-                      className={`font-mono text-xs ${isActive ? "text-accent" : "text-neutral-500"}`}
+                      className={`tabular-nums text-xs ${isActive ? "text-accent" : "text-neutral-500"}`}
                     >
                       {opt.count}
                     </span>
@@ -709,7 +707,7 @@ function Projects() {
                     {leadProject.name}
                   </h3>
 
-                  <p className="font-editorial text-[1.0625rem] sm:text-lg text-foreground/80 leading-relaxed max-w-[44ch] mb-7">
+                  <p className="text-base sm:text-[1.0625rem] text-foreground/80 leading-relaxed max-w-[44ch] mb-7">
                     {leadProject.longDescription || leadProject.description}
                   </p>
 
@@ -721,7 +719,7 @@ function Projects() {
                       {leadProject.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono text-xs px-2.5 py-1 bg-background/85 border border-border text-muted-foreground"
+                          className="text-xs font-medium px-2.5 py-1 bg-background/85 border border-border text-muted-foreground"
                         >
                           {tech}
                         </span>
@@ -794,7 +792,7 @@ function Projects() {
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono text-xs px-2.5 py-1 bg-background/85 border border-border text-muted-foreground"
+                          className="text-xs font-medium px-2.5 py-1 bg-background/85 border border-border text-muted-foreground"
                         >
                           {tech}
                         </span>
@@ -877,7 +875,7 @@ function Projects() {
               <DialogTitle className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
                 {selected?.name}
               </DialogTitle>
-              <DialogDescription className="font-editorial text-foreground/80 text-base sm:text-lg leading-relaxed max-w-[60ch]">
+              <DialogDescription className="text-foreground/80 text-base sm:text-[1.0625rem] leading-relaxed max-w-[60ch]">
                 {selected?.longDescription || selected?.description}
               </DialogDescription>
             </DialogHeader>
@@ -929,7 +927,7 @@ function Projects() {
                 {selected?.stack.map((s) => (
                   <span
                     key={s}
-                    className="font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
+                    className="text-xs font-medium px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
                   >
                     {s}
                   </span>
@@ -969,7 +967,7 @@ function Services() {
               <br />
               che durano.
             </h2>
-            <p className="mt-5 font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[36ch] leading-relaxed">
+            <p className="mt-5 text-lg sm:text-[1.125rem] text-foreground/85 max-w-[36ch] leading-relaxed">
               Dalla digitalizzazione di attività locali fino ad architetture scalabili: software
               stabile, veloce e senza dipendenze fragili.
             </p>
@@ -1097,7 +1095,7 @@ function Contact() {
               <br />
               Parliamone.
             </h2>
-            <p className="mt-5 font-editorial text-lg sm:text-[1.2rem] text-foreground/85 leading-relaxed max-w-[42ch]">
+            <p className="mt-5 text-lg sm:text-[1.125rem] text-foreground/85 leading-relaxed max-w-[42ch]">
               Che si tratti di un gestionale desktop, di un sistema di prenotazione o di una nuova
               web app, scrivimi per una prima valutazione senza impegno.
             </p>
@@ -1252,13 +1250,11 @@ function Footer() {
         <div className="md:col-span-5 p-6 sm:p-10 lg:p-12 space-y-3">
           <a
             href="#top"
-            className="inline-flex items-center gap-2 min-h-11 font-display text-base font-semibold text-foreground"
+            className="inline-flex items-center gap-2 min-h-11 text-base font-semibold text-foreground"
           >
             <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
             Walter Fida{" "}
-            <span className="font-mono text-xs text-muted-foreground font-normal">
-              &lt;dev/&gt;
-            </span>
+            <span className="text-xs text-muted-foreground font-normal">&lt;dev/&gt;</span>
           </a>
           <p className="text-base text-muted-foreground max-w-sm leading-relaxed">
             Sviluppo web app full-stack, backend Spring Boot e applicativi desktop JavaFX con
@@ -1308,9 +1304,7 @@ function Footer() {
 
       <div className="px-6 sm:px-10 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-muted-foreground">
         <span>© {new Date().getFullYear()} Walter Fida · Software &amp; Full-Stack Developer</span>
-        <span>
-          Calabria, Italia · <span className="font-mono">38.9°N</span> · Remoto
-        </span>
+        <span className="tabular-nums">Calabria, Italia · 38.9°N · Remoto</span>
       </div>
     </footer>
   );

@@ -59,7 +59,7 @@ export default function Faq() {
               <br />
               frequenti.
             </h2>
-            <p className="mt-5 font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[36ch] leading-relaxed">
+            <p className="mt-5 text-lg sm:text-[1.125rem] text-foreground/85 max-w-[36ch] leading-relaxed">
               Risposte trasparenti su architettura software, modalità di collaborazione e tempi di
               consegna.
             </p>

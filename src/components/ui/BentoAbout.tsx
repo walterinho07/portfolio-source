@@ -38,7 +38,7 @@ export function BentoAbout() {
         </div>
 
         <div className="lg:col-span-5 p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-6 bg-card/45 border-t lg:border-t-0 border-border">
-          <p className="font-editorial text-lg sm:text-[1.2rem] text-foreground/85 leading-relaxed max-w-[46ch]">
+          <p className="text-lg sm:text-[1.125rem] text-foreground/85 leading-relaxed max-w-[46ch]">
             Studente al terzo anno di{" "}
             <span className="text-foreground font-medium">Informatica</span> con focus sullo
             sviluppo full-stack e desktop. Seguo l&apos;intero ciclo di vita del software: dalla
@@ -86,7 +86,7 @@ export function BentoAbout() {
                 PostgreSQL.
               </p>
             </div>
-            <div className="pt-4 border-t border-border flex items-center gap-2 font-mono text-xs text-muted-foreground">
+            <div className="pt-4 border-t border-border flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <Database className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
               <span>Java 21 LTS · PostgreSQL</span>
             </div>
@@ -120,7 +120,7 @@ export function BentoAbout() {
                 gestionali offline.
               </p>
             </div>
-            <div className="pt-4 border-t border-border flex items-center gap-2 font-mono text-xs text-muted-foreground">
+            <div className="pt-4 border-t border-border flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <Shield className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
               <span>Zero browser overhead</span>
             </div>
@@ -152,7 +152,7 @@ export function BentoAbout() {
                 leggibilità su ogni dispositivo.
               </p>
             </div>
-            <div className="pt-4 border-t border-border font-mono text-xs text-muted-foreground">
+            <div className="pt-4 border-t border-border text-xs font-medium text-muted-foreground">
               TypeScript Strict · Tailwind CSS
             </div>
           </SpotlightSurface>
@@ -172,7 +172,7 @@ export function BentoAbout() {
               onFocus={() => setActiveDomain(tech.domain)}
               onMouseLeave={() => setActiveDomain(null)}
               onClick={() => setActiveDomain(isActive ? null : tech.domain)}
-              className={`min-h-11 font-mono text-xs px-3.5 py-2 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`min-h-11 text-xs font-medium px-3.5 py-2 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 isActive
                   ? "bg-surface-hover border-accent/60 text-foreground"
                   : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-border-hover"

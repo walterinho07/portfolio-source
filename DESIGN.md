@@ -16,7 +16,7 @@ The system serves **two distinct user contexts** using the same token foundation
 **Key Characteristics:**
 - Multi-layer atmospheric technical background on public portfolio (`#0B1220` / `#0D111A` / `#0A0B0F` + blueprint grid + slow CSS-drifting meshes + micro-grain); flat `#0A0A0B` in `/admin`
 - Crisp `1px solid` warm paper-white alpha borders (`rgba(244, 243, 238, 0.08)` -> `0.19` on hover/focus)
-- Distinctive 4-tier editorial-technical typography: **`Bricolage Grotesque`** (display `h1`/`h2`), **`Newsreader`** (warm editorial voice for section leads & bio), **`IBM Plex Sans`** (natural body & UI), and **`IBM Plex Mono`** (strictly for technical specs/code) — with zero forced `01 / 02` numbered lists and `<= 65ch` prose measure
+- Strict **2-font maximum** typography system: **`Bricolage Grotesque`** (Display — large headlines only) + **`Instrument Sans`** (single unified typeface for all body copy, subtitles, UI, badges, forms, and metadata) — zero third font, zero numbered `01 / 02` lists, `<= 65ch` prose measure
 - Strict 60-30-10 color discipline: 60% graphite surfaces, 30% warm paper/stone typography, 10% **Warm Brass (`#E5A93B`)** focal accent only
 - Gestalt-locked semantic colors: green (`#22C55E`) strictly for positive live states (*Disponibile*, *Completato*, *Copiato*), slate-blue (`#60A5FA`) for *In sviluppo*, red (`#EF4444`) for errors/destructive actions — never used decoratively on categories
 - Strict Performance Budget: single lazy-loaded WebGL canvas (`Interactive3DHeroCore`) on desktop Hero (`>= 1024px`) only; static fallback on mobile and `prefers-reduced-motion`; zero WebGL and zero `backdrop-blur` on cards or `/admin`
@@ -73,36 +73,35 @@ All colors are mapped to Tailwind v4 `@theme inline` tokens in `src/styles.css` 
 
 ## 3. Typography Rules
 
-**Display Font (Large Headlines):** `Bricolage Grotesque`, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif
-**Editorial Font (Lead Intros & Narrative Voice):** `Newsreader`, Georgia, "Times New Roman", serif
-**Primary Font (Body & UI):** `IBM Plex Sans`, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif
-**Mono Font (Technical Specs & Code Only):** `IBM Plex Mono`, ui-monospace, SFMono-Regular, Menlo, monospace
+> **Hard Rule: Maximum 2 fonts across the entire site.** Never load or apply a third font family (no extra editorial serif, no separate monospace webfont).
+
+**Font 1 — Display (Large Headlines Only):** `Bricolage Grotesque`, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif (`--font-display`)
+**Font 2 — Primary (Everything Else — Body, Subtitles, UI, Badges & Metadata):** `Instrument Sans`, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif (`--font-sans`)
 
 **OpenType Features:**
-- Body/UI (`IBM Plex Sans`) & Display (`Bricolage Grotesque`): `font-feature-settings: 'liga' 1, 'calt' 1;`
-- Monospace & `/admin` tables (`IBM Plex Mono`): `font-feature-settings: 'tnum' 1, 'liga' 1;`
+- Both families (`Bricolage Grotesque` & `Instrument Sans`): `font-feature-settings: 'liga' 1, 'calt' 1;`
+- Numeric metadata, counters, and `/admin` tables use `Instrument Sans` with tabular numerals (`font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1;`) instead of introducing a third monospace font.
 
 **Typography Guardrails:**
-- **4-tier importance hierarchy:**
-  1. `Bricolage Grotesque` (`--font-display`) for hero `h1`, section `h2`, and flagship project titles.
-  2. `Newsreader` (`--font-editorial`) for high-importance human narrative copy (hero sub-claim, section masthead intros, About bio).
-  3. `IBM Plex Sans` (`--font-sans`) for operational headings (`h3` in Services, Architecture, FAQ, forms), body descriptions, navigation, buttons, and labels — avoiding excessive uppercase monospace on everyday UI controls.
-  4. `IBM Plex Mono` (`--font-mono`) reserved strictly for genuine technical data (stack badges, protocols, config snippets, coordinates, `/admin` IDs/dates).
+- **Strict 2-font discipline:**
+  1. `Bricolage Grotesque` (`--font-display`, weights `500/600/700`) is reserved exclusively for large display headlines (`h1`, section `h2`, primary project/pillar `h3` titles, modal titles).
+  2. `Instrument Sans` (`--font-sans`, weights `400/500/600`, plus italic `400`) handles every other text role on the site: lead introductions, body copy, operational headings, navigation, buttons, form labels, stack tags, status badges, and coordinates — differentiated cleanly through size, weight, italic emphasis, and luminance contrast (`foreground` vs `muted-foreground`).
+- Do not add `font-mono` or a third font family on public UI badges, labels, or metadata.
 - No numbered indexing prefixes (`01`, `02`, `03`...) on sections, cards, services, or FAQ items.
-- Generic/banned fonts (`Inter`, `Roboto`, `Arial`, `Space Grotesk`, `Comic Sans`, `Papyrus`) are strictly excluded.
+- Generic/banned fonts (`Inter`, `Roboto`, `Arial`, `Plus Jakarta Sans`, `Space Grotesk`, `Comic Sans`, `Papyrus`) are strictly excluded.
 
 ### Type Scale
 
 | Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
 |---|---|---|---|---|---|---|
-| Display / Hero | Bricolage Grotesque | 34px–108px (`clamp`) | 600 | 0.94 | -0.045em | Homepage hero headline only |
-| H2 (Sections) | Bricolage Grotesque | 32px–80px (`clamp`) | 600 | 0.94 | -0.04em | Major section headers |
-| Editorial Lead | Newsreader | 18px–22px | 400 / 500 | 1.50 | -0.01em | Hero sub-claim, section intros, About bio (`max-w: 50ch`) |
-| H3 (Primary) | Bricolage Grotesque | 24px–36px | 600 | 1.06 | -0.03em | Project names & core domain pillars |
-| H3 (Operational) | IBM Plex Sans | 18px–20px | 600 | 1.30 | -0.015em | Services, architecture layers, FAQ questions, form titles |
-| Body | IBM Plex Sans | 16px / 1rem | 400 | 1.60 | 0 | Default reading text (`max-w: 65ch`) |
-| UI Label | IBM Plex Sans | 12px–14px | 500 | 1.40 | 0.01em | Form labels, section subtitles, tabs, buttons |
-| Technical Spec / Code | IBM Plex Mono | 11px–13px | 400 / 500 | 1.50 | 0 | Stack tags, protocols, `stack.config`, `/admin` IDs (`tnum`) |
+| Display / Hero (`h1`) | Bricolage Grotesque | 34px–108px (`clamp`) | 600 | 0.94 | -0.045em | Homepage hero headline only |
+| Section Display (`h2`) | Bricolage Grotesque | 32px–80px (`clamp`) | 600 | 0.94 | -0.04em | Major section headers |
+| Primary Card Title (`h3`) | Bricolage Grotesque | 24px–36px | 600 | 1.06 | -0.03em | Project names, domain pillars, modal titles |
+| Lead / Subtitle | Instrument Sans | 18px–22px | 400 / 500 | 1.50 | -0.01em | Hero sub-claim (italic), section masthead intros, About bio (`max-w: 46ch`) |
+| Operational Heading (`h3`) | Instrument Sans | 18px–20px | 600 | 1.30 | -0.015em | Services, architecture layers, FAQ questions |
+| Body | Instrument Sans | 16px / 1rem | 400 | 1.60 | 0 | Default reading text (`max-w: 65ch`) |
+| UI Label & Controls | Instrument Sans | 12px–14px | 500 | 1.40 | 0.01em | Nav links, form labels, filter tabs, buttons |
+| Badges & Metadata | Instrument Sans | 12px / 0.75rem | 500 | 1.40 | 0.02em | Stack pills, protocols, status badges, coordinates (`tabular-nums`) |
 
 ---
 

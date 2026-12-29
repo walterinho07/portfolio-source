@@ -130,7 +130,7 @@ export function ArchitectureExplodedView() {
         </div>
 
         <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border">
-          <p className="font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[40ch] leading-relaxed">
+          <p className="text-lg sm:text-[1.125rem] text-foreground/85 max-w-[40ch] leading-relaxed">
             {current.subtitle}
           </p>
 
@@ -202,7 +202,7 @@ export function ArchitectureExplodedView() {
                   <h3 className="text-xl font-semibold tracking-[-0.015em] text-foreground mb-2">
                     {layer.name}
                   </h3>
-                  <p className="font-mono text-xs text-muted-foreground mb-4">{layer.tech}</p>
+                  <p className="text-xs font-medium text-muted-foreground mb-4">{layer.tech}</p>
                   <p className="text-base text-muted-foreground leading-relaxed mb-6">
                     {layer.summary}
                   </p>
@@ -211,7 +211,7 @@ export function ArchitectureExplodedView() {
                 <div className="pt-5 border-t border-border space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="text-muted-foreground font-medium">Canale</span>
-                    <span className="font-mono text-foreground">{layer.protocol}</span>
+                    <span className="font-medium text-foreground">{layer.protocol}</span>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {layer.responsibility}

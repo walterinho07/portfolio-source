@@ -339,7 +339,7 @@ export function Interactive3DHeroCore({ embedded = false }: { embedded?: boolean
       }
     >
       {/* Minimal Header */}
-      <div className="relative z-10 flex items-center justify-between gap-2 px-4 py-2 border-b border-border text-xs font-mono select-none">
+      <div className="relative z-10 flex items-center justify-between gap-2 px-4 py-2 border-b border-border text-xs font-medium select-none">
         <div className="flex items-center gap-2">
           <span className="inline-flex rounded-full h-2 w-2 bg-accent" aria-hidden="true" />
           <span className="text-foreground uppercase tracking-[0.16em]">3D Core</span>
@@ -366,7 +366,7 @@ export function Interactive3DHeroCore({ embedded = false }: { embedded?: boolean
         } cursor-grab active:cursor-grabbing select-none touch-none flex items-center justify-center overflow-hidden bg-background`}
       >
         {webglError ? (
-          <div className="p-6 text-center font-mono text-xs text-muted-foreground">
+          <div className="p-6 text-center text-xs text-muted-foreground">
             WebGL non disponibile su questo browser.
           </div>
         ) : (
@@ -379,7 +379,7 @@ export function Interactive3DHeroCore({ embedded = false }: { embedded?: boolean
       </div>
 
       {/* Interactive Controls Bar */}
-      <div className="relative z-10 p-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono bg-card/70">
+      <div className="relative z-10 p-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-medium bg-card/70">
         {/* Geometry Selector */}
         <div
           role="group"

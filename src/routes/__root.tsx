@@ -14,10 +14,8 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <p className="font-mono text-xs uppercase tracking-wider text-accent">Errore 404</p>
-        <h1 className="mt-2 font-mono text-6xl font-semibold tracking-tight text-foreground">
-          404
-        </h1>
+        <p className="text-xs font-medium uppercase tracking-wider text-accent">Errore 404</p>
+        <h1 className="mt-2 text-6xl font-semibold tracking-tight text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold tracking-tight text-foreground">
           Pagina non trovata
         </h2>
@@ -106,7 +104,7 @@ export const Route = createRootRoute({
       } as unknown as { rel: string; href: string },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap",
       },
     ],
   }),

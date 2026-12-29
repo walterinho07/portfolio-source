@@ -9,7 +9,7 @@ import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-const appCss = "/assets/styles-jtib6kVY.css";
+const appCss = "/assets/styles-Cb7ad04w.css";
 const Toaster = ({ ...props }) => {
   return /* @__PURE__ */ jsx(
     Toaster$1,
@@ -29,8 +29,8 @@ const Toaster = ({ ...props }) => {
 };
 function NotFoundComponent() {
   return /* @__PURE__ */ jsx("div", { className: "flex min-h-screen items-center justify-center bg-background px-4", children: /* @__PURE__ */ jsxs("div", { className: "max-w-md text-center", children: [
-    /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-accent", children: "Errore 404" }),
-    /* @__PURE__ */ jsx("h1", { className: "mt-2 font-mono text-6xl font-semibold tracking-tight text-foreground", children: "404" }),
+    /* @__PURE__ */ jsx("p", { className: "text-xs font-medium uppercase tracking-wider text-accent", children: "Errore 404" }),
+    /* @__PURE__ */ jsx("h1", { className: "mt-2 text-6xl font-semibold tracking-tight text-foreground", children: "404" }),
     /* @__PURE__ */ jsx("h2", { className: "mt-4 text-xl font-semibold tracking-tight text-foreground", children: "Pagina non trovata" }),
     /* @__PURE__ */ jsx("p", { className: "mt-2 text-sm text-muted-foreground", children: "La risorsa richiesta non esiste oppure è stata spostata." }),
     /* @__PURE__ */ jsx("div", { className: "mt-6", children: /* @__PURE__ */ jsx(
@@ -105,7 +105,7 @@ const Route$1 = createRootRoute({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       }
     ]
   }),
@@ -413,7 +413,7 @@ function ArchitectureExplodedView() {
             "sotto il cofano."
           ] }) }),
           /* @__PURE__ */ jsxs("div", { className: "lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border", children: [
-            /* @__PURE__ */ jsx("p", { className: "font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[40ch] leading-relaxed", children: current.subtitle }),
+            /* @__PURE__ */ jsx("p", { className: "text-lg sm:text-[1.125rem] text-foreground/85 max-w-[40ch] leading-relaxed", children: current.subtitle }),
             /* @__PURE__ */ jsxs("div", { children: [
               /* @__PURE__ */ jsx("p", { className: "text-xs font-medium text-muted-foreground mb-2.5", children: "Seleziona progetto" }),
               /* @__PURE__ */ jsx(
@@ -470,13 +470,13 @@ function ArchitectureExplodedView() {
                         /* @__PURE__ */ jsx("div", { className: "w-10 h-10 bg-card border border-border group-hover:border-accent/50 flex items-center justify-center text-muted-foreground group-hover:text-accent transition-colors", children: /* @__PURE__ */ jsx(Icon, { className: "w-4 h-4" }) })
                       ] }),
                       /* @__PURE__ */ jsx("h3", { className: "text-xl font-semibold tracking-[-0.015em] text-foreground mb-2", children: layer.name }),
-                      /* @__PURE__ */ jsx("p", { className: "font-mono text-xs text-muted-foreground mb-4", children: layer.tech }),
+                      /* @__PURE__ */ jsx("p", { className: "text-xs font-medium text-muted-foreground mb-4", children: layer.tech }),
                       /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed mb-6", children: layer.summary })
                     ] }),
                     /* @__PURE__ */ jsxs("div", { className: "pt-5 border-t border-border space-y-2", children: [
                       /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center justify-between gap-2 text-xs", children: [
                         /* @__PURE__ */ jsx("span", { className: "text-muted-foreground font-medium", children: "Canale" }),
-                        /* @__PURE__ */ jsx("span", { className: "font-mono text-foreground", children: layer.protocol })
+                        /* @__PURE__ */ jsx("span", { className: "font-medium text-foreground", children: layer.protocol })
                       ] }),
                       /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground leading-relaxed", children: layer.responsibility })
                     ] })
@@ -513,7 +513,7 @@ function BentoAbout() {
         "risultati concreti."
       ] }) }),
       /* @__PURE__ */ jsxs("div", { className: "lg:col-span-5 p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-6 bg-card/45 border-t lg:border-t-0 border-border", children: [
-        /* @__PURE__ */ jsxs("p", { className: "font-editorial text-lg sm:text-[1.2rem] text-foreground/85 leading-relaxed max-w-[46ch]", children: [
+        /* @__PURE__ */ jsxs("p", { className: "text-lg sm:text-[1.125rem] text-foreground/85 leading-relaxed max-w-[46ch]", children: [
           "Studente al terzo anno di",
           " ",
           /* @__PURE__ */ jsx("span", { className: "text-foreground font-medium", children: "Informatica" }),
@@ -552,7 +552,7 @@ function BentoAbout() {
               /* @__PURE__ */ jsx("h3", { className: "font-display text-2xl font-semibold tracking-[-0.025em] text-foreground mb-3", children: "Java & Spring Boot" }),
               /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed max-w-[44ch]", children: "Logica di business transazionale, Spring Security, REST API e database relazionali PostgreSQL." })
             ] }),
-            /* @__PURE__ */ jsxs("div", { className: "pt-4 border-t border-border flex items-center gap-2 font-mono text-xs text-muted-foreground", children: [
+            /* @__PURE__ */ jsxs("div", { className: "pt-4 border-t border-border flex items-center gap-2 text-xs font-medium text-muted-foreground", children: [
               /* @__PURE__ */ jsx(Database, { className: "w-3.5 h-3.5 text-muted-foreground", "aria-hidden": "true" }),
               /* @__PURE__ */ jsx("span", { children: "Java 21 LTS · PostgreSQL" })
             ] })
@@ -579,7 +579,7 @@ function BentoAbout() {
               /* @__PURE__ */ jsx("h3", { className: "font-display text-2xl font-semibold tracking-[-0.025em] text-foreground mb-3", children: "JavaFX & Tools Nativi" }),
               /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed max-w-[44ch]", children: "Applicativi desktop locali ad alte prestazioni per intelligence geospaziale e gestionali offline." })
             ] }),
-            /* @__PURE__ */ jsxs("div", { className: "pt-4 border-t border-border flex items-center gap-2 font-mono text-xs text-muted-foreground", children: [
+            /* @__PURE__ */ jsxs("div", { className: "pt-4 border-t border-border flex items-center gap-2 text-xs font-medium text-muted-foreground", children: [
               /* @__PURE__ */ jsx(Shield, { className: "w-3.5 h-3.5 text-muted-foreground", "aria-hidden": "true" }),
               /* @__PURE__ */ jsx("span", { children: "Zero browser overhead" })
             ] })
@@ -606,7 +606,7 @@ function BentoAbout() {
               /* @__PURE__ */ jsx("h3", { className: "font-display text-2xl font-semibold tracking-[-0.025em] text-foreground mb-3", children: "Angular, React & TypeScript" }),
               /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed max-w-[44ch]", children: "Interfacce web tipizzate, veloci e accessibili, con attenzione a Core Web Vitals e leggibilità su ogni dispositivo." })
             ] }),
-            /* @__PURE__ */ jsx("div", { className: "pt-4 border-t border-border font-mono text-xs text-muted-foreground", children: "TypeScript Strict · Tailwind CSS" })
+            /* @__PURE__ */ jsx("div", { className: "pt-4 border-t border-border text-xs font-medium text-muted-foreground", children: "TypeScript Strict · Tailwind CSS" })
           ]
         }
       ) })
@@ -623,7 +623,7 @@ function BentoAbout() {
             onFocus: () => setActiveDomain(tech.domain),
             onMouseLeave: () => setActiveDomain(null),
             onClick: () => setActiveDomain(isActive ? null : tech.domain),
-            className: `min-h-11 font-mono text-xs px-3.5 py-2 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "bg-surface-hover border-accent/60 text-foreground" : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-border-hover"}`,
+            className: `min-h-11 text-xs font-medium px-3.5 py-2 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "bg-surface-hover border-accent/60 text-foreground" : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-border-hover"}`,
             children: tech.name
           },
           tech.name
@@ -671,7 +671,7 @@ function Faq() {
         /* @__PURE__ */ jsx("br", {}),
         "frequenti."
       ] }),
-      /* @__PURE__ */ jsx("p", { className: "mt-5 font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[36ch] leading-relaxed", children: "Risposte trasparenti su architettura software, modalità di collaborazione e tempi di consegna." })
+      /* @__PURE__ */ jsx("p", { className: "mt-5 text-lg sm:text-[1.125rem] text-foreground/85 max-w-[36ch] leading-relaxed", children: "Risposte trasparenti su architettura software, modalità di collaborazione e tempi di consegna." })
     ] }) }),
     /* @__PURE__ */ jsx("div", { className: "lg:col-span-8 divide-y divide-border border-t lg:border-t-0 border-border", children: faqItems.map((item, idx) => {
       const isOpen = openIndex === idx;
@@ -721,7 +721,7 @@ function Faq() {
     }) })
   ] }) });
 }
-const Interactive3DHeroCore = lazy(() => import("./Interactive3DHeroCore-D1W36-DM.js"));
+const Interactive3DHeroCore = lazy(() => import("./Interactive3DHeroCore-CHxB0Cur.js"));
 const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -887,7 +887,7 @@ function Nav() {
               "a",
               {
                 href: "#top",
-                className: "flex items-center gap-2 min-h-11 font-display text-sm sm:text-[0.95rem] tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-2.5 shrink-0",
+                className: "flex items-center gap-2 min-h-11 text-sm sm:text-[0.95rem] tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-2.5 shrink-0",
                 children: [
                   /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-full h-2 w-2 bg-success", "aria-hidden": "true" }),
                   /* @__PURE__ */ jsx("span", { className: "font-semibold", children: "Walter Fida" })
@@ -968,7 +968,7 @@ function HeroCoreFallback() {
       "aria-label": "Caricamento 3D Core",
       className: "w-full max-w-md mx-auto border border-border bg-card/80 p-4",
       children: [
-        /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between pb-3 mb-3 border-b border-border text-[0.6875rem] uppercase tracking-[0.18em] font-mono text-muted-foreground", children: [
+        /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between pb-3 mb-3 border-b border-border text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground", children: [
           /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "3D Core" }),
           /* @__PURE__ */ jsx("span", { children: "Caricamento" })
         ] }),
@@ -978,7 +978,7 @@ function HeroCoreFallback() {
   );
 }
 function HeroStaticFallback() {
-  return /* @__PURE__ */ jsxs("div", { className: "w-full border border-border bg-card/90 font-mono text-xs", children: [
+  return /* @__PURE__ */ jsxs("div", { className: "w-full border border-border bg-card/90 text-xs", children: [
     /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground", children: [
       /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-2 text-foreground", children: [
         /* @__PURE__ */ jsx(Terminal, { className: "w-3.5 h-3.5 text-accent", "aria-hidden": "true" }),
@@ -1038,10 +1038,7 @@ function Hero() {
             /* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-success shrink-0", "aria-hidden": "true" }),
             /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "Disponibile per nuovi progetti" })
           ] }),
-          /* @__PURE__ */ jsx("div", { className: "px-4 sm:px-8 py-3 flex items-center sm:justify-center gap-2", children: /* @__PURE__ */ jsxs("span", { children: [
-            "Calabria, Italia · ",
-            /* @__PURE__ */ jsx("span", { className: "font-mono text-[0.7rem]", children: "38.9°N" })
-          ] }) }),
+          /* @__PURE__ */ jsx("div", { className: "px-4 sm:px-8 py-3 flex items-center sm:justify-center gap-2", children: /* @__PURE__ */ jsx("span", { className: "tabular-nums", children: "Calabria, Italia · 38.9°N" }) }),
           /* @__PURE__ */ jsx("div", { className: "px-4 sm:px-8 py-3 flex items-center sm:justify-end gap-2", children: /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "Full-Stack & JavaFX Native" }) })
         ] }),
         /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100svh-8.5rem)]", children: [
@@ -1059,7 +1056,7 @@ function Hero() {
               ] }),
               /* @__PURE__ */ jsxs("div", { className: "mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-12 gap-6 items-end", children: [
                 /* @__PURE__ */ jsxs("div", { className: "sm:col-span-7", children: [
-                  /* @__PURE__ */ jsx("p", { className: "font-editorial italic text-xl sm:text-2xl text-foreground mb-2.5", children: "Software che funziona." }),
+                  /* @__PURE__ */ jsx("p", { className: "italic text-xl sm:text-2xl text-foreground mb-2.5", children: "Software che funziona." }),
                   /* @__PURE__ */ jsxs("p", { className: "text-base text-muted-foreground max-w-[46ch] leading-relaxed", children: [
                     "Sviluppo web app ad alte prestazioni, backend robusti in",
                     " ",
@@ -1093,10 +1090,10 @@ function Hero() {
                 "div",
                 {
                   "aria-hidden": "true",
-                  className: "hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-foreground self-start mb-4 animate-float-gentle",
+                  className: "hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-foreground self-start mb-4 animate-float-gentle",
                   children: [
                     /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-accent" }),
-                    "JAVA 21 // SPRING BOOT 3"
+                    "JAVA 21 · SPRING BOOT 3"
                   ]
                 }
               ),
@@ -1105,7 +1102,7 @@ function Hero() {
                 "div",
                 {
                   "aria-hidden": "true",
-                  className: "hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground self-end mt-4 animate-float-delayed",
+                  className: "hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-muted-foreground self-end mt-4 animate-float-delayed",
                   children: [
                     /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-foreground/60" }),
                     /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "JAVAFX NATIVE" }),
@@ -1182,7 +1179,7 @@ function Projects() {
             "costruito."
           ] }) }),
           /* @__PURE__ */ jsxs("div", { className: "lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border", children: [
-            /* @__PURE__ */ jsx("p", { className: "font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[40ch] leading-relaxed", children: "Una selezione di progetti reali sviluppati con attenzione ad architettura, prestazioni e usabilità." }),
+            /* @__PURE__ */ jsx("p", { className: "text-lg sm:text-[1.125rem] text-foreground/85 max-w-[40ch] leading-relaxed", children: "Una selezione di progetti reali sviluppati con attenzione ad architettura, prestazioni e usabilità." }),
             /* @__PURE__ */ jsxs("div", { children: [
               /* @__PURE__ */ jsx("p", { className: "text-xs font-medium text-muted-foreground mb-2.5", children: "Filtra per tipologia" }),
               /* @__PURE__ */ jsx(
@@ -1206,7 +1203,7 @@ function Projects() {
                           /* @__PURE__ */ jsx(
                             "span",
                             {
-                              className: `font-mono text-xs ${isActive ? "text-accent" : "text-neutral-500"}`,
+                              className: `tabular-nums text-xs ${isActive ? "text-accent" : "text-neutral-500"}`,
                               children: opt.count
                             }
                           )
@@ -1253,13 +1250,13 @@ function Projects() {
                       /* @__PURE__ */ jsx(ProjectStatusBadge, { done: leadProject.done, status: leadProject.status })
                     ] }),
                     /* @__PURE__ */ jsx("h3", { className: "font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.04] text-foreground mb-5", children: leadProject.name }),
-                    /* @__PURE__ */ jsx("p", { className: "font-editorial text-[1.0625rem] sm:text-lg text-foreground/80 leading-relaxed max-w-[44ch] mb-7", children: leadProject.longDescription || leadProject.description }),
+                    /* @__PURE__ */ jsx("p", { className: "text-base sm:text-[1.0625rem] text-foreground/80 leading-relaxed max-w-[44ch] mb-7", children: leadProject.longDescription || leadProject.description }),
                     /* @__PURE__ */ jsxs("div", { className: "pt-6 border-t border-border", children: [
                       /* @__PURE__ */ jsx("p", { className: "text-xs font-medium text-muted-foreground mb-3.5", children: "Architettura e stack" }),
                       /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2", children: leadProject.stack.map((tech) => /* @__PURE__ */ jsx(
                         "span",
                         {
-                          className: "font-mono text-xs px-2.5 py-1 bg-background/85 border border-border text-muted-foreground",
+                          className: "text-xs font-medium px-2.5 py-1 bg-background/85 border border-border text-muted-foreground",
                           children: tech
                         },
                         tech
@@ -1318,7 +1315,7 @@ function Projects() {
                           /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2", children: project.stack.map((tech) => /* @__PURE__ */ jsx(
                             "span",
                             {
-                              className: "font-mono text-xs px-2.5 py-1 bg-background/85 border border-border text-muted-foreground",
+                              className: "text-xs font-medium px-2.5 py-1 bg-background/85 border border-border text-muted-foreground",
                               children: tech
                             },
                             tech
@@ -1398,7 +1395,7 @@ function Projects() {
                   /* @__PURE__ */ jsx("span", { className: "text-xs font-medium px-2.5 py-0.5 rounded-md border border-border bg-background text-muted-foreground", children: selected?.status })
                 ] }),
                 /* @__PURE__ */ jsx(DialogTitle, { className: "font-display text-2xl sm:text-3xl font-semibold tracking-tight text-foreground", children: selected?.name }),
-                /* @__PURE__ */ jsx(DialogDescription, { className: "font-editorial text-foreground/80 text-base sm:text-lg leading-relaxed max-w-[60ch]", children: selected?.longDescription || selected?.description })
+                /* @__PURE__ */ jsx(DialogDescription, { className: "text-foreground/80 text-base sm:text-[1.0625rem] leading-relaxed max-w-[60ch]", children: selected?.longDescription || selected?.description })
               ] }),
               selected?.images && selected.images.length > 0 && /* @__PURE__ */ jsxs("div", { className: "space-y-3", children: [
                 /* @__PURE__ */ jsx("div", { className: "overflow-hidden rounded-md border border-border bg-background relative aspect-video max-h-[380px] flex items-center justify-center", children: /* @__PURE__ */ jsx(
@@ -1436,7 +1433,7 @@ function Projects() {
                 /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2", children: selected?.stack.map((s) => /* @__PURE__ */ jsx(
                   "span",
                   {
-                    className: "font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground",
+                    className: "text-xs font-medium px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground",
                     children: s
                   },
                   s
@@ -1466,7 +1463,7 @@ function Services() {
             /* @__PURE__ */ jsx("br", {}),
             "che durano."
           ] }),
-          /* @__PURE__ */ jsx("p", { className: "mt-5 font-editorial text-lg sm:text-[1.2rem] text-foreground/85 max-w-[36ch] leading-relaxed", children: "Dalla digitalizzazione di attività locali fino ad architetture scalabili: software stabile, veloce e senza dipendenze fragili." }),
+          /* @__PURE__ */ jsx("p", { className: "mt-5 text-lg sm:text-[1.125rem] text-foreground/85 max-w-[36ch] leading-relaxed", children: "Dalla digitalizzazione di attività locali fino ad architetture scalabili: software stabile, veloce e senza dipendenze fragili." }),
           /* @__PURE__ */ jsx("div", { className: "mt-8", children: /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "lg", className: "group min-h-11", children: /* @__PURE__ */ jsxs("a", { href: "#contact", children: [
             "Richiedi una valutazione",
             " ",
@@ -1567,7 +1564,7 @@ function Contact() {
           /* @__PURE__ */ jsx("br", {}),
           "Parliamone."
         ] }),
-        /* @__PURE__ */ jsx("p", { className: "mt-5 font-editorial text-lg sm:text-[1.2rem] text-foreground/85 leading-relaxed max-w-[42ch]", children: "Che si tratti di un gestionale desktop, di un sistema di prenotazione o di una nuova web app, scrivimi per una prima valutazione senza impegno." })
+        /* @__PURE__ */ jsx("p", { className: "mt-5 text-lg sm:text-[1.125rem] text-foreground/85 leading-relaxed max-w-[42ch]", children: "Che si tratti di un gestionale desktop, di un sistema di prenotazione o di una nuova web app, scrivimi per una prima valutazione senza impegno." })
       ] }),
       /* @__PURE__ */ jsx("div", { className: "border-t border-border divide-y divide-border", children: channels.map((c) => /* @__PURE__ */ jsxs(
         SpotlightSurface,
@@ -1709,12 +1706,12 @@ function Footer() {
           "a",
           {
             href: "#top",
-            className: "inline-flex items-center gap-2 min-h-11 font-display text-base font-semibold text-foreground",
+            className: "inline-flex items-center gap-2 min-h-11 text-base font-semibold text-foreground",
             children: [
               /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-full h-2 w-2 bg-success", "aria-hidden": "true" }),
               "Walter Fida",
               " ",
-              /* @__PURE__ */ jsx("span", { className: "font-mono text-xs text-muted-foreground font-normal", children: "<dev/>" })
+              /* @__PURE__ */ jsx("span", { className: "text-xs text-muted-foreground font-normal", children: "<dev/>" })
             ]
           }
         ),
@@ -1760,11 +1757,7 @@ function Footer() {
         (/* @__PURE__ */ new Date()).getFullYear(),
         " Walter Fida · Software & Full-Stack Developer"
       ] }),
-      /* @__PURE__ */ jsxs("span", { children: [
-        "Calabria, Italia · ",
-        /* @__PURE__ */ jsx("span", { className: "font-mono", children: "38.9°N" }),
-        " · Remoto"
-      ] })
+      /* @__PURE__ */ jsx("span", { className: "tabular-nums", children: "Calabria, Italia · 38.9°N · Remoto" })
     ] })
   ] });
 }
