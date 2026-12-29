@@ -31,7 +31,7 @@ function renderErrorPage() {
 let serverEntryPromise;
 async function getServerEntry() {
   if (!serverEntryPromise) {
-    serverEntryPromise = import("./assets/server-DGBlsC6Y.js").then(
+    serverEntryPromise = import("./assets/server-CNthvhVW.js").then(
       (m) => m.default ?? m
     );
   }

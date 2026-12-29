@@ -463,13 +463,17 @@
 .scroll-plate {
   --plate-p: 1;
   --plate-shift: 0;
-  transform: translate3d(0, calc((1 - var(--plate-p)) * 18px), 0)
-    scale(calc(0.975 + var(--plate-p) * 0.025));
-  opacity: calc(0.65 + var(--plate-p) * 0.35);
+  transform: translate3d(0, calc((1 - var(--plate-p)) * 48px), 0)
+    scale(calc(0.92 + var(--plate-p) * 0.08));
+  opacity: calc(0.32 + var(--plate-p) * 0.68);
   will-change: transform, opacity;
 }
 
 .scroll-plate-media {
+  clip-path: inset(
+    calc((1 - var(--plate-p)) * 8%) calc((1 - var(--plate-p)) * 5%)
+      calc((1 - var(--plate-p)) * 8%) calc((1 - var(--plate-p)) * 5%)
+  );
   will-change: clip-path;
 }
 
@@ -478,7 +482,7 @@
 }
 
 .scroll-plate-body {
-  will-change: transform;
+  will-change: transform, opacity;
 }
 
 .scroll-track-fill {
@@ -488,25 +492,26 @@
 
 @media (min-width: 768px) {
   .scroll-plate {
-    transform: translate3d(0, calc((1 - var(--plate-p)) * 44px), 0)
-      scale(calc(0.935 + var(--plate-p) * 0.065));
-    opacity: calc(0.42 + var(--plate-p) * 0.58);
+    transform: translate3d(0, calc((1 - var(--plate-p)) * 84px), 0)
+      scale(calc(0.86 + var(--plate-p) * 0.14));
+    opacity: calc(0.2 + var(--plate-p) * 0.8);
   }
 
   .scroll-plate-media {
     clip-path: inset(
-      calc((1 - var(--plate-p)) * 9%) calc((1 - var(--plate-p)) * 6%)
-        calc((1 - var(--plate-p)) * 9%) calc((1 - var(--plate-p)) * 6%)
+      calc((1 - var(--plate-p)) * 18%) calc((1 - var(--plate-p)) * 14%)
+        calc((1 - var(--plate-p)) * 18%) calc((1 - var(--plate-p)) * 14%)
     );
   }
 
   .scroll-plate-img {
-    transform: translate3d(0, calc(var(--plate-shift) * -22px), 0)
-      scale(calc(1.15 - var(--plate-p) * 0.06));
+    transform: translate3d(0, calc(var(--plate-shift) * -44px), 0)
+      scale(calc(1.24 - var(--plate-p) * 0.12));
   }
 
   .scroll-plate-body {
-    transform: translate3d(0, calc((1 - var(--plate-p)) * 22px), 0);
+    transform: translate3d(0, calc((1 - var(--plate-p)) * 42px), 0);
+    opacity: calc(0.35 + var(--plate-p) * 0.65);
   }
 }
 

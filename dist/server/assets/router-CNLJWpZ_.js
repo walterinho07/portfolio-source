@@ -9,7 +9,7 @@ import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-const appCss = "/assets/styles-B_7Ir4iV.css";
+const appCss = "/assets/styles-BPu2p3uc.css";
 const Toaster = ({ ...props }) => {
   return /* @__PURE__ */ jsx(
     Toaster$1,
@@ -310,56 +310,47 @@ function Reveal({ children, className, delayMs = 0 }) {
   );
 }
 function ScrollChoreoPlate({ children, className }) {
-  const ref = useRef(null);
+  const triggerRef = useRef(null);
+  const plateRef = useRef(null);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const trigger = triggerRef.current;
+    const plate = plateRef.current;
+    if (!trigger || !plate) return;
     const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionMq.matches) {
-      el.style.setProperty("--plate-p", "1");
-      el.style.setProperty("--plate-shift", "0");
+      plate.style.setProperty("--plate-p", "1");
+      plate.style.setProperty("--plate-shift", "0");
       return;
     }
-    let isNear = true;
     let rafId = 0;
     const compute = () => {
       rafId = 0;
-      const rect = el.getBoundingClientRect();
+      const rect = trigger.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      const start = vh * 0.96;
-      const end = vh * 0.28;
+      const start = vh * 1.02;
+      const end = vh * 0.16;
       const rawP = (start - rect.top) / Math.max(start - end, 1);
       const clampedP = Math.max(0, Math.min(1, rawP));
-      const easedP = 1 - Math.pow(1 - clampedP, 3);
       const center = rect.top + rect.height * 0.5;
-      const rawShift = (vh * 0.5 - center) / Math.max(vh * 0.75, 1);
+      const rawShift = (vh * 0.5 - center) / Math.max(vh * 0.7, 1);
       const clampedShift = Math.max(-1, Math.min(1, rawShift));
-      el.style.setProperty("--plate-p", easedP.toFixed(4));
-      el.style.setProperty("--plate-shift", clampedShift.toFixed(4));
+      plate.style.setProperty("--plate-p", clampedP.toFixed(4));
+      plate.style.setProperty("--plate-shift", clampedShift.toFixed(4));
     };
     const schedule = () => {
-      if (!isNear || rafId) return;
+      if (rafId) return;
       rafId = window.requestAnimationFrame(compute);
     };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isNear = entry.isIntersecting;
-        if (isNear) schedule();
-      },
-      { rootMargin: "220px 0px 220px 0px" }
-    );
-    observer.observe(el);
     compute();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
   }, []);
-  return /* @__PURE__ */ jsx("div", { ref, className: cn("scroll-plate", className), children });
+  return /* @__PURE__ */ jsx("div", { ref: triggerRef, className, children: /* @__PURE__ */ jsx("div", { ref: plateRef, className: "scroll-plate", children }) });
 }
 function ScrollProgressRail({ children, className }) {
   const ref = useRef(null);
@@ -370,35 +361,25 @@ function ScrollProgressRail({ children, className }) {
       el.style.setProperty("--track-p", "1");
       return;
     }
-    let isNear = true;
     let rafId = 0;
     const compute = () => {
       rafId = 0;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 1;
       const total = Math.max(rect.height - vh * 0.45, 1);
-      const traveled = vh * 0.42 - rect.top;
+      const traveled = vh * 0.45 - rect.top;
       const progress = Math.max(0, Math.min(1, traveled / total));
       el.style.setProperty("--track-p", progress.toFixed(4));
     };
     const schedule = () => {
-      if (!isNear || rafId) return;
+      if (rafId) return;
       rafId = window.requestAnimationFrame(compute);
     };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isNear = entry.isIntersecting;
-        if (isNear) schedule();
-      },
-      { rootMargin: "200px 0px 200px 0px" }
-    );
-    observer.observe(el);
     compute();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
@@ -408,7 +389,7 @@ function ScrollProgressRail({ children, className }) {
       "div",
       {
         "aria-hidden": "true",
-        className: "hidden xl:block pointer-events-none absolute left-4 top-28 bottom-28 w-px bg-border",
+        className: "hidden lg:block pointer-events-none absolute left-3 xl:left-4 top-24 bottom-24 w-0.5 bg-border",
         children: /* @__PURE__ */ jsx("div", { className: "scroll-track-fill h-full w-full bg-accent origin-top" })
       }
     ),
@@ -1137,7 +1118,7 @@ function Hero() {
     "section",
     {
       id: "top",
-      className: "relative pt-20 sm:pt-24 border-b border-border bg-transparent overflow-hidden",
+      className: "relative pt-20 sm:pt-24 border-b border-border bg-transparent overflow-x-clip",
       children: [
         /* @__PURE__ */ jsxs("div", { className: "border-t border-b border-border bg-background/40 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border text-xs font-medium text-muted-foreground", children: [
           /* @__PURE__ */ jsxs("div", { className: "px-4 sm:px-8 py-3 flex items-center gap-2", children: [

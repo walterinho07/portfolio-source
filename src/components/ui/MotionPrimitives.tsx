@@ -96,60 +96,52 @@ interface ScrollChoreoPlateProps {
 /**
  * Scroll-driven scrollytelling container writing --plate-p (0..1) and --plate-shift (-1..1)
  * directly to DOM via rAF-throttled passive scroll listeners.
- * Zero React re-renders during scroll, SSR-safe (defaults to settled state 1), honors reduced motion.
+ * Measures an untransformed outer wrapper to prevent transform feedback loops.
+ * Zero React re-renders during scroll, SSR-safe, honors prefers-reduced-motion.
  */
 export function ScrollChoreoPlate({ children, className }: ScrollChoreoPlateProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const plateRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const trigger = triggerRef.current;
+    const plate = plateRef.current;
+    if (!trigger || !plate) return;
 
     const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionMq.matches) {
-      el.style.setProperty("--plate-p", "1");
-      el.style.setProperty("--plate-shift", "0");
+      plate.style.setProperty("--plate-p", "1");
+      plate.style.setProperty("--plate-shift", "0");
       return;
     }
 
-    let isNear = true;
     let rafId = 0;
 
     const compute = () => {
       rafId = 0;
-      const rect = el.getBoundingClientRect();
+      const rect = trigger.getBoundingClientRect();
       const vh = window.innerHeight || 1;
 
-      // Entrance progress: 0 when top enters bottom of viewport, 1 once seated in reading zone
-      const start = vh * 0.96;
-      const end = vh * 0.28;
+      // Linear physical mapping across the visible viewport (no front-loaded easing that hides motion):
+      // 0 as the top edge enters the bottom of the screen -> 1 as it seats near the top reading zone
+      const start = vh * 1.02;
+      const end = vh * 0.16;
       const rawP = (start - rect.top) / Math.max(start - end, 1);
       const clampedP = Math.max(0, Math.min(1, rawP));
-      // Smooth decisive ease-out cubic without playful bounce
-      const easedP = 1 - Math.pow(1 - clampedP, 3);
 
       // Continuous viewport traversal shift (-1 at bottom, 0 at center, +1 at top) for media parallax
       const center = rect.top + rect.height * 0.5;
-      const rawShift = (vh * 0.5 - center) / Math.max(vh * 0.75, 1);
+      const rawShift = (vh * 0.5 - center) / Math.max(vh * 0.7, 1);
       const clampedShift = Math.max(-1, Math.min(1, rawShift));
 
-      el.style.setProperty("--plate-p", easedP.toFixed(4));
-      el.style.setProperty("--plate-shift", clampedShift.toFixed(4));
+      plate.style.setProperty("--plate-p", clampedP.toFixed(4));
+      plate.style.setProperty("--plate-shift", clampedShift.toFixed(4));
     };
 
     const schedule = () => {
-      if (!isNear || rafId) return;
+      if (rafId) return;
       rafId = window.requestAnimationFrame(compute);
     };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isNear = entry.isIntersecting;
-        if (isNear) schedule();
-      },
-      { rootMargin: "220px 0px 220px 0px" },
-    );
-    observer.observe(el);
 
     compute();
     window.addEventListener("scroll", schedule, { passive: true });
@@ -157,15 +149,16 @@ export function ScrollChoreoPlate({ children, className }: ScrollChoreoPlateProp
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
   }, []);
 
   return (
-    <div ref={ref} className={cn("scroll-plate", className)}>
-      {children}
+    <div ref={triggerRef} className={className}>
+      <div ref={plateRef} className="scroll-plate">
+        {children}
+      </div>
     </div>
   );
 }
@@ -191,7 +184,6 @@ export function ScrollProgressRail({ children, className }: ScrollProgressRailPr
       return;
     }
 
-    let isNear = true;
     let rafId = 0;
 
     const compute = () => {
@@ -199,24 +191,15 @@ export function ScrollProgressRail({ children, className }: ScrollProgressRailPr
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 1;
       const total = Math.max(rect.height - vh * 0.45, 1);
-      const traveled = vh * 0.42 - rect.top;
+      const traveled = vh * 0.45 - rect.top;
       const progress = Math.max(0, Math.min(1, traveled / total));
       el.style.setProperty("--track-p", progress.toFixed(4));
     };
 
     const schedule = () => {
-      if (!isNear || rafId) return;
+      if (rafId) return;
       rafId = window.requestAnimationFrame(compute);
     };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isNear = entry.isIntersecting;
-        if (isNear) schedule();
-      },
-      { rootMargin: "200px 0px 200px 0px" },
-    );
-    observer.observe(el);
 
     compute();
     window.addEventListener("scroll", schedule, { passive: true });
@@ -224,7 +207,6 @@ export function ScrollProgressRail({ children, className }: ScrollProgressRailPr
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
@@ -235,7 +217,7 @@ export function ScrollProgressRail({ children, className }: ScrollProgressRailPr
       {/* Blueprint vertical progress rail (desktop lg+ only) */}
       <div
         aria-hidden="true"
-        className="hidden xl:block pointer-events-none absolute left-4 top-28 bottom-28 w-px bg-border"
+        className="hidden lg:block pointer-events-none absolute left-3 xl:left-4 top-24 bottom-24 w-0.5 bg-border"
       >
         <div className="scroll-track-fill h-full w-full bg-accent origin-top" />
       </div>

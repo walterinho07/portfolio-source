@@ -423,7 +423,7 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative pt-20 sm:pt-24 border-b border-border bg-transparent overflow-hidden"
+      className="relative pt-20 sm:pt-24 border-b border-border bg-transparent overflow-x-clip"
     >
       {/* Full-Bleed Structural Telemetry Bar */}
       <div className="border-t border-b border-border bg-background/40 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border text-xs font-medium text-muted-foreground">
