@@ -8,6 +8,7 @@ function Interactive3DHeroCore() {
   const [mode, setMode] = useState("metal");
   const [shape, setShape] = useState("knot");
   const [isInteracting, setIsInteracting] = useState(false);
+  const [webglError, setWebglError] = useState(false);
   const stateRef = useRef({
     mode: "metal",
     shape: "knot",
@@ -35,12 +36,18 @@ function Interactive3DHeroCore() {
     const height = mount.clientHeight || 360;
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
     camera.position.set(0, 0, 7.5);
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance"
-    });
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance"
+      });
+    } catch {
+      setWebglError(true);
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -49,30 +56,30 @@ function Interactive3DHeroCore() {
     const sphereGeo = new THREE.IcosahedronGeometry(1.65, 8);
     const torusGeo = new THREE.TorusGeometry(1.6, 0.5, 32, 100);
     const metalMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(14410730),
-      metalness: 0.95,
-      roughness: 0.1,
-      clearcoat: 1,
-      clearcoatRoughness: 0.08,
-      reflectivity: 1,
+      color: new THREE.Color(15000807),
+      metalness: 0.92,
+      roughness: 0.14,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.1,
+      reflectivity: 0.95,
       wireframe: false
     });
     const emeraldMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(3462041),
+      color: new THREE.Color(2278750),
       metalness: 0.85,
-      roughness: 0.15,
-      clearcoat: 1,
+      roughness: 0.16,
+      clearcoat: 0.9,
       clearcoatRoughness: 0.1,
       reflectivity: 0.9,
-      emissive: new THREE.Color(413243),
-      emissiveIntensity: 0.2,
+      emissive: new THREE.Color(339478),
+      emissiveIntensity: 0.25,
       wireframe: false
     });
     const wireMat = new THREE.MeshStandardMaterial({
       color: 3718648,
       wireframe: true,
       emissive: 165063,
-      emissiveIntensity: 0.6
+      emissiveIntensity: 0.5
     });
     const mainMesh = new THREE.Mesh(knotGeo, metalMat);
     scene.add(mainMesh);
@@ -80,7 +87,7 @@ function Interactive3DHeroCore() {
     const ring1Mat = new THREE.MeshStandardMaterial({
       color: 3718648,
       emissive: 165063,
-      emissiveIntensity: 0.4,
+      emissiveIntensity: 0.35,
       metalness: 0.9,
       roughness: 0.2
     });
@@ -89,11 +96,11 @@ function Interactive3DHeroCore() {
     scene.add(ring1);
     const ring2Geo = new THREE.TorusGeometry(2.8, 0.02, 16, 90);
     const ring2Mat = new THREE.MeshStandardMaterial({
-      color: 8490232,
-      emissive: 5195493,
-      emissiveIntensity: 0.35,
+      color: 15000807,
+      emissive: 7434618,
+      emissiveIntensity: 0.2,
       metalness: 0.9,
-      roughness: 0.2
+      roughness: 0.25
     });
     const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
     ring2.rotation.y = Math.PI / 4;
@@ -102,18 +109,18 @@ function Interactive3DHeroCore() {
     const beaconMat1 = new THREE.MeshBasicMaterial({ color: 3718648 });
     const beacon1 = new THREE.Mesh(beaconGeo, beaconMat1);
     scene.add(beacon1);
-    const beaconMat2 = new THREE.MeshBasicMaterial({ color: 3462041 });
+    const beaconMat2 = new THREE.MeshBasicMaterial({ color: 2278750 });
     const beacon2 = new THREE.Mesh(beaconGeo, beaconMat2);
     scene.add(beacon2);
-    const ambientLight = new THREE.AmbientLight(988970, 1.4);
+    const ambientLight = new THREE.AmbientLight(1579037, 1.5);
     scene.add(ambientLight);
-    const light1 = new THREE.PointLight(3718648, 4.5, 20);
+    const light1 = new THREE.PointLight(3718648, 4.2, 20);
     light1.position.set(4, 4, 5);
     scene.add(light1);
-    const light2 = new THREE.PointLight(8490232, 4, 20);
+    const light2 = new THREE.PointLight(15000807, 3.6, 20);
     light2.position.set(-4, -4, 4);
     scene.add(light2);
-    const light3 = new THREE.PointLight(3462041, 3, 18);
+    const light3 = new THREE.PointLight(2278750, 2.5, 18);
     light3.position.set(0, 5, -3);
     scene.add(light3);
     const dirLight = new THREE.DirectionalLight(16777215, 1.2);
@@ -287,84 +294,113 @@ function Interactive3DHeroCore() {
       "div",
       {
         ref: mountRef,
-        className: "relative w-full aspect-square max-h-[340px] sm:max-h-[380px] cursor-grab active:cursor-grabbing select-none flex items-center justify-center overflow-hidden bg-background/60 rounded-md border border-border",
+        className: "relative w-full aspect-square max-h-[340px] sm:max-h-[380px] cursor-grab active:cursor-grabbing select-none touch-none flex items-center justify-center overflow-hidden bg-background/60 rounded-md border border-border",
         children: [
-          /* @__PURE__ */ jsx("canvas", { ref: canvasRef, className: "w-full h-full block" }),
+          webglError ? /* @__PURE__ */ jsx("div", { className: "p-6 text-center font-mono text-xs text-muted-foreground", children: "WebGL non disponibile su questo browser." }) : /* @__PURE__ */ jsx(
+            "canvas",
+            {
+              ref: canvasRef,
+              "aria-label": "Modello 3D interattivo del core tecnologico. Trascina per ruotare.",
+              className: "w-full h-full block"
+            }
+          ),
           /* @__PURE__ */ jsx("div", { className: "absolute bottom-2 left-3 pointer-events-none text-[11px] font-mono text-muted-foreground", children: "Interactive WebGL · Desktop Only" })
         ]
       }
     ),
     /* @__PURE__ */ jsxs("div", { className: "relative z-10 pt-3 mt-2 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono", children: [
-      /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1 bg-background p-1 rounded-md border border-border", children: [
-        /* @__PURE__ */ jsxs(
-          "button",
-          {
-            type: "button",
-            onClick: () => setShape("knot"),
-            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "knot" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-            children: [
-              /* @__PURE__ */ jsx(Rotate3d, { className: "w-3 h-3 text-accent" }),
-              /* @__PURE__ */ jsx("span", { children: "Knot" })
-            ]
-          }
-        ),
-        /* @__PURE__ */ jsxs(
-          "button",
-          {
-            type: "button",
-            onClick: () => setShape("sphere"),
-            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "sphere" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-            children: [
-              /* @__PURE__ */ jsx(Sparkles, { className: "w-3 h-3 text-success" }),
-              /* @__PURE__ */ jsx("span", { children: "Sfera" })
-            ]
-          }
-        ),
-        /* @__PURE__ */ jsxs(
-          "button",
-          {
-            type: "button",
-            onClick: () => setShape("torus"),
-            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "torus" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-            children: [
-              /* @__PURE__ */ jsx(Box, { className: "w-3 h-3 text-foreground" }),
-              /* @__PURE__ */ jsx("span", { children: "Torus" })
-            ]
-          }
-        )
-      ] }),
-      /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1 bg-background p-1 rounded-md border border-border", children: [
-        /* @__PURE__ */ jsx(
-          "button",
-          {
-            type: "button",
-            onClick: () => setMode("metal"),
-            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "metal" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-            children: "Titanio"
-          }
-        ),
-        /* @__PURE__ */ jsx(
-          "button",
-          {
-            type: "button",
-            onClick: () => setMode("emerald"),
-            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "emerald" ? "bg-success/15 text-success font-medium border border-success/30" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-            children: "Smeraldo"
-          }
-        ),
-        /* @__PURE__ */ jsxs(
-          "button",
-          {
-            type: "button",
-            onClick: () => setMode("wireframe"),
-            className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "wireframe" ? "bg-accent/15 text-accent font-medium border border-accent/30" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
-            children: [
-              /* @__PURE__ */ jsx(Eye, { className: "w-3 h-3" }),
-              /* @__PURE__ */ jsx("span", { children: "Mesh" })
-            ]
-          }
-        )
-      ] })
+      /* @__PURE__ */ jsxs(
+        "div",
+        {
+          role: "group",
+          "aria-label": "Seleziona geometria 3D",
+          className: "flex items-center gap-1 bg-background p-1 rounded-md border border-border",
+          children: [
+            /* @__PURE__ */ jsxs(
+              "button",
+              {
+                type: "button",
+                "aria-pressed": shape === "knot",
+                onClick: () => setShape("knot"),
+                className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "knot" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
+                children: [
+                  /* @__PURE__ */ jsx(Rotate3d, { className: "w-3 h-3 text-accent" }),
+                  /* @__PURE__ */ jsx("span", { children: "Knot" })
+                ]
+              }
+            ),
+            /* @__PURE__ */ jsxs(
+              "button",
+              {
+                type: "button",
+                "aria-pressed": shape === "sphere",
+                onClick: () => setShape("sphere"),
+                className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "sphere" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
+                children: [
+                  /* @__PURE__ */ jsx(Sparkles, { className: "w-3 h-3 text-success" }),
+                  /* @__PURE__ */ jsx("span", { children: "Sfera" })
+                ]
+              }
+            ),
+            /* @__PURE__ */ jsxs(
+              "button",
+              {
+                type: "button",
+                "aria-pressed": shape === "torus",
+                onClick: () => setShape("torus"),
+                className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "torus" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
+                children: [
+                  /* @__PURE__ */ jsx(Box, { className: "w-3 h-3 text-foreground" }),
+                  /* @__PURE__ */ jsx("span", { children: "Torus" })
+                ]
+              }
+            )
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxs(
+        "div",
+        {
+          role: "group",
+          "aria-label": "Seleziona materiale 3D",
+          className: "flex items-center gap-1 bg-background p-1 rounded-md border border-border",
+          children: [
+            /* @__PURE__ */ jsx(
+              "button",
+              {
+                type: "button",
+                "aria-pressed": mode === "metal",
+                onClick: () => setMode("metal"),
+                className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "metal" ? "bg-surface-hover text-foreground font-medium border border-border-hover" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
+                children: "Titanio"
+              }
+            ),
+            /* @__PURE__ */ jsx(
+              "button",
+              {
+                type: "button",
+                "aria-pressed": mode === "emerald",
+                onClick: () => setMode("emerald"),
+                className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "emerald" ? "bg-success/15 text-success font-medium border border-success/30" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
+                children: "Smeraldo"
+              }
+            ),
+            /* @__PURE__ */ jsxs(
+              "button",
+              {
+                type: "button",
+                "aria-pressed": mode === "wireframe",
+                onClick: () => setMode("wireframe"),
+                className: `px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "wireframe" ? "bg-accent/15 text-accent font-medium border border-accent/30" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
+                children: [
+                  /* @__PURE__ */ jsx(Eye, { className: "w-3 h-3" }),
+                  /* @__PURE__ */ jsx("span", { children: "Mesh" })
+                ]
+              }
+            )
+          ]
+        }
+      )
     ] })
   ] });
 }

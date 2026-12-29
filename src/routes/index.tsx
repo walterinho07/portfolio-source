@@ -207,8 +207,26 @@ function Nav() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
-    <header className="sticky top-0 inset-x-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 inset-x-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md shadow-sm">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-primary focus:px-4 focus:text-sm focus:font-medium focus:text-primary-foreground"
+      >
+        Vai al contenuto principale
+      </a>
+
       <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <a
           href="#top"
@@ -227,9 +245,10 @@ function Nav() {
               <a
                 key={link.href}
                 href={link.href}
-                className={`px-3 py-2 rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                aria-current={isActive ? "location" : undefined}
+                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isActive
-                    ? "text-foreground bg-surface-hover font-medium"
+                    ? "text-foreground bg-surface-hover"
                     : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"
                 }`}
               >
@@ -241,7 +260,7 @@ function Nav() {
 
         {/* CTA & Mobile Menu Toggle */}
         <div className="flex items-center gap-2">
-          <Button asChild size="sm">
+          <Button asChild size="sm" className="min-h-10 sm:min-h-9">
             <a href="#contact">Contattami</a>
           </Button>
 
@@ -267,8 +286,9 @@ function Nav() {
                 <a
                   key={link.href}
                   href={link.href}
+                  aria-current={isActive ? "location" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-3 rounded-md text-sm font-medium transition-colors ${
+                  className={`min-h-11 flex items-center px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
                     isActive
                       ? "bg-surface-hover text-foreground border border-border-hover"
                       : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"
@@ -290,9 +310,13 @@ function Nav() {
    ========================================================================= */
 function HeroCoreFallback() {
   return (
-    <div className="w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-4 sm:p-5">
+    <div
+      role="status"
+      aria-label="Caricamento WebGL 3D Core"
+      className="w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-4 sm:p-5"
+    >
       <div className="flex items-center justify-between pb-3 mb-2 border-b border-border text-xs font-mono text-muted-foreground">
-        <span>WebGL 3D Core</span>
+        <span className="text-foreground font-medium">WebGL 3D Core</span>
         <span>Caricamento...</span>
       </div>
       <div className="w-full aspect-square max-h-[340px] sm:max-h-[380px] flex items-center justify-center rounded-md bg-background/60 border border-border">
@@ -305,32 +329,35 @@ function HeroCoreFallback() {
 function HeroStaticFallback() {
   return (
     <div className="w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-5 font-mono text-xs">
-      <div className="flex items-center justify-between pb-3 mb-4 border-b border-border text-muted-foreground">
+      <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-border text-muted-foreground">
         <span className="flex items-center gap-2 text-foreground font-medium">
           <Terminal className="w-3.5 h-3.5 text-accent" />
           stack.config
         </span>
-        <span className="text-success">Ready</span>
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-success/30 bg-success/10 text-success">
+          <CheckCircle2 className="w-3 h-3" />
+          Ready
+        </span>
       </div>
       <div className="space-y-2.5 text-muted-foreground">
         <div className="flex items-center justify-between gap-4">
           <span>backend</span>
-          <span className="text-foreground">Java 21 · Spring Boot 3</span>
+          <span className="text-foreground text-right">Java 21 · Spring Boot 3</span>
         </div>
         <div className="flex items-center justify-between gap-4">
           <span>frontend</span>
-          <span className="text-foreground">Angular · React · TypeScript</span>
+          <span className="text-foreground text-right">Angular · React · TypeScript</span>
         </div>
         <div className="flex items-center justify-between gap-4">
           <span>desktop</span>
-          <span className="text-foreground">JavaFX Native · OSINT</span>
+          <span className="text-foreground text-right">JavaFX Native · OSINT</span>
         </div>
         <div className="flex items-center justify-between gap-4">
           <span>database</span>
-          <span className="text-foreground">PostgreSQL · SQL</span>
+          <span className="text-foreground text-right">PostgreSQL · SQL</span>
         </div>
       </div>
-      <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
+      <div className="mt-4 pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
         <span>Clean Architecture</span>
         <span className="text-accent">Calabria, IT · Remote</span>
       </div>
@@ -344,9 +371,11 @@ function Hero() {
   useEffect(() => {
     const desktopMq = window.matchMedia("(min-width: 1024px)");
     const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const navWithConn = navigator as Navigator & { connection?: { saveData?: boolean } };
 
     const update = () => {
-      setEnable3D(desktopMq.matches && !motionMq.matches);
+      const saveData = Boolean(navWithConn.connection?.saveData);
+      setEnable3D(desktopMq.matches && !motionMq.matches && !saveData);
     };
 
     update();
@@ -367,14 +396,14 @@ function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Headline, Description & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-card border border-border text-xs font-mono text-muted-foreground mb-6">
-              <span className="w-2 h-2 rounded-full bg-success" aria-hidden="true" />
+            <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-md bg-card border border-border text-xs font-mono text-muted-foreground mb-6">
+              <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" aria-hidden="true" />
               <span className="text-foreground">Software &amp; Full-Stack Developer</span>
-              <span>·</span>
+              <span aria-hidden="true">·</span>
               <span>Calabria, IT</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground leading-[1.08] max-w-2xl">
+            <h1 className="text-[var(--text-hero)] font-semibold tracking-[-0.03em] text-foreground leading-[1.08] max-w-2xl">
               Codice essenziale. <br />
               <span className="text-muted-foreground">Software che funziona.</span>
             </h1>
@@ -386,14 +415,14 @@ function Hero() {
               <span className="text-foreground font-medium">JavaFX</span>.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg">
+            <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3 w-full sm:w-auto">
+              <Button asChild size="lg" className="min-h-11 w-full sm:w-auto">
                 <a href="#projects">
                   Esplora i progetti <ArrowRight className="h-4 w-4" />
                 </a>
               </Button>
 
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="min-h-11 w-full sm:w-auto">
                 <a href="#contact">Parliamo del tuo progetto</a>
               </Button>
             </div>
@@ -989,7 +1018,7 @@ export default function Index() {
     <div className="relative min-h-screen bg-background text-foreground selection:bg-accent/25 selection:text-foreground">
       <Nav />
 
-      <main className="relative">
+      <main id="main-content" className="relative">
         <Hero />
         <Projects />
         <ArchitectureExplodedView />

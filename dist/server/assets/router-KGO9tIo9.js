@@ -9,7 +9,7 @@ import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-const appCss = "/assets/styles-B57kbe2U.css";
+const appCss = "/assets/styles-BKidCCVS.css";
 const Toaster = ({ ...props }) => {
   return /* @__PURE__ */ jsx(
     Toaster$1,
@@ -800,7 +800,7 @@ function Faq() {
     }
   );
 }
-const Interactive3DHeroCore = lazy(() => import("./Interactive3DHeroCore-DJFm04pR.js"));
+const Interactive3DHeroCore = lazy(() => import("./Interactive3DHeroCore-DrlYSWpO.js"));
 const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -937,7 +937,25 @@ function Nav() {
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  return /* @__PURE__ */ jsxs("header", { className: "sticky top-0 inset-x-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md", children: [
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+  return /* @__PURE__ */ jsxs("header", { className: "sticky top-0 inset-x-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md shadow-sm", children: [
+    /* @__PURE__ */ jsx(
+      "a",
+      {
+        href: "#main-content",
+        className: "sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-primary focus:px-4 focus:text-sm focus:font-medium focus:text-primary-foreground",
+        children: "Vai al contenuto principale"
+      }
+    ),
     /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4", children: [
       /* @__PURE__ */ jsxs(
         "a",
@@ -957,14 +975,15 @@ function Nav() {
           "a",
           {
             href: link.href,
-            className: `px-3 py-2 rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "text-foreground bg-surface-hover font-medium" : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"}`,
+            "aria-current": isActive ? "location" : void 0,
+            className: `px-3 py-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "text-foreground bg-surface-hover" : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"}`,
             children: link.label
           },
           link.href
         );
       }) }),
       /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
-        /* @__PURE__ */ jsx(Button, { asChild: true, size: "sm", children: /* @__PURE__ */ jsx("a", { href: "#contact", children: "Contattami" }) }),
+        /* @__PURE__ */ jsx(Button, { asChild: true, size: "sm", className: "min-h-10 sm:min-h-9", children: /* @__PURE__ */ jsx("a", { href: "#contact", children: "Contattami" }) }),
         /* @__PURE__ */ jsx(
           "button",
           {
@@ -984,8 +1003,9 @@ function Nav() {
         "a",
         {
           href: link.href,
+          "aria-current": isActive ? "location" : void 0,
           onClick: () => setMobileMenuOpen(false),
-          className: `px-3 py-3 rounded-md text-sm font-medium transition-colors ${isActive ? "bg-surface-hover text-foreground border border-border-hover" : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"}`,
+          className: `min-h-11 flex items-center px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${isActive ? "bg-surface-hover text-foreground border border-border-hover" : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"}`,
           children: link.label
         },
         link.href
@@ -994,42 +1014,53 @@ function Nav() {
   ] });
 }
 function HeroCoreFallback() {
-  return /* @__PURE__ */ jsxs("div", { className: "w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-4 sm:p-5", children: [
-    /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between pb-3 mb-2 border-b border-border text-xs font-mono text-muted-foreground", children: [
-      /* @__PURE__ */ jsx("span", { children: "WebGL 3D Core" }),
-      /* @__PURE__ */ jsx("span", { children: "Caricamento..." })
-    ] }),
-    /* @__PURE__ */ jsx("div", { className: "w-full aspect-square max-h-[340px] sm:max-h-[380px] flex items-center justify-center rounded-md bg-background/60 border border-border", children: /* @__PURE__ */ jsx(Loader2, { className: "w-5 h-5 text-accent animate-spin" }) })
-  ] });
+  return /* @__PURE__ */ jsxs(
+    "div",
+    {
+      role: "status",
+      "aria-label": "Caricamento WebGL 3D Core",
+      className: "w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-4 sm:p-5",
+      children: [
+        /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between pb-3 mb-2 border-b border-border text-xs font-mono text-muted-foreground", children: [
+          /* @__PURE__ */ jsx("span", { className: "text-foreground font-medium", children: "WebGL 3D Core" }),
+          /* @__PURE__ */ jsx("span", { children: "Caricamento..." })
+        ] }),
+        /* @__PURE__ */ jsx("div", { className: "w-full aspect-square max-h-[340px] sm:max-h-[380px] flex items-center justify-center rounded-md bg-background/60 border border-border", children: /* @__PURE__ */ jsx(Loader2, { className: "w-5 h-5 text-accent animate-spin" }) })
+      ]
+    }
+  );
 }
 function HeroStaticFallback() {
   return /* @__PURE__ */ jsxs("div", { className: "w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-5 font-mono text-xs", children: [
-    /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between pb-3 mb-4 border-b border-border text-muted-foreground", children: [
+    /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2 pb-3 mb-4 border-b border-border text-muted-foreground", children: [
       /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-2 text-foreground font-medium", children: [
         /* @__PURE__ */ jsx(Terminal, { className: "w-3.5 h-3.5 text-accent" }),
         "stack.config"
       ] }),
-      /* @__PURE__ */ jsx("span", { className: "text-success", children: "Ready" })
+      /* @__PURE__ */ jsxs("span", { className: "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-success/30 bg-success/10 text-success", children: [
+        /* @__PURE__ */ jsx(CheckCircle2, { className: "w-3 h-3" }),
+        "Ready"
+      ] })
     ] }),
     /* @__PURE__ */ jsxs("div", { className: "space-y-2.5 text-muted-foreground", children: [
       /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-4", children: [
         /* @__PURE__ */ jsx("span", { children: "backend" }),
-        /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "Java 21 · Spring Boot 3" })
+        /* @__PURE__ */ jsx("span", { className: "text-foreground text-right", children: "Java 21 · Spring Boot 3" })
       ] }),
       /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-4", children: [
         /* @__PURE__ */ jsx("span", { children: "frontend" }),
-        /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "Angular · React · TypeScript" })
+        /* @__PURE__ */ jsx("span", { className: "text-foreground text-right", children: "Angular · React · TypeScript" })
       ] }),
       /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-4", children: [
         /* @__PURE__ */ jsx("span", { children: "desktop" }),
-        /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "JavaFX Native · OSINT" })
+        /* @__PURE__ */ jsx("span", { className: "text-foreground text-right", children: "JavaFX Native · OSINT" })
       ] }),
       /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-4", children: [
         /* @__PURE__ */ jsx("span", { children: "database" }),
-        /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "PostgreSQL · SQL" })
+        /* @__PURE__ */ jsx("span", { className: "text-foreground text-right", children: "PostgreSQL · SQL" })
       ] })
     ] }),
-    /* @__PURE__ */ jsxs("div", { className: "mt-4 pt-3 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground", children: [
+    /* @__PURE__ */ jsxs("div", { className: "mt-4 pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground", children: [
       /* @__PURE__ */ jsx("span", { children: "Clean Architecture" }),
       /* @__PURE__ */ jsx("span", { className: "text-accent", children: "Calabria, IT · Remote" })
     ] })
@@ -1040,8 +1071,10 @@ function Hero() {
   useEffect(() => {
     const desktopMq = window.matchMedia("(min-width: 1024px)");
     const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const navWithConn = navigator;
     const update = () => {
-      setEnable3D(desktopMq.matches && !motionMq.matches);
+      const saveData = Boolean(navWithConn.connection?.saveData);
+      setEnable3D(desktopMq.matches && !motionMq.matches && !saveData);
     };
     update();
     desktopMq.addEventListener("change", update);
@@ -1059,13 +1092,13 @@ function Hero() {
       children: /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-6xl", children: [
         /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center", children: [
           /* @__PURE__ */ jsxs("div", { className: "lg:col-span-7 flex flex-col items-start text-left", children: [
-            /* @__PURE__ */ jsxs("div", { className: "inline-flex items-center gap-2 px-3 py-1 rounded-md bg-card border border-border text-xs font-mono text-muted-foreground mb-6", children: [
-              /* @__PURE__ */ jsx("span", { className: "w-2 h-2 rounded-full bg-success", "aria-hidden": "true" }),
+            /* @__PURE__ */ jsxs("div", { className: "inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-md bg-card border border-border text-xs font-mono text-muted-foreground mb-6", children: [
+              /* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-success shrink-0", "aria-hidden": "true" }),
               /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "Software & Full-Stack Developer" }),
-              /* @__PURE__ */ jsx("span", { children: "·" }),
+              /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: "·" }),
               /* @__PURE__ */ jsx("span", { children: "Calabria, IT" })
             ] }),
-            /* @__PURE__ */ jsxs("h1", { className: "text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground leading-[1.08] max-w-2xl", children: [
+            /* @__PURE__ */ jsxs("h1", { className: "text-[var(--text-hero)] font-semibold tracking-[-0.03em] text-foreground leading-[1.08] max-w-2xl", children: [
               "Codice essenziale. ",
               /* @__PURE__ */ jsx("br", {}),
               /* @__PURE__ */ jsx("span", { className: "text-muted-foreground", children: "Software che funziona." })
@@ -1079,12 +1112,12 @@ function Hero() {
               /* @__PURE__ */ jsx("span", { className: "text-foreground font-medium", children: "JavaFX" }),
               "."
             ] }),
-            /* @__PURE__ */ jsxs("div", { className: "mt-8 flex flex-wrap gap-3", children: [
-              /* @__PURE__ */ jsx(Button, { asChild: true, size: "lg", children: /* @__PURE__ */ jsxs("a", { href: "#projects", children: [
+            /* @__PURE__ */ jsxs("div", { className: "mt-8 flex flex-col sm:flex-row flex-wrap gap-3 w-full sm:w-auto", children: [
+              /* @__PURE__ */ jsx(Button, { asChild: true, size: "lg", className: "min-h-11 w-full sm:w-auto", children: /* @__PURE__ */ jsxs("a", { href: "#projects", children: [
                 "Esplora i progetti ",
                 /* @__PURE__ */ jsx(ArrowRight, { className: "h-4 w-4" })
               ] }) }),
-              /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "lg", children: /* @__PURE__ */ jsx("a", { href: "#contact", children: "Parliamo del tuo progetto" }) })
+              /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "lg", className: "min-h-11 w-full sm:w-auto", children: /* @__PURE__ */ jsx("a", { href: "#contact", children: "Parliamo del tuo progetto" }) })
             ] })
           ] }),
           /* @__PURE__ */ jsx("div", { className: "lg:col-span-5 w-full flex justify-center", children: enable3D ? /* @__PURE__ */ jsx(Suspense, { fallback: /* @__PURE__ */ jsx(HeroCoreFallback, {}), children: /* @__PURE__ */ jsx(Interactive3DHeroCore, {}) }) : /* @__PURE__ */ jsx(HeroStaticFallback, {}) })
@@ -1544,7 +1577,7 @@ function Footer() {
 function Index() {
   return /* @__PURE__ */ jsxs("div", { className: "relative min-h-screen bg-background text-foreground selection:bg-accent/25 selection:text-foreground", children: [
     /* @__PURE__ */ jsx(Nav, {}),
-    /* @__PURE__ */ jsxs("main", { className: "relative", children: [
+    /* @__PURE__ */ jsxs("main", { id: "main-content", className: "relative", children: [
       /* @__PURE__ */ jsx(Hero, {}),
       /* @__PURE__ */ jsx(Projects, {}),
       /* @__PURE__ */ jsx(ArchitectureExplodedView, {}),
