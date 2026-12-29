@@ -34,7 +34,12 @@ import {
 import { toast } from "sonner";
 import { ArchitectureExplodedView } from "@/components/ui/ArchitectureExplodedView";
 import { BentoAbout } from "@/components/ui/BentoAbout";
-import { Reveal, SpotlightSurface } from "@/components/ui/MotionPrimitives";
+import {
+  Reveal,
+  ScrollChoreoPlate,
+  ScrollProgressRail,
+  SpotlightSurface,
+} from "@/components/ui/MotionPrimitives";
 import Faq from "@/components/ui/Faq";
 
 const Interactive3DHeroCore = lazy(() => import("@/components/ui/Interactive3DHeroCore"));
@@ -664,28 +669,28 @@ function Projects() {
         </div>
       </div>
 
-      {/* Spacious Editorial Project Plates (Generous vertical & horizontal breathing room) */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-28 space-y-16 sm:space-y-24 lg:space-y-28">
+      {/* Spacious Editorial Project Plates (Scroll-driven expansion, clip-path mask & progress rail) */}
+      <ScrollProgressRail className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-28 space-y-16 sm:space-y-24 lg:space-y-28">
         {/* Lead Project Monograph (7 / 5 Asymmetric Split) */}
         {leadProject && (
-          <Reveal>
+          <ScrollChoreoPlate key={`${filter}-${leadProject.name}`}>
             <SpotlightSurface
               as="article"
               className="grid grid-cols-1 lg:grid-cols-12 border border-border bg-card/65 group overflow-hidden"
             >
-              {/* Left 7 Cols: Clean Edge-to-Edge Preview */}
+              {/* Left 7 Cols: Scroll-driven Clip-Path Mask + Parallax Image */}
               <div className="lg:col-span-7 lg:border-r border-border bg-background/80 relative overflow-hidden">
                 {leadProject.images && leadProject.images.length > 0 && (
                   <button
                     type="button"
                     onClick={() => openProject(leadProject)}
                     aria-label={`Apri galleria di ${leadProject.name}`}
-                    className="w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[500px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="scroll-plate-media w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[500px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <img
                       src={leadProject.images[0]}
                       alt={`Anteprima ${leadProject.name}`}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
+                      className="scroll-plate-img w-full h-full object-cover transition-opacity duration-300 group-hover/img:opacity-90"
                       loading="lazy"
                       decoding="async"
                     />
@@ -694,7 +699,7 @@ function Projects() {
               </div>
 
               {/* Right 5 Cols: Editorial Dossier */}
-              <div className="lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 border-t lg:border-t-0 border-border">
+              <div className="scroll-plate-body lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 border-t lg:border-t-0 border-border">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
                     <span className="text-xs font-medium text-accent tracking-wide">
@@ -752,21 +757,21 @@ function Projects() {
                 </div>
               </div>
             </SpotlightSurface>
-          </Reveal>
+          </ScrollChoreoPlate>
         )}
 
         {/* Subsequent Projects: Independent Alternating Editorial Plates */}
         {ledgerProjects.map((project, idx) => {
           const isImageFirst = idx % 2 === 1;
           return (
-            <Reveal key={project.name} delayMs={idx * 60}>
+            <ScrollChoreoPlate key={`${filter}-${project.name}`}>
               <SpotlightSurface
                 as="article"
                 className="group grid grid-cols-1 lg:grid-cols-12 border border-border bg-card/60 overflow-hidden transition-colors hover:border-border-hover"
               >
                 {/* Copy & Specs Column (6 cols) */}
                 <div
-                  className={`lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 ${
+                  className={`scroll-plate-body lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 ${
                     isImageFirst
                       ? "lg:order-2 border-t lg:border-t-0 lg:border-l border-border"
                       : "lg:order-1 border-b lg:border-b-0 lg:border-r border-border"
@@ -835,12 +840,12 @@ function Projects() {
                       type="button"
                       onClick={() => openProject(project)}
                       aria-label={`Apri galleria di ${project.name}`}
-                      className="w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[380px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="scroll-plate-media w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[380px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <img
                         src={project.images[0]}
                         alt={`Anteprima ${project.name}`}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
+                        className="scroll-plate-img w-full h-full object-cover transition-opacity duration-300 group-hover/img:opacity-90"
                         loading="lazy"
                         decoding="async"
                       />
@@ -848,10 +853,10 @@ function Projects() {
                   )}
                 </div>
               </SpotlightSurface>
-            </Reveal>
+            </ScrollChoreoPlate>
           );
         })}
-      </div>
+      </ScrollProgressRail>
 
       {/* Project Gallery Modal (Logic & Radix Dialog preserved intact) */}
       <Dialog

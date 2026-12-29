@@ -454,6 +454,62 @@
   transform: translate3d(0, 0, 0);
 }
 
+/* =========================================================================
+   Scroll-Driven Scrollytelling (Public Portfolio — Compositor-Only)
+   - Driven by --plate-p (0..1), --plate-shift (-1..1), --track-p (0..1).
+   - Defaults to settled state (1 / 0) for instant SSR & reduced-motion safety.
+   - Only animates transform, opacity, and clip-path. Zero layout thrashing.
+   ========================================================================= */
+.scroll-plate {
+  --plate-p: 1;
+  --plate-shift: 0;
+  transform: translate3d(0, calc((1 - var(--plate-p)) * 18px), 0)
+    scale(calc(0.975 + var(--plate-p) * 0.025));
+  opacity: calc(0.65 + var(--plate-p) * 0.35);
+  will-change: transform, opacity;
+}
+
+.scroll-plate-media {
+  will-change: clip-path;
+}
+
+.scroll-plate-img {
+  will-change: transform;
+}
+
+.scroll-plate-body {
+  will-change: transform;
+}
+
+.scroll-track-fill {
+  transform: scaleY(var(--track-p, 0));
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .scroll-plate {
+    transform: translate3d(0, calc((1 - var(--plate-p)) * 44px), 0)
+      scale(calc(0.935 + var(--plate-p) * 0.065));
+    opacity: calc(0.42 + var(--plate-p) * 0.58);
+  }
+
+  .scroll-plate-media {
+    clip-path: inset(
+      calc((1 - var(--plate-p)) * 9%) calc((1 - var(--plate-p)) * 6%)
+        calc((1 - var(--plate-p)) * 9%) calc((1 - var(--plate-p)) * 6%)
+    );
+  }
+
+  .scroll-plate-img {
+    transform: translate3d(0, calc(var(--plate-shift) * -22px), 0)
+      scale(calc(1.15 - var(--plate-p) * 0.06));
+  }
+
+  .scroll-plate-body {
+    transform: translate3d(0, calc((1 - var(--plate-p)) * 22px), 0);
+  }
+}
+
 /* Smooth CSS Grid accordion (zero JS height measurement) */
 .faq-grid-panel {
   display: grid;
@@ -517,6 +573,16 @@
   .reveal-item[data-reveal="hidden"] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .scroll-plate,
+  .scroll-plate-media,
+  .scroll-plate-img,
+  .scroll-plate-body,
+  .scroll-track-fill {
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
   }
 
   *,

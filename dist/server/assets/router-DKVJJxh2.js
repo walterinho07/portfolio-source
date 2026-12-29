@@ -9,7 +9,7 @@ import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-const appCss = "/assets/styles-Cb7ad04w.css";
+const appCss = "/assets/styles-B_7Ir4iV.css";
 const Toaster = ({ ...props }) => {
   return /* @__PURE__ */ jsx(
     Toaster$1,
@@ -308,6 +308,112 @@ function Reveal({ children, className, delayMs = 0 }) {
       children
     }
   );
+}
+function ScrollChoreoPlate({ children, className }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionMq.matches) {
+      el.style.setProperty("--plate-p", "1");
+      el.style.setProperty("--plate-shift", "0");
+      return;
+    }
+    let isNear = true;
+    let rafId = 0;
+    const compute = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const start = vh * 0.96;
+      const end = vh * 0.28;
+      const rawP = (start - rect.top) / Math.max(start - end, 1);
+      const clampedP = Math.max(0, Math.min(1, rawP));
+      const easedP = 1 - Math.pow(1 - clampedP, 3);
+      const center = rect.top + rect.height * 0.5;
+      const rawShift = (vh * 0.5 - center) / Math.max(vh * 0.75, 1);
+      const clampedShift = Math.max(-1, Math.min(1, rawShift));
+      el.style.setProperty("--plate-p", easedP.toFixed(4));
+      el.style.setProperty("--plate-shift", clampedShift.toFixed(4));
+    };
+    const schedule = () => {
+      if (!isNear || rafId) return;
+      rafId = window.requestAnimationFrame(compute);
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isNear = entry.isIntersecting;
+        if (isNear) schedule();
+      },
+      { rootMargin: "220px 0px 220px 0px" }
+    );
+    observer.observe(el);
+    compute();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+  return /* @__PURE__ */ jsx("div", { ref, className: cn("scroll-plate", className), children });
+}
+function ScrollProgressRail({ children, className }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.style.setProperty("--track-p", "1");
+      return;
+    }
+    let isNear = true;
+    let rafId = 0;
+    const compute = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const total = Math.max(rect.height - vh * 0.45, 1);
+      const traveled = vh * 0.42 - rect.top;
+      const progress = Math.max(0, Math.min(1, traveled / total));
+      el.style.setProperty("--track-p", progress.toFixed(4));
+    };
+    const schedule = () => {
+      if (!isNear || rafId) return;
+      rafId = window.requestAnimationFrame(compute);
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isNear = entry.isIntersecting;
+        if (isNear) schedule();
+      },
+      { rootMargin: "200px 0px 200px 0px" }
+    );
+    observer.observe(el);
+    compute();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+  return /* @__PURE__ */ jsxs("div", { ref, className: cn("relative", className), children: [
+    /* @__PURE__ */ jsx(
+      "div",
+      {
+        "aria-hidden": "true",
+        className: "hidden xl:block pointer-events-none absolute left-4 top-28 bottom-28 w-px bg-border",
+        children: /* @__PURE__ */ jsx("div", { className: "scroll-track-fill h-full w-full bg-accent origin-top" })
+      }
+    ),
+    children
+  ] });
 }
 const blueprints = {
   afterglow: {
@@ -1217,8 +1323,8 @@ function Projects() {
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ jsxs("div", { className: "mx-auto max-w-7xl px-4 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-28 space-y-16 sm:space-y-24 lg:space-y-28", children: [
-          leadProject && /* @__PURE__ */ jsx(Reveal, { children: /* @__PURE__ */ jsxs(
+        /* @__PURE__ */ jsxs(ScrollProgressRail, { className: "mx-auto max-w-7xl px-4 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-28 space-y-16 sm:space-y-24 lg:space-y-28", children: [
+          leadProject && /* @__PURE__ */ jsx(ScrollChoreoPlate, { children: /* @__PURE__ */ jsxs(
             SpotlightSurface,
             {
               as: "article",
@@ -1230,20 +1336,20 @@ function Projects() {
                     type: "button",
                     onClick: () => openProject(leadProject),
                     "aria-label": `Apri galleria di ${leadProject.name}`,
-                    className: "w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[500px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    className: "scroll-plate-media w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[500px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     children: /* @__PURE__ */ jsx(
                       "img",
                       {
                         src: leadProject.images[0],
                         alt: `Anteprima ${leadProject.name}`,
-                        className: "w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]",
+                        className: "scroll-plate-img w-full h-full object-cover transition-opacity duration-300 group-hover/img:opacity-90",
                         loading: "lazy",
                         decoding: "async"
                       }
                     )
                   }
                 ) }),
-                /* @__PURE__ */ jsxs("div", { className: "lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 border-t lg:border-t-0 border-border", children: [
+                /* @__PURE__ */ jsxs("div", { className: "scroll-plate-body lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 border-t lg:border-t-0 border-border", children: [
                   /* @__PURE__ */ jsxs("div", { children: [
                     /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3 mb-7", children: [
                       /* @__PURE__ */ jsx("span", { className: "text-xs font-medium text-accent tracking-wide", children: leadProject.type }),
@@ -1291,10 +1397,10 @@ function Projects() {
                 ] })
               ]
             }
-          ) }),
+          ) }, `${filter}-${leadProject.name}`),
           ledgerProjects.map((project, idx) => {
             const isImageFirst = idx % 2 === 1;
-            return /* @__PURE__ */ jsx(Reveal, { delayMs: idx * 60, children: /* @__PURE__ */ jsxs(
+            return /* @__PURE__ */ jsx(ScrollChoreoPlate, { children: /* @__PURE__ */ jsxs(
               SpotlightSurface,
               {
                 as: "article",
@@ -1303,7 +1409,7 @@ function Projects() {
                   /* @__PURE__ */ jsxs(
                     "div",
                     {
-                      className: `lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 ${isImageFirst ? "lg:order-2 border-t lg:border-t-0 lg:border-l border-border" : "lg:order-1 border-b lg:border-b-0 lg:border-r border-border"}`,
+                      className: `scroll-plate-body lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 ${isImageFirst ? "lg:order-2 border-t lg:border-t-0 lg:border-l border-border" : "lg:order-1 border-b lg:border-b-0 lg:border-r border-border"}`,
                       children: [
                         /* @__PURE__ */ jsxs("div", { children: [
                           /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3 mb-7", children: [
@@ -1360,13 +1466,13 @@ function Projects() {
                           type: "button",
                           onClick: () => openProject(project),
                           "aria-label": `Apri galleria di ${project.name}`,
-                          className: "w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[380px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          className: "scroll-plate-media w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[380px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           children: /* @__PURE__ */ jsx(
                             "img",
                             {
                               src: project.images[0],
                               alt: `Anteprima ${project.name}`,
-                              className: "w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]",
+                              className: "scroll-plate-img w-full h-full object-cover transition-opacity duration-300 group-hover/img:opacity-90",
                               loading: "lazy",
                               decoding: "async"
                             }
@@ -1377,7 +1483,7 @@ function Projects() {
                   )
                 ]
               }
-            ) }, project.name);
+            ) }, `${filter}-${project.name}`);
           })
         ] }),
         /* @__PURE__ */ jsx(
