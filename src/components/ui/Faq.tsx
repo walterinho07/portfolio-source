@@ -49,17 +49,17 @@ export default function Faq() {
   };
 
   return (
-    <section id="faq" className="relative bg-background/35 border-b border-border scroll-mt-16">
+    <section id="faq" className="relative bg-background/35 border-b border-border scroll-mt-24">
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left Sticky Column (4 cols) */}
         <div className="lg:col-span-4 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
           <div className="lg:sticky lg:top-24">
-            <h2 className="text-[clamp(2.5rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
+            <h2 className="text-[clamp(2.05rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
               Domande
               <br />
               frequenti.
             </h2>
-            <p className="mt-5 text-sm text-muted-foreground max-w-[38ch] leading-relaxed">
+            <p className="mt-5 text-base text-muted-foreground max-w-[38ch] leading-relaxed">
               Risposte trasparenti su architettura software, modalità di collaborazione e tempi di
               consegna.
             </p>
@@ -79,16 +79,16 @@ export default function Faq() {
                   <button
                     type="button"
                     onClick={() => toggle(idx)}
-                    className="w-full min-h-11 flex items-center justify-between gap-6 p-6 sm:p-8 lg:px-12 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="w-full min-h-11 flex items-center justify-between gap-4 sm:gap-6 p-6 sm:p-8 lg:px-12 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${idx}`}
                   >
-                    <div className="flex items-start gap-4 sm:gap-6 min-w-0">
+                    <div className="flex items-start gap-3.5 sm:gap-6 min-w-0">
                       <span className="font-mono text-xs text-accent pt-1 shrink-0">
                         {`0${idx + 1}`}
                       </span>
                       <div className="min-w-0">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground block mb-1.5">
+                        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground block mb-1.5">
                           {item.tag}
                         </span>
                         <h3 className="font-semibold text-base sm:text-lg text-foreground tracking-tight leading-snug">
@@ -98,7 +98,7 @@ export default function Faq() {
                     </div>
 
                     <div
-                      className={`shrink-0 w-9 h-9 flex items-center justify-center border transition-transform duration-200 ${
+                      className={`shrink-0 w-10 h-10 flex items-center justify-center border transition-transform duration-200 ${
                         isOpen
                           ? "rotate-180 bg-surface-hover border-border-hover text-foreground"
                           : "bg-background border-border text-muted-foreground"
@@ -117,8 +117,8 @@ export default function Faq() {
                     className="faq-grid-panel"
                   >
                     <div className="faq-grid-inner">
-                      <div className="px-6 pb-6 sm:px-8 sm:pb-8 lg:px-12 pl-14 sm:pl-18 lg:pl-22">
-                        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[62ch]">
+                      <div className="px-6 pb-6 sm:px-8 sm:pb-8 lg:px-12 sm:pl-18 lg:pl-22">
+                        <p className="text-base text-muted-foreground leading-relaxed max-w-[62ch]">
                           {item.answer}
                         </p>
                       </div>

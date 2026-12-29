@@ -26,11 +26,11 @@ export function BentoAbout() {
   const [activeDomain, setActiveDomain] = useState<StackDomain | null>(null);
 
   return (
-    <section id="about" className="relative bg-background/35 border-b border-border scroll-mt-16">
+    <section id="about" className="relative bg-background/35 border-b border-border scroll-mt-24">
       {/* Full-Bleed Asymmetric Masthead */}
       <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-border">
         <div className="lg:col-span-7 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
-          <h2 className="text-[clamp(2.5rem,5.2vw,4.75rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
+          <h2 className="text-[clamp(2rem,5.2vw,4.75rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
             Ingegneria essenziale,
             <br />
             risultati concreti.
@@ -38,7 +38,7 @@ export function BentoAbout() {
         </div>
 
         <div className="lg:col-span-5 p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-6 bg-card/45 border-t lg:border-t-0 border-border">
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[50ch]">
+          <p className="text-base text-muted-foreground leading-relaxed max-w-[50ch]">
             Studente al terzo anno di{" "}
             <span className="text-foreground font-medium">Informatica</span> con focus sullo
             sviluppo full-stack e desktop. Seguo l&apos;intero ciclo di vita del software: dalla
@@ -46,7 +46,7 @@ export function BentoAbout() {
             applicativi nativi.
           </p>
 
-          <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-muted-foreground">
+          <div className="pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-2 text-foreground">
               <MapPin className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
               Calabria, Italia · Remoto
@@ -70,7 +70,7 @@ export function BentoAbout() {
           >
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground">
                   BACKEND
                 </span>
                 <Server
@@ -83,12 +83,12 @@ export function BentoAbout() {
               <h3 className="text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3">
                 Java &amp; Spring Boot
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[44ch]">
+              <p className="text-base text-muted-foreground leading-relaxed max-w-[44ch]">
                 Logica di business transazionale, Spring Security, REST API e database relazionali
                 PostgreSQL.
               </p>
             </div>
-            <div className="pt-4 border-t border-border flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+            <div className="pt-4 border-t border-border flex items-center gap-2 font-mono text-xs text-muted-foreground">
               <Database className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
               <span>Java 21 LTS · PostgreSQL</span>
             </div>
@@ -104,7 +104,7 @@ export function BentoAbout() {
           >
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground">
                   DESKTOP &amp; OSINT
                 </span>
                 <Monitor
@@ -117,12 +117,12 @@ export function BentoAbout() {
               <h3 className="text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3">
                 JavaFX &amp; Tools Nativi
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[44ch]">
+              <p className="text-base text-muted-foreground leading-relaxed max-w-[44ch]">
                 Applicativi desktop locali ad alte prestazioni per intelligence geospaziale e
                 gestionali offline.
               </p>
             </div>
-            <div className="pt-4 border-t border-border flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+            <div className="pt-4 border-t border-border flex items-center gap-2 font-mono text-xs text-muted-foreground">
               <Shield className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
               <span>Zero browser overhead</span>
             </div>
@@ -138,7 +138,7 @@ export function BentoAbout() {
           >
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground">
                   FRONTEND
                 </span>
                 <Layers
@@ -151,12 +151,12 @@ export function BentoAbout() {
               <h3 className="text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3">
                 Angular, React &amp; TypeScript
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[44ch]">
+              <p className="text-base text-muted-foreground leading-relaxed max-w-[44ch]">
                 Interfacce web tipizzate, veloci e accessibili, con attenzione a Core Web Vitals e
                 leggibilità su ogni dispositivo.
               </p>
             </div>
-            <div className="pt-4 border-t border-border font-mono text-[11px] text-muted-foreground">
+            <div className="pt-4 border-t border-border font-mono text-xs text-muted-foreground">
               TypeScript Strict · Tailwind CSS
             </div>
           </SpotlightSurface>
@@ -164,8 +164,8 @@ export function BentoAbout() {
       </div>
 
       {/* Full-Width Interactive Stack Strip */}
-      <div className="px-6 sm:px-10 lg:px-14 py-6 flex flex-wrap items-center gap-2 bg-card/20">
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mr-3">
+      <div className="px-6 sm:px-10 lg:px-14 py-6 flex flex-wrap items-center gap-2.5 bg-card/20">
+        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mr-2">
           STACK
         </span>
         {stackList.map((tech) => {
@@ -178,7 +178,7 @@ export function BentoAbout() {
               onFocus={() => setActiveDomain(tech.domain)}
               onMouseLeave={() => setActiveDomain(null)}
               onClick={() => setActiveDomain(isActive ? null : tech.domain)}
-              className={`font-mono text-xs px-3 py-1.5 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`min-h-11 font-mono text-xs px-3.5 py-2 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 isActive
                   ? "bg-surface-hover border-accent/60 text-foreground"
                   : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-border-hover"

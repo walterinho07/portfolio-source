@@ -117,12 +117,12 @@ export function ArchitectureExplodedView() {
   return (
     <section
       id="architecture"
-      className="relative bg-background/35 border-b border-border scroll-mt-16"
+      className="relative bg-background/35 border-b border-border scroll-mt-24"
     >
       {/* Full-Bleed Asymmetric Masthead */}
       <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-border">
         <div className="lg:col-span-8 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
-          <h2 className="text-[clamp(2.5rem,5.2vw,4.75rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
+          <h2 className="text-[clamp(2.05rem,5.2vw,4.75rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
             Come funziona
             <br />
             sotto il cofano.
@@ -130,18 +130,18 @@ export function ArchitectureExplodedView() {
         </div>
 
         <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border">
-          <p className="text-sm text-muted-foreground max-w-[42ch] leading-relaxed">
+          <p className="text-base text-muted-foreground max-w-[42ch] leading-relaxed">
             {current.subtitle}
           </p>
 
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2.5">
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mb-2.5">
               PROGETTO
             </p>
             <div
               role="tablist"
               aria-label="Seleziona architettura progetto"
-              className="grid grid-cols-2 border border-border divide-x divide-border bg-background/80 font-mono text-[11px] uppercase tracking-[0.16em]"
+              className="grid grid-cols-2 border border-border divide-x divide-border bg-background/80 font-mono text-xs uppercase tracking-[0.14em]"
             >
               {(Object.keys(blueprints) as ArchitectureProjectId[]).map((key) => {
                 const item = blueprints[key];
@@ -168,15 +168,28 @@ export function ArchitectureExplodedView() {
         </div>
       </div>
 
-      {/* Full-Bleed 4-Column Structural Matrix (Zero overlap on any viewport) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border">
+      {/* Full-Bleed 4-Column Structural Matrix (Clean 1-col / 2x2 md / 4-col lg hairlines) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
         {current.layers.map((layer, idx) => {
           const Icon = layer.icon;
+          const borderClasses = [
+            idx < 3 ? "border-b" : "",
+            idx < 2 ? "md:border-b" : "md:border-b-0",
+            idx % 2 === 0 ? "md:border-r" : "md:border-r-0",
+            "lg:border-b-0",
+            idx < 3 ? "lg:border-r" : "lg:border-r-0",
+            "border-border",
+          ].join(" ");
+
           return (
-            <Reveal key={`${current.id}-${layer.code}`} delayMs={idx * 55}>
+            <Reveal
+              key={`${current.id}-${layer.code}`}
+              delayMs={idx * 55}
+              className={`h-full ${borderClasses}`}
+            >
               <SpotlightSurface
                 as="article"
-                className="group h-full p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 transition-colors hover:bg-card/50 border-b md:border-b-0 lg:border-b-0 border-border"
+                className="group h-full p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 transition-colors hover:bg-card/50"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4 mb-8">
@@ -191,18 +204,18 @@ export function ArchitectureExplodedView() {
                   <h3 className="text-xl font-semibold tracking-[-0.02em] text-foreground mb-2">
                     {layer.name}
                   </h3>
-                  <p className="font-mono text-[11px] text-muted-foreground mb-4">{layer.tech}</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                  <p className="font-mono text-xs text-muted-foreground mb-4">{layer.tech}</p>
+                  <p className="text-base text-muted-foreground leading-relaxed mb-6">
                     {layer.summary}
                   </p>
                 </div>
 
                 <div className="pt-5 border-t border-border space-y-2">
-                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em]">
                     <span className="text-muted-foreground">CANALE</span>
                     <span className="text-foreground">{layer.protocol}</span>
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {layer.responsibility}
                   </p>
                 </div>

@@ -233,18 +233,18 @@ function Nav() {
           mobileMenuOpen ? "rounded-[26px]" : "rounded-full"
         }`}
       >
-        <div className="px-3 sm:px-3.5 h-13 sm:h-14 flex items-center justify-between gap-2">
+        <div className="px-2.5 sm:px-3.5 min-h-14 py-1 flex items-center justify-between gap-2">
           {/* Brand Pill */}
           <a
             href="#top"
-            className="flex items-center gap-2 font-mono text-xs sm:text-sm tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-2.5 py-1.5 shrink-0"
+            className="flex items-center gap-2 min-h-11 font-mono text-xs sm:text-sm tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-2.5 shrink-0"
           >
             <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
             <span className="font-semibold">Walter Fida</span>
           </a>
 
-          {/* Desktop Centered Navigation Links */}
-          <nav aria-label="Navigazione principale" className="hidden md:flex items-center gap-0.5">
+          {/* Desktop Centered Navigation Links (lg+ avoids crowding at 768px) */}
+          <nav aria-label="Navigazione principale" className="hidden lg:flex items-center gap-0.5">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href;
               return (
@@ -252,7 +252,7 @@ function Nav() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  className={`inline-flex items-center min-h-11 px-3 rounded-full text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     isActive
                       ? "text-foreground bg-surface-hover"
                       : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"
@@ -264,16 +264,16 @@ function Nav() {
             })}
           </nav>
 
-          {/* Right Pill CTA & Mobile Morph Toggle */}
+          {/* Right Pill CTA & Mobile/Tablet Morph Toggle */}
           <div className="flex items-center gap-1.5 shrink-0">
-            <Button asChild size="sm" className="rounded-full px-4 min-h-9">
+            <Button asChild size="sm" className="hidden sm:inline-flex rounded-full px-4 min-h-11">
               <a href="#contact">Contattami</a>
             </Button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-full text-muted-foreground hover:text-foreground bg-card border border-border hover:border-border-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-full text-muted-foreground hover:text-foreground bg-card border border-border hover:border-border-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={mobileMenuOpen ? "Chiudi menu" : "Apri menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -282,8 +282,8 @@ function Nav() {
           </div>
         </div>
 
-        {/* Morphing Mobile Island Drawer */}
-        <div data-open={mobileMenuOpen} className="md:hidden faq-grid-panel">
+        {/* Morphing Mobile / Tablet Island Drawer */}
+        <div data-open={mobileMenuOpen} className="lg:hidden faq-grid-panel">
           <div className="faq-grid-inner">
             <nav
               aria-label="Navigazione mobile"
@@ -297,7 +297,7 @@ function Nav() {
                     href={link.href}
                     aria-current={isActive ? "location" : undefined}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`min-h-11 flex items-center justify-between px-4 py-2.5 rounded-2xl text-sm font-medium transition-colors ${
+                    className={`min-h-11 flex items-center justify-between px-4 py-2.5 rounded-2xl text-base font-medium transition-colors ${
                       isActive
                         ? "bg-surface-hover text-foreground"
                         : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"
@@ -313,6 +313,14 @@ function Nav() {
                   </a>
                 );
               })}
+
+              <div className="sm:hidden pt-2 mt-1 border-t border-border">
+                <Button asChild size="lg" className="w-full rounded-full min-h-11">
+                  <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
+                    Contattami
+                  </a>
+                </Button>
+              </div>
             </nav>
           </div>
         </div>
@@ -331,7 +339,7 @@ function HeroCoreFallback() {
       aria-label="Caricamento 3D Core"
       className="w-full max-w-md mx-auto border border-border bg-card/80 p-4"
     >
-      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border text-[10px] uppercase tracking-[0.2em] font-mono text-muted-foreground">
+      <div className="flex items-center justify-between pb-3 mb-3 border-b border-border text-[0.6875rem] uppercase tracking-[0.18em] font-mono text-muted-foreground">
         <span className="text-foreground">3D Core</span>
         <span>Caricamento</span>
       </div>
@@ -345,7 +353,7 @@ function HeroCoreFallback() {
 function HeroStaticFallback() {
   return (
     <div className="w-full border border-border bg-card/90 font-mono text-xs">
-      <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+      <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground">
         <span className="flex items-center gap-2 text-foreground">
           <Terminal className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
           stack.config
@@ -356,26 +364,26 @@ function HeroStaticFallback() {
         </span>
       </div>
       <div className="divide-y divide-border">
-        <div className="px-4 py-3 flex items-center justify-between gap-4">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <span className="text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground">
             BACKEND
           </span>
           <span className="text-foreground text-right">Java 21 · Spring Boot 3</span>
         </div>
-        <div className="px-4 py-3 flex items-center justify-between gap-4">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <span className="text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground">
             FRONTEND
           </span>
           <span className="text-foreground text-right">Angular · React · TypeScript</span>
         </div>
-        <div className="px-4 py-3 flex items-center justify-between gap-4">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <span className="text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground">
             DESKTOP
           </span>
           <span className="text-foreground text-right">JavaFX Native · OSINT</span>
         </div>
-        <div className="px-4 py-3 flex items-center justify-between gap-4">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <span className="text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground">
             DATABASE
           </span>
           <span className="text-foreground text-right">PostgreSQL · SQL</span>
@@ -413,7 +421,7 @@ function Hero() {
       className="relative pt-20 sm:pt-24 border-b border-border bg-transparent overflow-hidden"
     >
       {/* Full-Bleed Structural Telemetry Bar */}
-      <div className="border-t border-b border-border bg-background/40 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+      <div className="border-t border-b border-border bg-background/40 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground">
         <div className="px-4 sm:px-8 py-3 flex items-center gap-2">
           <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" aria-hidden="true" />
           <span className="text-foreground">DISPONIBILE PER PROGETTI</span>
@@ -431,18 +439,18 @@ function Hero() {
         {/* LEFT COLUMN (7 cols): Monumental Bottom-Anchored Editorial Typography */}
         <div className="lg:col-span-7 lg:border-r border-border flex flex-col justify-between p-6 sm:p-10 lg:p-14 xl:p-16 relative bg-background/25">
           {/* Top Coordinate Stamp */}
-          <div className="flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          <div className="flex items-center justify-between gap-4 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground">
             <span>WALTER FIDA</span>
             <span className="hidden sm:inline">SOFTWARE ENGINEER</span>
           </div>
 
           {/* Bottom-Anchored Monumental Headline + Action Split */}
-          <div className="mt-14 sm:mt-20 lg:mt-auto">
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
+          <div className="mt-12 sm:mt-20 lg:mt-auto">
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-accent mb-4">
               SOFTWARE &amp; FULL-STACK DEVELOPER
             </p>
 
-            <h1 className="text-[clamp(3.1rem,7.2vw,6.75rem)] font-semibold uppercase tracking-[-0.05em] leading-[0.92] text-foreground">
+            <h1 className="text-[clamp(2.15rem,7.6vw,6.75rem)] font-semibold uppercase tracking-[-0.045em] leading-[0.94] text-foreground">
               Codice
               <br />
               essenziale.
@@ -453,7 +461,7 @@ function Hero() {
                 <p className="text-base sm:text-lg font-medium tracking-tight text-foreground mb-2">
                   Software che funziona.
                 </p>
-                <p className="text-sm text-muted-foreground max-w-[46ch] leading-relaxed">
+                <p className="text-base text-muted-foreground max-w-[46ch] leading-relaxed">
                   Sviluppo web app ad alte prestazioni, backend robusti in{" "}
                   <span className="text-foreground font-medium">Java &amp; Spring Boot</span> e
                   applicativi desktop nativi in{" "}
@@ -493,7 +501,7 @@ function Hero() {
           <div className="relative flex-1 flex flex-col justify-center p-6 sm:p-10 lg:p-8 xl:p-10">
             <div
               aria-hidden="true"
-              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[10px] uppercase tracking-[0.18em] text-foreground self-start mb-4 animate-float-gentle"
+              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-foreground self-start mb-4 animate-float-gentle"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-accent" />
               JAVA 21 // SPRING BOOT 3
@@ -511,7 +519,7 @@ function Hero() {
 
             <div
               aria-hidden="true"
-              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground self-end mt-4 animate-float-delayed"
+              className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground self-end mt-4 animate-float-delayed"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-foreground/60" />
               <span className="text-foreground">JAVAFX NATIVE</span>
@@ -519,29 +527,29 @@ function Hero() {
             </div>
           </div>
 
-          {/* Embedded 2x2 Structural Ledger */}
-          <div className="border-t border-border bg-background/95 grid grid-cols-2 divide-x divide-y divide-border font-mono">
-            <div className="p-4 sm:p-5">
+          {/* Embedded 2x2 Structural Ledger (Exact 1px internal hairlines) */}
+          <div className="border-t border-border bg-background/95 grid grid-cols-2 font-mono">
+            <div className="p-4 sm:p-5 border-r border-b border-border">
               <p className="text-base sm:text-lg font-semibold text-foreground">04</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
                 PROGETTI REALI
               </p>
             </div>
-            <div className="p-4 sm:p-5">
+            <div className="p-4 sm:p-5 border-b border-border">
               <p className="text-base sm:text-lg font-semibold text-foreground">JAVA 21 + TS</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
                 FULL-STACK &amp; NATIVE
               </p>
             </div>
-            <div className="p-4 sm:p-5">
+            <div className="p-4 sm:p-5 border-r border-border">
               <p className="text-base sm:text-lg font-semibold text-foreground">CLEAN ARCH</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
                 MODULARE &amp; TIPIZZATO
               </p>
             </div>
             <div className="p-4 sm:p-5">
               <p className="text-base sm:text-lg font-semibold text-foreground">REMOTE IT</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
                 CALABRIA &amp; REMOTO
               </p>
             </div>
@@ -558,7 +566,7 @@ function Hero() {
 function ProjectStatusBadge({ done, status }: { done: boolean; status: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] font-mono px-2.5 py-1 border shrink-0 ${
+      className={`inline-flex items-center gap-1.5 text-[0.6875rem] uppercase tracking-[0.12em] font-mono px-2.5 py-1 border shrink-0 ${
         done
           ? "border-success/35 bg-success/10 text-success"
           : "border-info/35 bg-info/10 text-info"
@@ -609,12 +617,12 @@ function Projects() {
   return (
     <section
       id="projects"
-      className="relative bg-background/25 border-b border-border scroll-mt-16"
+      className="relative bg-background/25 border-b border-border scroll-mt-24"
     >
       {/* Full-Bleed Asymmetric Masthead */}
       <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-border">
         <div className="lg:col-span-8 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
-          <h2 className="text-[clamp(2.5rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
+          <h2 className="text-[clamp(2.05rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
             Cosa ho
             <br />
             costruito.
@@ -622,19 +630,19 @@ function Projects() {
         </div>
 
         <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border">
-          <p className="text-sm text-muted-foreground max-w-[42ch] leading-relaxed">
+          <p className="text-base text-muted-foreground max-w-[42ch] leading-relaxed">
             Una selezione di progetti reali sviluppati con attenzione a architettura, prestazioni e
             usabilità.
           </p>
 
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2.5">
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mb-2.5">
               TIPOLOGIA
             </p>
             <div
               role="tablist"
               aria-label="Filtra progetti per tipologia"
-              className="grid grid-cols-3 border border-border divide-x divide-border bg-background/80 font-mono text-[11px] uppercase tracking-[0.14em]"
+              className="grid grid-cols-3 border border-border divide-x divide-border bg-background/80 font-mono text-[0.6875rem] sm:text-xs uppercase tracking-[0.05em] sm:tracking-[0.12em]"
             >
               {filterOptions.map((opt) => {
                 const isActive = filter === opt.id;
@@ -645,7 +653,7 @@ function Projects() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setFilter(opt.id)}
-                    className={`min-h-11 px-2 py-2 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    className={`min-h-11 px-1.5 sm:px-2 py-2 transition-colors cursor-pointer inline-flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       isActive
                         ? "bg-surface-hover text-foreground font-medium"
                         : "text-muted-foreground hover:text-foreground hover:bg-card"
@@ -679,7 +687,7 @@ function Projects() {
                     type="button"
                     onClick={() => openProject(leadProject)}
                     aria-label={`Apri galleria di ${leadProject.name}`}
-                    className="w-full h-full min-h-[260px] sm:min-h-[380px] lg:min-h-[500px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[500px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <img
                       src={leadProject.images[0]}
@@ -695,33 +703,33 @@ function Projects() {
               {/* Right 5 Cols: Editorial Dossier */}
               <div className="lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 border-t lg:border-t-0 border-border">
                 <div>
-                  <div className="flex items-start justify-between gap-4 mb-8">
+                  <div className="flex flex-wrap items-start justify-between gap-3 mb-8">
                     <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
                       {getIndexLabel(leadProject)}
                     </span>
                     <ProjectStatusBadge done={leadProject.done} status={leadProject.status} />
                   </div>
 
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2.5">
+                  <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground mb-2.5">
                     {leadProject.type}
                   </p>
-                  <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.02] text-foreground mb-5">
+                  <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.04] text-foreground mb-5">
                     {leadProject.name}
                   </h3>
 
-                  <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-[46ch] mb-7">
+                  <p className="text-base text-muted-foreground leading-relaxed max-w-[46ch] mb-7">
                     {leadProject.longDescription || leadProject.description}
                   </p>
 
                   <div className="pt-6 border-t border-border">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3.5">
+                    <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground mb-3.5">
                       ARCHITETTURA &amp; STACK
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {leadProject.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono text-[11px] px-2.5 py-1 bg-background/85 border border-border text-muted-foreground"
+                          className="font-mono text-xs px-2.5 py-1 bg-background/85 border border-border text-muted-foreground"
                         >
                           {tech}
                         </span>
@@ -780,12 +788,12 @@ function Projects() {
                   }`}
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-4 mb-8">
-                      <div className="flex items-baseline gap-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3 mb-7">
+                      <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
                         <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
                           {getIndexLabel(project)}
                         </span>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground">
                           {project.type}
                         </span>
                       </div>
@@ -796,7 +804,7 @@ function Projects() {
                       {project.name}
                     </h3>
 
-                    <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-[50ch] mb-7">
+                    <p className="text-base text-muted-foreground leading-relaxed max-w-[50ch] mb-7">
                       {project.description}
                     </p>
 
@@ -804,7 +812,7 @@ function Projects() {
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono text-[11px] px-2.5 py-1 bg-background/85 border border-border text-muted-foreground"
+                          className="font-mono text-xs px-2.5 py-1 bg-background/85 border border-border text-muted-foreground"
                         >
                           {tech}
                         </span>
@@ -947,7 +955,7 @@ function Projects() {
               </div>
 
               {selected?.github && (
-                <Button asChild size="sm" className="min-h-10">
+                <Button asChild size="sm" className="min-h-11">
                   <a href={selected.github} target="_blank" rel="noopener noreferrer">
                     <Github className="h-4 w-4" aria-hidden="true" /> Vedi Codice GitHub
                   </a>
@@ -962,24 +970,24 @@ function Projects() {
 }
 
 /* =========================================================================
-   4. SERVICES & CAPABILITIES (04 / SERVIZI — Full-Bleed Blueprint Split)
+   4. SERVICES & CAPABILITIES (Full-Bleed Blueprint Split)
    ========================================================================= */
 function Services() {
   return (
     <section
       id="services"
-      className="relative bg-background/35 border-b border-border scroll-mt-16"
+      className="relative bg-background/35 border-b border-border scroll-mt-24"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left Sticky Column (4 cols) */}
         <div className="lg:col-span-4 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
           <div className="lg:sticky lg:top-24">
-            <h2 className="text-[clamp(2.5rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
+            <h2 className="text-[clamp(2.05rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
               Soluzioni
               <br />
               che durano.
             </h2>
-            <p className="mt-5 text-sm text-muted-foreground max-w-[38ch] leading-relaxed">
+            <p className="mt-5 text-base text-muted-foreground max-w-[38ch] leading-relaxed">
               Dalla digitalizzazione di attività locali fino ad architetture scalabili: software
               stabile, veloce e senza dipendenze fragili.
             </p>
@@ -1005,7 +1013,7 @@ function Services() {
                 as="article"
                 className="group relative p-6 sm:p-8 lg:px-12 lg:py-9 transition-colors hover:bg-card/50 flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-8"
               >
-                {/* Hover Cyan Accent Rail */}
+                {/* Hover Warm Brass Accent Rail */}
                 <span
                   aria-hidden="true"
                   className="hidden sm:block absolute left-0 top-0 bottom-0 w-0.5 bg-accent origin-top scale-y-0 transition-transform duration-200 group-hover:scale-y-100"
@@ -1024,14 +1032,14 @@ function Services() {
                   <h3 className="font-semibold text-lg sm:text-xl text-foreground tracking-[-0.02em] mb-2">
                     {s.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-[58ch] mb-4">
+                  <p className="text-base text-muted-foreground leading-relaxed max-w-[58ch] mb-4">
                     {s.desc}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {s.highlights.map((h) => (
                       <span
                         key={h}
-                        className="font-mono text-[11px] px-2.5 py-1 bg-background border border-border text-muted-foreground group-hover:border-border-hover transition-colors"
+                        className="font-mono text-xs px-2.5 py-1 bg-background border border-border text-muted-foreground group-hover:border-border-hover transition-colors"
                       >
                         {h}
                       </span>
@@ -1102,17 +1110,17 @@ function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative bg-background/35 border-b border-border scroll-mt-16">
+    <section id="contact" className="relative bg-background/35 border-b border-border scroll-mt-24">
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left Column (6 cols): Monumental Heading + Full-Bleed Direct Channel Ledger */}
         <div className="lg:col-span-6 lg:border-r border-border flex flex-col justify-between">
           <div className="p-6 sm:p-10 lg:p-14 xl:p-16">
-            <h2 className="text-[clamp(2.75rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
+            <h2 className="text-[clamp(2.05rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
               Hai un progetto?
               <br />
               Parliamone.
             </h2>
-            <p className="mt-5 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[46ch]">
+            <p className="mt-5 text-base text-muted-foreground leading-relaxed max-w-[46ch]">
               Che si tratti di un gestionale desktop, di un sistema di prenotazione o di una nuova
               web app, scrivimi per una prima valutazione senza impegno.
             </p>
@@ -1128,18 +1136,16 @@ function Contact() {
                   href={c.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex items-center gap-4 min-w-0 min-h-11 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="w-10 h-10 bg-card border border-border group-hover:border-border-hover text-foreground flex items-center justify-center shrink-0">
                     <c.icon className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[10px] uppercase tracking-[0.18em] font-mono text-muted-foreground">
+                    <p className="text-[0.6875rem] uppercase tracking-[0.16em] font-mono text-muted-foreground">
                       {c.label}
                     </p>
-                    <p className="font-medium text-sm sm:text-base truncate text-foreground">
-                      {c.value}
-                    </p>
+                    <p className="font-medium text-base truncate text-foreground">{c.value}</p>
                   </div>
                 </a>
 
@@ -1171,13 +1177,13 @@ function Contact() {
         {/* Right Column (6 cols): Direct Embedded Form */}
         <div className="lg:col-span-6 p-6 sm:p-10 lg:p-14 xl:p-16 bg-card/30 border-t lg:border-t-0 border-border flex flex-col justify-center">
           <form onSubmit={onSubmit} className="max-w-xl w-full">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2">
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground mb-2">
               MESSAGGIO DIRETTO
             </p>
             <h3 className="text-2xl font-semibold text-foreground tracking-[-0.02em] mb-2">
               Raccontami la tua idea.
             </h3>
-            <p className="text-sm text-muted-foreground mb-8">
+            <p className="text-base text-muted-foreground mb-8">
               Compila i campi obbligatori (*). Rispondo di solito entro 24 ore.
             </p>
 
@@ -1185,7 +1191,7 @@ function Contact() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground block mb-2"
+                  className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground block mb-2"
                 >
                   Nome o Azienda *
                 </label>
@@ -1201,7 +1207,7 @@ function Contact() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground block mb-2"
+                  className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground block mb-2"
                 >
                   Indirizzo Email *
                 </label>
@@ -1219,7 +1225,7 @@ function Contact() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground block mb-2"
+                  className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground block mb-2"
                 >
                   Dettagli del Progetto *
                 </label>
@@ -1273,12 +1279,12 @@ function Footer() {
         <div className="md:col-span-5 p-6 sm:p-10 lg:p-12 space-y-3">
           <a
             href="#top"
-            className="inline-flex items-center gap-2 font-mono text-sm font-semibold text-foreground"
+            className="inline-flex items-center gap-2 min-h-11 font-mono text-sm font-semibold text-foreground"
           >
             <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
             Walter Fida <span className="text-muted-foreground font-normal">&lt;dev/&gt;</span>
           </a>
-          <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
+          <p className="text-base text-muted-foreground max-w-sm leading-relaxed">
             Sviluppo web app full-stack, backend Spring Boot e applicativi desktop JavaFX con
             architettura pulita.
           </p>
@@ -1286,15 +1292,15 @@ function Footer() {
 
         {/* Navigation */}
         <div className="md:col-span-4 p-6 sm:p-10 lg:p-12">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-4">
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mb-3">
             INDICE
           </p>
-          <nav aria-label="Navigazione footer" className="grid grid-cols-2 gap-y-2.5 gap-x-4">
+          <nav aria-label="Navigazione footer" className="grid grid-cols-2 gap-x-4">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="inline-flex items-center min-h-11 text-base text-muted-foreground hover:text-foreground transition-colors"
               >
                 {link.label}
               </a>
@@ -1305,12 +1311,12 @@ function Footer() {
         {/* Direct Links & Top */}
         <div className="md:col-span-3 p-6 sm:p-10 lg:p-12 flex flex-col items-start md:items-end justify-between gap-4">
           <div className="flex items-center gap-2 flex-wrap">
-            <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
+            <Button asChild variant="outline" size="sm" className="font-mono min-h-11">
               <a href="https://github.com/Walterinho07" target="_blank" rel="noopener noreferrer">
                 <Github className="w-3.5 h-3.5" aria-hidden="true" /> GitHub
               </a>
             </Button>
-            <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
+            <Button asChild variant="outline" size="sm" className="font-mono min-h-11">
               <a
                 href="https://www.linkedin.com/in/walter-fida-a7749b1bb/"
                 target="_blank"
@@ -1320,13 +1326,13 @@ function Footer() {
               </a>
             </Button>
           </div>
-          <Button asChild variant="ghost" size="sm" className="font-mono min-h-10">
+          <Button asChild variant="ghost" size="sm" className="font-mono min-h-11">
             <a href="#top">Torna in cima ↑</a>
           </Button>
         </div>
       </div>
 
-      <div className="px-6 sm:px-10 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-muted-foreground">
+      <div className="px-6 sm:px-10 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs font-mono text-muted-foreground">
         <span>© {new Date().getFullYear()} Walter Fida · Software &amp; Full-Stack Developer</span>
         <span>CALABRIA, IT · 38.9°N · REMOTE</span>
       </div>

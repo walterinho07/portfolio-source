@@ -9,7 +9,7 @@ import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-const appCss = "/assets/styles-BiT9Dq2Q.css";
+const appCss = "/assets/styles-CUyHFGLu.css";
 const Toaster = ({ ...props }) => {
   return /* @__PURE__ */ jsx(
     Toaster$1,
@@ -404,24 +404,24 @@ function ArchitectureExplodedView() {
     "section",
     {
       id: "architecture",
-      className: "relative bg-background/35 border-b border-border scroll-mt-16",
+      className: "relative bg-background/35 border-b border-border scroll-mt-24",
       children: [
         /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 border-b border-border", children: [
-          /* @__PURE__ */ jsx("div", { className: "lg:col-span-8 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16", children: /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2.5rem,5.2vw,4.75rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground", children: [
+          /* @__PURE__ */ jsx("div", { className: "lg:col-span-8 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16", children: /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2.05rem,5.2vw,4.75rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground", children: [
             "Come funziona",
             /* @__PURE__ */ jsx("br", {}),
             "sotto il cofano."
           ] }) }),
           /* @__PURE__ */ jsxs("div", { className: "lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border", children: [
-            /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground max-w-[42ch] leading-relaxed", children: current.subtitle }),
+            /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground max-w-[42ch] leading-relaxed", children: current.subtitle }),
             /* @__PURE__ */ jsxs("div", { children: [
-              /* @__PURE__ */ jsx("p", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2.5", children: "PROGETTO" }),
+              /* @__PURE__ */ jsx("p", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mb-2.5", children: "PROGETTO" }),
               /* @__PURE__ */ jsx(
                 "div",
                 {
                   role: "tablist",
                   "aria-label": "Seleziona architettura progetto",
-                  className: "grid grid-cols-2 border border-border divide-x divide-border bg-background/80 font-mono text-[11px] uppercase tracking-[0.16em]",
+                  className: "grid grid-cols-2 border border-border divide-x divide-border bg-background/80 font-mono text-xs uppercase tracking-[0.14em]",
                   children: Object.keys(blueprints).map((key) => {
                     const item = blueprints[key];
                     const isActive = activeProject === key;
@@ -443,33 +443,49 @@ function ArchitectureExplodedView() {
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ jsx("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border", children: current.layers.map((layer, idx) => {
+        /* @__PURE__ */ jsx("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4", children: current.layers.map((layer, idx) => {
           const Icon = layer.icon;
-          return /* @__PURE__ */ jsx(Reveal, { delayMs: idx * 55, children: /* @__PURE__ */ jsxs(
-            SpotlightSurface,
+          const borderClasses = [
+            idx < 3 ? "border-b" : "",
+            idx < 2 ? "md:border-b" : "md:border-b-0",
+            idx % 2 === 0 ? "md:border-r" : "md:border-r-0",
+            "lg:border-b-0",
+            idx < 3 ? "lg:border-r" : "lg:border-r-0",
+            "border-border"
+          ].join(" ");
+          return /* @__PURE__ */ jsx(
+            Reveal,
             {
-              as: "article",
-              className: "group h-full p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 transition-colors hover:bg-card/50 border-b md:border-b-0 lg:border-b-0 border-border",
-              children: [
-                /* @__PURE__ */ jsxs("div", { children: [
-                  /* @__PURE__ */ jsxs("div", { className: "flex items-start justify-between gap-4 mb-8", children: [
-                    /* @__PURE__ */ jsx("span", { className: "font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors", children: layer.code }),
-                    /* @__PURE__ */ jsx("div", { className: "w-10 h-10 bg-card border border-border group-hover:border-accent/50 flex items-center justify-center text-muted-foreground group-hover:text-accent transition-colors", children: /* @__PURE__ */ jsx(Icon, { className: "w-4 h-4" }) })
-                  ] }),
-                  /* @__PURE__ */ jsx("h3", { className: "text-xl font-semibold tracking-[-0.02em] text-foreground mb-2", children: layer.name }),
-                  /* @__PURE__ */ jsx("p", { className: "font-mono text-[11px] text-muted-foreground mb-4", children: layer.tech }),
-                  /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground leading-relaxed mb-6", children: layer.summary })
-                ] }),
-                /* @__PURE__ */ jsxs("div", { className: "pt-5 border-t border-border space-y-2", children: [
-                  /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em]", children: [
-                    /* @__PURE__ */ jsx("span", { className: "text-muted-foreground", children: "CANALE" }),
-                    /* @__PURE__ */ jsx("span", { className: "text-foreground", children: layer.protocol })
-                  ] }),
-                  /* @__PURE__ */ jsx("p", { className: "text-xs text-muted-foreground leading-relaxed", children: layer.responsibility })
-                ] })
-              ]
-            }
-          ) }, `${current.id}-${layer.code}`);
+              delayMs: idx * 55,
+              className: `h-full ${borderClasses}`,
+              children: /* @__PURE__ */ jsxs(
+                SpotlightSurface,
+                {
+                  as: "article",
+                  className: "group h-full p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 transition-colors hover:bg-card/50",
+                  children: [
+                    /* @__PURE__ */ jsxs("div", { children: [
+                      /* @__PURE__ */ jsxs("div", { className: "flex items-start justify-between gap-4 mb-8", children: [
+                        /* @__PURE__ */ jsx("span", { className: "font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors", children: layer.code }),
+                        /* @__PURE__ */ jsx("div", { className: "w-10 h-10 bg-card border border-border group-hover:border-accent/50 flex items-center justify-center text-muted-foreground group-hover:text-accent transition-colors", children: /* @__PURE__ */ jsx(Icon, { className: "w-4 h-4" }) })
+                      ] }),
+                      /* @__PURE__ */ jsx("h3", { className: "text-xl font-semibold tracking-[-0.02em] text-foreground mb-2", children: layer.name }),
+                      /* @__PURE__ */ jsx("p", { className: "font-mono text-xs text-muted-foreground mb-4", children: layer.tech }),
+                      /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed mb-6", children: layer.summary })
+                    ] }),
+                    /* @__PURE__ */ jsxs("div", { className: "pt-5 border-t border-border space-y-2", children: [
+                      /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center justify-between gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em]", children: [
+                        /* @__PURE__ */ jsx("span", { className: "text-muted-foreground", children: "CANALE" }),
+                        /* @__PURE__ */ jsx("span", { className: "text-foreground", children: layer.protocol })
+                      ] }),
+                      /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground leading-relaxed", children: layer.responsibility })
+                    ] })
+                  ]
+                }
+              )
+            },
+            `${current.id}-${layer.code}`
+          );
         }) })
       ]
     }
@@ -489,21 +505,21 @@ const stackList = [
 ];
 function BentoAbout() {
   const [activeDomain, setActiveDomain] = useState(null);
-  return /* @__PURE__ */ jsxs("section", { id: "about", className: "relative bg-background/35 border-b border-border scroll-mt-16", children: [
+  return /* @__PURE__ */ jsxs("section", { id: "about", className: "relative bg-background/35 border-b border-border scroll-mt-24", children: [
     /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 border-b border-border", children: [
-      /* @__PURE__ */ jsx("div", { className: "lg:col-span-7 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16", children: /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2.5rem,5.2vw,4.75rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground", children: [
+      /* @__PURE__ */ jsx("div", { className: "lg:col-span-7 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16", children: /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2rem,5.2vw,4.75rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground", children: [
         "Ingegneria essenziale,",
         /* @__PURE__ */ jsx("br", {}),
         "risultati concreti."
       ] }) }),
       /* @__PURE__ */ jsxs("div", { className: "lg:col-span-5 p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-6 bg-card/45 border-t lg:border-t-0 border-border", children: [
-        /* @__PURE__ */ jsxs("p", { className: "text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[50ch]", children: [
+        /* @__PURE__ */ jsxs("p", { className: "text-base text-muted-foreground leading-relaxed max-w-[50ch]", children: [
           "Studente al terzo anno di",
           " ",
           /* @__PURE__ */ jsx("span", { className: "text-foreground font-medium", children: "Informatica" }),
           " con focus sullo sviluppo full-stack e desktop. Seguo l'intero ciclo di vita del software: dalla modellazione del database e delle API backend fino a interfacce web reattive e applicativi nativi."
         ] }),
-        /* @__PURE__ */ jsxs("div", { className: "pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-muted-foreground", children: [
+        /* @__PURE__ */ jsxs("div", { className: "pt-5 border-t border-border flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted-foreground", children: [
           /* @__PURE__ */ jsxs("span", { className: "inline-flex items-center gap-2 text-foreground", children: [
             /* @__PURE__ */ jsx(MapPin, { className: "w-3.5 h-3.5 text-muted-foreground", "aria-hidden": "true" }),
             "Calabria, Italia · Remoto"
@@ -524,7 +540,7 @@ function BentoAbout() {
           children: [
             /* @__PURE__ */ jsxs("div", { children: [
               /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between mb-6", children: [
-                /* @__PURE__ */ jsx("span", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground", children: "BACKEND" }),
+                /* @__PURE__ */ jsx("span", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground", children: "BACKEND" }),
                 /* @__PURE__ */ jsx(
                   Server,
                   {
@@ -534,9 +550,9 @@ function BentoAbout() {
                 )
               ] }),
               /* @__PURE__ */ jsx("h3", { className: "text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3", children: "Java & Spring Boot" }),
-              /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground leading-relaxed max-w-[44ch]", children: "Logica di business transazionale, Spring Security, REST API e database relazionali PostgreSQL." })
+              /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed max-w-[44ch]", children: "Logica di business transazionale, Spring Security, REST API e database relazionali PostgreSQL." })
             ] }),
-            /* @__PURE__ */ jsxs("div", { className: "pt-4 border-t border-border flex items-center gap-2 font-mono text-[11px] text-muted-foreground", children: [
+            /* @__PURE__ */ jsxs("div", { className: "pt-4 border-t border-border flex items-center gap-2 font-mono text-xs text-muted-foreground", children: [
               /* @__PURE__ */ jsx(Database, { className: "w-3.5 h-3.5 text-muted-foreground", "aria-hidden": "true" }),
               /* @__PURE__ */ jsx("span", { children: "Java 21 LTS · PostgreSQL" })
             ] })
@@ -551,7 +567,7 @@ function BentoAbout() {
           children: [
             /* @__PURE__ */ jsxs("div", { children: [
               /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between mb-6", children: [
-                /* @__PURE__ */ jsx("span", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground", children: "DESKTOP & OSINT" }),
+                /* @__PURE__ */ jsx("span", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground", children: "DESKTOP & OSINT" }),
                 /* @__PURE__ */ jsx(
                   Monitor,
                   {
@@ -561,9 +577,9 @@ function BentoAbout() {
                 )
               ] }),
               /* @__PURE__ */ jsx("h3", { className: "text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3", children: "JavaFX & Tools Nativi" }),
-              /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground leading-relaxed max-w-[44ch]", children: "Applicativi desktop locali ad alte prestazioni per intelligence geospaziale e gestionali offline." })
+              /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed max-w-[44ch]", children: "Applicativi desktop locali ad alte prestazioni per intelligence geospaziale e gestionali offline." })
             ] }),
-            /* @__PURE__ */ jsxs("div", { className: "pt-4 border-t border-border flex items-center gap-2 font-mono text-[11px] text-muted-foreground", children: [
+            /* @__PURE__ */ jsxs("div", { className: "pt-4 border-t border-border flex items-center gap-2 font-mono text-xs text-muted-foreground", children: [
               /* @__PURE__ */ jsx(Shield, { className: "w-3.5 h-3.5 text-muted-foreground", "aria-hidden": "true" }),
               /* @__PURE__ */ jsx("span", { children: "Zero browser overhead" })
             ] })
@@ -578,7 +594,7 @@ function BentoAbout() {
           children: [
             /* @__PURE__ */ jsxs("div", { children: [
               /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between mb-6", children: [
-                /* @__PURE__ */ jsx("span", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground", children: "FRONTEND" }),
+                /* @__PURE__ */ jsx("span", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground", children: "FRONTEND" }),
                 /* @__PURE__ */ jsx(
                   Layers,
                   {
@@ -588,15 +604,15 @@ function BentoAbout() {
                 )
               ] }),
               /* @__PURE__ */ jsx("h3", { className: "text-2xl font-semibold tracking-[-0.02em] text-foreground mb-3", children: "Angular, React & TypeScript" }),
-              /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground leading-relaxed max-w-[44ch]", children: "Interfacce web tipizzate, veloci e accessibili, con attenzione a Core Web Vitals e leggibilità su ogni dispositivo." })
+              /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed max-w-[44ch]", children: "Interfacce web tipizzate, veloci e accessibili, con attenzione a Core Web Vitals e leggibilità su ogni dispositivo." })
             ] }),
-            /* @__PURE__ */ jsx("div", { className: "pt-4 border-t border-border font-mono text-[11px] text-muted-foreground", children: "TypeScript Strict · Tailwind CSS" })
+            /* @__PURE__ */ jsx("div", { className: "pt-4 border-t border-border font-mono text-xs text-muted-foreground", children: "TypeScript Strict · Tailwind CSS" })
           ]
         }
       ) })
     ] }),
-    /* @__PURE__ */ jsxs("div", { className: "px-6 sm:px-10 lg:px-14 py-6 flex flex-wrap items-center gap-2 bg-card/20", children: [
-      /* @__PURE__ */ jsx("span", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mr-3", children: "STACK" }),
+    /* @__PURE__ */ jsxs("div", { className: "px-6 sm:px-10 lg:px-14 py-6 flex flex-wrap items-center gap-2.5 bg-card/20", children: [
+      /* @__PURE__ */ jsx("span", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mr-2", children: "STACK" }),
       stackList.map((tech) => {
         const isActive = activeDomain === tech.domain;
         return /* @__PURE__ */ jsx(
@@ -607,7 +623,7 @@ function BentoAbout() {
             onFocus: () => setActiveDomain(tech.domain),
             onMouseLeave: () => setActiveDomain(null),
             onClick: () => setActiveDomain(isActive ? null : tech.domain),
-            className: `font-mono text-xs px-3 py-1.5 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "bg-surface-hover border-accent/60 text-foreground" : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-border-hover"}`,
+            className: `min-h-11 font-mono text-xs px-3.5 py-2 border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "bg-surface-hover border-accent/60 text-foreground" : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-border-hover"}`,
             children: tech.name
           },
           tech.name
@@ -648,14 +664,14 @@ function Faq() {
   const toggle = (idx) => {
     setOpenIndex(openIndex === idx ? null : idx);
   };
-  return /* @__PURE__ */ jsx("section", { id: "faq", className: "relative bg-background/35 border-b border-border scroll-mt-16", children: /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12", children: [
+  return /* @__PURE__ */ jsx("section", { id: "faq", className: "relative bg-background/35 border-b border-border scroll-mt-24", children: /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12", children: [
     /* @__PURE__ */ jsx("div", { className: "lg:col-span-4 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16", children: /* @__PURE__ */ jsxs("div", { className: "lg:sticky lg:top-24", children: [
-      /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2.5rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground", children: [
+      /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2.05rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground", children: [
         "Domande",
         /* @__PURE__ */ jsx("br", {}),
         "frequenti."
       ] }),
-      /* @__PURE__ */ jsx("p", { className: "mt-5 text-sm text-muted-foreground max-w-[38ch] leading-relaxed", children: "Risposte trasparenti su architettura software, modalità di collaborazione e tempi di consegna." })
+      /* @__PURE__ */ jsx("p", { className: "mt-5 text-base text-muted-foreground max-w-[38ch] leading-relaxed", children: "Risposte trasparenti su architettura software, modalità di collaborazione e tempi di consegna." })
     ] }) }),
     /* @__PURE__ */ jsx("div", { className: "lg:col-span-8 divide-y divide-border border-t lg:border-t-0 border-border", children: faqItems.map((item, idx) => {
       const isOpen = openIndex === idx;
@@ -669,21 +685,21 @@ function Faq() {
               {
                 type: "button",
                 onClick: () => toggle(idx),
-                className: "w-full min-h-11 flex items-center justify-between gap-6 p-6 sm:p-8 lg:px-12 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                className: "w-full min-h-11 flex items-center justify-between gap-4 sm:gap-6 p-6 sm:p-8 lg:px-12 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 "aria-expanded": isOpen,
                 "aria-controls": `faq-panel-${idx}`,
                 children: [
-                  /* @__PURE__ */ jsxs("div", { className: "flex items-start gap-4 sm:gap-6 min-w-0", children: [
+                  /* @__PURE__ */ jsxs("div", { className: "flex items-start gap-3.5 sm:gap-6 min-w-0", children: [
                     /* @__PURE__ */ jsx("span", { className: "font-mono text-xs text-accent pt-1 shrink-0", children: `0${idx + 1}` }),
                     /* @__PURE__ */ jsxs("div", { className: "min-w-0", children: [
-                      /* @__PURE__ */ jsx("span", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground block mb-1.5", children: item.tag }),
+                      /* @__PURE__ */ jsx("span", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground block mb-1.5", children: item.tag }),
                       /* @__PURE__ */ jsx("h3", { className: "font-semibold text-base sm:text-lg text-foreground tracking-tight leading-snug", children: item.question })
                     ] })
                   ] }),
                   /* @__PURE__ */ jsx(
                     "div",
                     {
-                      className: `shrink-0 w-9 h-9 flex items-center justify-center border transition-transform duration-200 ${isOpen ? "rotate-180 bg-surface-hover border-border-hover text-foreground" : "bg-background border-border text-muted-foreground"}`,
+                      className: `shrink-0 w-10 h-10 flex items-center justify-center border transition-transform duration-200 ${isOpen ? "rotate-180 bg-surface-hover border-border-hover text-foreground" : "bg-background border-border text-muted-foreground"}`,
                       "aria-hidden": "true",
                       children: /* @__PURE__ */ jsx(ChevronDown, { className: "w-4 h-4" })
                     }
@@ -699,7 +715,7 @@ function Faq() {
                 "aria-hidden": !isOpen,
                 "data-open": isOpen,
                 className: "faq-grid-panel",
-                children: /* @__PURE__ */ jsx("div", { className: "faq-grid-inner", children: /* @__PURE__ */ jsx("div", { className: "px-6 pb-6 sm:px-8 sm:pb-8 lg:px-12 pl-14 sm:pl-18 lg:pl-22", children: /* @__PURE__ */ jsx("p", { className: "text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[62ch]", children: item.answer }) }) })
+                children: /* @__PURE__ */ jsx("div", { className: "faq-grid-inner", children: /* @__PURE__ */ jsx("div", { className: "px-6 pb-6 sm:px-8 sm:pb-8 lg:px-12 sm:pl-18 lg:pl-22", children: /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed max-w-[62ch]", children: item.answer }) }) })
               }
             )
           ]
@@ -708,7 +724,7 @@ function Faq() {
     }) })
   ] }) });
 }
-const Interactive3DHeroCore = lazy(() => import("./Interactive3DHeroCore-ouidLJGO.js"));
+const Interactive3DHeroCore = lazy(() => import("./Interactive3DHeroCore-D1W36-DM.js"));
 const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -869,39 +885,39 @@ function Nav() {
       {
         className: `pointer-events-auto mx-auto w-full max-w-3xl border border-border-hover bg-background/85 backdrop-blur-md dynamic-island-capsule ${mobileMenuOpen ? "rounded-[26px]" : "rounded-full"}`,
         children: [
-          /* @__PURE__ */ jsxs("div", { className: "px-3 sm:px-3.5 h-13 sm:h-14 flex items-center justify-between gap-2", children: [
+          /* @__PURE__ */ jsxs("div", { className: "px-2.5 sm:px-3.5 min-h-14 py-1 flex items-center justify-between gap-2", children: [
             /* @__PURE__ */ jsxs(
               "a",
               {
                 href: "#top",
-                className: "flex items-center gap-2 font-mono text-xs sm:text-sm tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-2.5 py-1.5 shrink-0",
+                className: "flex items-center gap-2 min-h-11 font-mono text-xs sm:text-sm tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-2.5 shrink-0",
                 children: [
                   /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-full h-2 w-2 bg-success", "aria-hidden": "true" }),
                   /* @__PURE__ */ jsx("span", { className: "font-semibold", children: "Walter Fida" })
                 ]
               }
             ),
-            /* @__PURE__ */ jsx("nav", { "aria-label": "Navigazione principale", className: "hidden md:flex items-center gap-0.5", children: navLinks.map((link) => {
+            /* @__PURE__ */ jsx("nav", { "aria-label": "Navigazione principale", className: "hidden lg:flex items-center gap-0.5", children: navLinks.map((link) => {
               const isActive = activeSection === link.href;
               return /* @__PURE__ */ jsx(
                 "a",
                 {
                   href: link.href,
                   "aria-current": isActive ? "location" : void 0,
-                  className: `px-3 py-1.5 rounded-full text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "text-foreground bg-surface-hover" : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"}`,
+                  className: `inline-flex items-center min-h-11 px-3 rounded-full text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "text-foreground bg-surface-hover" : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"}`,
                   children: link.label
                 },
                 link.href
               );
             }) }),
             /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-1.5 shrink-0", children: [
-              /* @__PURE__ */ jsx(Button, { asChild: true, size: "sm", className: "rounded-full px-4 min-h-9", children: /* @__PURE__ */ jsx("a", { href: "#contact", children: "Contattami" }) }),
+              /* @__PURE__ */ jsx(Button, { asChild: true, size: "sm", className: "hidden sm:inline-flex rounded-full px-4 min-h-11", children: /* @__PURE__ */ jsx("a", { href: "#contact", children: "Contattami" }) }),
               /* @__PURE__ */ jsx(
                 "button",
                 {
                   type: "button",
                   onClick: () => setMobileMenuOpen((prev) => !prev),
-                  className: "md:hidden inline-flex items-center justify-center h-10 w-10 rounded-full text-muted-foreground hover:text-foreground bg-card border border-border hover:border-border-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  className: "lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-full text-muted-foreground hover:text-foreground bg-card border border-border hover:border-border-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   "aria-label": mobileMenuOpen ? "Chiudi menu" : "Apri menu",
                   "aria-expanded": mobileMenuOpen,
                   children: mobileMenuOpen ? /* @__PURE__ */ jsx(X, { className: "w-4 h-4" }) : /* @__PURE__ */ jsx(Menu, { className: "w-4 h-4" })
@@ -909,34 +925,37 @@ function Nav() {
               )
             ] })
           ] }),
-          /* @__PURE__ */ jsx("div", { "data-open": mobileMenuOpen, className: "md:hidden faq-grid-panel", children: /* @__PURE__ */ jsx("div", { className: "faq-grid-inner", children: /* @__PURE__ */ jsx(
+          /* @__PURE__ */ jsx("div", { "data-open": mobileMenuOpen, className: "lg:hidden faq-grid-panel", children: /* @__PURE__ */ jsx("div", { className: "faq-grid-inner", children: /* @__PURE__ */ jsxs(
             "nav",
             {
               "aria-label": "Navigazione mobile",
               className: "border-t border-border px-3 py-3 flex flex-col gap-1",
-              children: navLinks.map((link) => {
-                const isActive = activeSection === link.href;
-                return /* @__PURE__ */ jsxs(
-                  "a",
-                  {
-                    href: link.href,
-                    "aria-current": isActive ? "location" : void 0,
-                    onClick: () => setMobileMenuOpen(false),
-                    className: `min-h-11 flex items-center justify-between px-4 py-2.5 rounded-2xl text-sm font-medium transition-colors ${isActive ? "bg-surface-hover text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"}`,
-                    children: [
-                      /* @__PURE__ */ jsx("span", { children: link.label }),
-                      isActive && /* @__PURE__ */ jsx(
-                        "span",
-                        {
-                          className: "inline-flex h-1.5 w-1.5 rounded-full bg-accent",
-                          "aria-hidden": "true"
-                        }
-                      )
-                    ]
-                  },
-                  link.href
-                );
-              })
+              children: [
+                navLinks.map((link) => {
+                  const isActive = activeSection === link.href;
+                  return /* @__PURE__ */ jsxs(
+                    "a",
+                    {
+                      href: link.href,
+                      "aria-current": isActive ? "location" : void 0,
+                      onClick: () => setMobileMenuOpen(false),
+                      className: `min-h-11 flex items-center justify-between px-4 py-2.5 rounded-2xl text-base font-medium transition-colors ${isActive ? "bg-surface-hover text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-surface-hover/60"}`,
+                      children: [
+                        /* @__PURE__ */ jsx("span", { children: link.label }),
+                        isActive && /* @__PURE__ */ jsx(
+                          "span",
+                          {
+                            className: "inline-flex h-1.5 w-1.5 rounded-full bg-accent",
+                            "aria-hidden": "true"
+                          }
+                        )
+                      ]
+                    },
+                    link.href
+                  );
+                }),
+                /* @__PURE__ */ jsx("div", { className: "sm:hidden pt-2 mt-1 border-t border-border", children: /* @__PURE__ */ jsx(Button, { asChild: true, size: "lg", className: "w-full rounded-full min-h-11", children: /* @__PURE__ */ jsx("a", { href: "#contact", onClick: () => setMobileMenuOpen(false), children: "Contattami" }) }) })
+              ]
             }
           ) }) })
         ]
@@ -952,7 +971,7 @@ function HeroCoreFallback() {
       "aria-label": "Caricamento 3D Core",
       className: "w-full max-w-md mx-auto border border-border bg-card/80 p-4",
       children: [
-        /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between pb-3 mb-3 border-b border-border text-[10px] uppercase tracking-[0.2em] font-mono text-muted-foreground", children: [
+        /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between pb-3 mb-3 border-b border-border text-[0.6875rem] uppercase tracking-[0.18em] font-mono text-muted-foreground", children: [
           /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "3D Core" }),
           /* @__PURE__ */ jsx("span", { children: "Caricamento" })
         ] }),
@@ -963,7 +982,7 @@ function HeroCoreFallback() {
 }
 function HeroStaticFallback() {
   return /* @__PURE__ */ jsxs("div", { className: "w-full border border-border bg-card/90 font-mono text-xs", children: [
-    /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[10px] uppercase tracking-[0.2em] text-muted-foreground", children: [
+    /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground", children: [
       /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-2 text-foreground", children: [
         /* @__PURE__ */ jsx(Terminal, { className: "w-3.5 h-3.5 text-accent", "aria-hidden": "true" }),
         "stack.config"
@@ -974,20 +993,20 @@ function HeroStaticFallback() {
       ] })
     ] }),
     /* @__PURE__ */ jsxs("div", { className: "divide-y divide-border", children: [
-      /* @__PURE__ */ jsxs("div", { className: "px-4 py-3 flex items-center justify-between gap-4", children: [
-        /* @__PURE__ */ jsx("span", { className: "text-[10px] uppercase tracking-[0.18em] text-muted-foreground", children: "BACKEND" }),
+      /* @__PURE__ */ jsxs("div", { className: "px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1", children: [
+        /* @__PURE__ */ jsx("span", { className: "text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground", children: "BACKEND" }),
         /* @__PURE__ */ jsx("span", { className: "text-foreground text-right", children: "Java 21 · Spring Boot 3" })
       ] }),
-      /* @__PURE__ */ jsxs("div", { className: "px-4 py-3 flex items-center justify-between gap-4", children: [
-        /* @__PURE__ */ jsx("span", { className: "text-[10px] uppercase tracking-[0.18em] text-muted-foreground", children: "FRONTEND" }),
+      /* @__PURE__ */ jsxs("div", { className: "px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1", children: [
+        /* @__PURE__ */ jsx("span", { className: "text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground", children: "FRONTEND" }),
         /* @__PURE__ */ jsx("span", { className: "text-foreground text-right", children: "Angular · React · TypeScript" })
       ] }),
-      /* @__PURE__ */ jsxs("div", { className: "px-4 py-3 flex items-center justify-between gap-4", children: [
-        /* @__PURE__ */ jsx("span", { className: "text-[10px] uppercase tracking-[0.18em] text-muted-foreground", children: "DESKTOP" }),
+      /* @__PURE__ */ jsxs("div", { className: "px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1", children: [
+        /* @__PURE__ */ jsx("span", { className: "text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground", children: "DESKTOP" }),
         /* @__PURE__ */ jsx("span", { className: "text-foreground text-right", children: "JavaFX Native · OSINT" })
       ] }),
-      /* @__PURE__ */ jsxs("div", { className: "px-4 py-3 flex items-center justify-between gap-4", children: [
-        /* @__PURE__ */ jsx("span", { className: "text-[10px] uppercase tracking-[0.18em] text-muted-foreground", children: "DATABASE" }),
+      /* @__PURE__ */ jsxs("div", { className: "px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1", children: [
+        /* @__PURE__ */ jsx("span", { className: "text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground", children: "DATABASE" }),
         /* @__PURE__ */ jsx("span", { className: "text-foreground text-right", children: "PostgreSQL · SQL" })
       ] })
     ] })
@@ -1017,7 +1036,7 @@ function Hero() {
       id: "top",
       className: "relative pt-20 sm:pt-24 border-b border-border bg-transparent overflow-hidden",
       children: [
-        /* @__PURE__ */ jsxs("div", { className: "border-t border-b border-border bg-background/40 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground", children: [
+        /* @__PURE__ */ jsxs("div", { className: "border-t border-b border-border bg-background/40 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground", children: [
           /* @__PURE__ */ jsxs("div", { className: "px-4 sm:px-8 py-3 flex items-center gap-2", children: [
             /* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 text-success shrink-0", "aria-hidden": "true" }),
             /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "DISPONIBILE PER PROGETTI" })
@@ -1027,13 +1046,13 @@ function Hero() {
         ] }),
         /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100svh-8.5rem)]", children: [
           /* @__PURE__ */ jsxs("div", { className: "lg:col-span-7 lg:border-r border-border flex flex-col justify-between p-6 sm:p-10 lg:p-14 xl:p-16 relative bg-background/25", children: [
-            /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground", children: [
+            /* @__PURE__ */ jsxs("div", { className: "flex items-center justify-between gap-4 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground", children: [
               /* @__PURE__ */ jsx("span", { children: "WALTER FIDA" }),
               /* @__PURE__ */ jsx("span", { className: "hidden sm:inline", children: "SOFTWARE ENGINEER" })
             ] }),
-            /* @__PURE__ */ jsxs("div", { className: "mt-14 sm:mt-20 lg:mt-auto", children: [
-              /* @__PURE__ */ jsx("p", { className: "font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4", children: "SOFTWARE & FULL-STACK DEVELOPER" }),
-              /* @__PURE__ */ jsxs("h1", { className: "text-[clamp(3.1rem,7.2vw,6.75rem)] font-semibold uppercase tracking-[-0.05em] leading-[0.92] text-foreground", children: [
+            /* @__PURE__ */ jsxs("div", { className: "mt-12 sm:mt-20 lg:mt-auto", children: [
+              /* @__PURE__ */ jsx("p", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-accent mb-4", children: "SOFTWARE & FULL-STACK DEVELOPER" }),
+              /* @__PURE__ */ jsxs("h1", { className: "text-[clamp(2.15rem,7.6vw,6.75rem)] font-semibold uppercase tracking-[-0.045em] leading-[0.94] text-foreground", children: [
                 "Codice",
                 /* @__PURE__ */ jsx("br", {}),
                 "essenziale."
@@ -1041,7 +1060,7 @@ function Hero() {
               /* @__PURE__ */ jsxs("div", { className: "mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-12 gap-6 items-end", children: [
                 /* @__PURE__ */ jsxs("div", { className: "sm:col-span-7", children: [
                   /* @__PURE__ */ jsx("p", { className: "text-base sm:text-lg font-medium tracking-tight text-foreground mb-2", children: "Software che funziona." }),
-                  /* @__PURE__ */ jsxs("p", { className: "text-sm text-muted-foreground max-w-[46ch] leading-relaxed", children: [
+                  /* @__PURE__ */ jsxs("p", { className: "text-base text-muted-foreground max-w-[46ch] leading-relaxed", children: [
                     "Sviluppo web app ad alte prestazioni, backend robusti in",
                     " ",
                     /* @__PURE__ */ jsx("span", { className: "text-foreground font-medium", children: "Java & Spring Boot" }),
@@ -1074,7 +1093,7 @@ function Hero() {
                 "div",
                 {
                   "aria-hidden": "true",
-                  className: "hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[10px] uppercase tracking-[0.18em] text-foreground self-start mb-4 animate-float-gentle",
+                  className: "hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-foreground self-start mb-4 animate-float-gentle",
                   children: [
                     /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-accent" }),
                     "JAVA 21 // SPRING BOOT 3"
@@ -1086,7 +1105,7 @@ function Hero() {
                 "div",
                 {
                   "aria-hidden": "true",
-                  className: "hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground self-end mt-4 animate-float-delayed",
+                  className: "hidden sm:inline-flex items-center gap-2 px-2.5 py-1 bg-background border border-border-hover font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground self-end mt-4 animate-float-delayed",
                   children: [
                     /* @__PURE__ */ jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-foreground/60" }),
                     /* @__PURE__ */ jsx("span", { className: "text-foreground", children: "JAVAFX NATIVE" }),
@@ -1095,22 +1114,22 @@ function Hero() {
                 }
               )
             ] }),
-            /* @__PURE__ */ jsxs("div", { className: "border-t border-border bg-background/95 grid grid-cols-2 divide-x divide-y divide-border font-mono", children: [
-              /* @__PURE__ */ jsxs("div", { className: "p-4 sm:p-5", children: [
+            /* @__PURE__ */ jsxs("div", { className: "border-t border-border bg-background/95 grid grid-cols-2 font-mono", children: [
+              /* @__PURE__ */ jsxs("div", { className: "p-4 sm:p-5 border-r border-b border-border", children: [
                 /* @__PURE__ */ jsx("p", { className: "text-base sm:text-lg font-semibold text-foreground", children: "04" }),
-                /* @__PURE__ */ jsx("p", { className: "mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground", children: "PROGETTI REALI" })
+                /* @__PURE__ */ jsx("p", { className: "mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground", children: "PROGETTI REALI" })
               ] }),
-              /* @__PURE__ */ jsxs("div", { className: "p-4 sm:p-5", children: [
+              /* @__PURE__ */ jsxs("div", { className: "p-4 sm:p-5 border-b border-border", children: [
                 /* @__PURE__ */ jsx("p", { className: "text-base sm:text-lg font-semibold text-foreground", children: "JAVA 21 + TS" }),
-                /* @__PURE__ */ jsx("p", { className: "mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground", children: "FULL-STACK & NATIVE" })
+                /* @__PURE__ */ jsx("p", { className: "mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground", children: "FULL-STACK & NATIVE" })
               ] }),
-              /* @__PURE__ */ jsxs("div", { className: "p-4 sm:p-5", children: [
+              /* @__PURE__ */ jsxs("div", { className: "p-4 sm:p-5 border-r border-border", children: [
                 /* @__PURE__ */ jsx("p", { className: "text-base sm:text-lg font-semibold text-foreground", children: "CLEAN ARCH" }),
-                /* @__PURE__ */ jsx("p", { className: "mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground", children: "MODULARE & TIPIZZATO" })
+                /* @__PURE__ */ jsx("p", { className: "mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground", children: "MODULARE & TIPIZZATO" })
               ] }),
               /* @__PURE__ */ jsxs("div", { className: "p-4 sm:p-5", children: [
                 /* @__PURE__ */ jsx("p", { className: "text-base sm:text-lg font-semibold text-foreground", children: "REMOTE IT" }),
-                /* @__PURE__ */ jsx("p", { className: "mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground", children: "CALABRIA & REMOTO" })
+                /* @__PURE__ */ jsx("p", { className: "mt-1 text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground", children: "CALABRIA & REMOTO" })
               ] })
             ] })
           ] })
@@ -1123,7 +1142,7 @@ function ProjectStatusBadge({ done, status }) {
   return /* @__PURE__ */ jsxs(
     "span",
     {
-      className: `inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] font-mono px-2.5 py-1 border shrink-0 ${done ? "border-success/35 bg-success/10 text-success" : "border-info/35 bg-info/10 text-info"}`,
+      className: `inline-flex items-center gap-1.5 text-[0.6875rem] uppercase tracking-[0.12em] font-mono px-2.5 py-1 border shrink-0 ${done ? "border-success/35 bg-success/10 text-success" : "border-info/35 bg-info/10 text-info"}`,
       children: [
         done ? /* @__PURE__ */ jsx(CheckCircle2, { className: "h-3 w-3", "aria-hidden": "true" }) : /* @__PURE__ */ jsx(Loader2, { className: "h-3 w-3 animate-spin", "aria-hidden": "true" }),
         status
@@ -1158,24 +1177,24 @@ function Projects() {
     "section",
     {
       id: "projects",
-      className: "relative bg-background/25 border-b border-border scroll-mt-16",
+      className: "relative bg-background/25 border-b border-border scroll-mt-24",
       children: [
         /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 border-b border-border", children: [
-          /* @__PURE__ */ jsx("div", { className: "lg:col-span-8 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16", children: /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2.5rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground", children: [
+          /* @__PURE__ */ jsx("div", { className: "lg:col-span-8 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16", children: /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2.05rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground", children: [
             "Cosa ho",
             /* @__PURE__ */ jsx("br", {}),
             "costruito."
           ] }) }),
           /* @__PURE__ */ jsxs("div", { className: "lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border", children: [
-            /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground max-w-[42ch] leading-relaxed", children: "Una selezione di progetti reali sviluppati con attenzione a architettura, prestazioni e usabilità." }),
+            /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground max-w-[42ch] leading-relaxed", children: "Una selezione di progetti reali sviluppati con attenzione a architettura, prestazioni e usabilità." }),
             /* @__PURE__ */ jsxs("div", { children: [
-              /* @__PURE__ */ jsx("p", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2.5", children: "TIPOLOGIA" }),
+              /* @__PURE__ */ jsx("p", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mb-2.5", children: "TIPOLOGIA" }),
               /* @__PURE__ */ jsx(
                 "div",
                 {
                   role: "tablist",
                   "aria-label": "Filtra progetti per tipologia",
-                  className: "grid grid-cols-3 border border-border divide-x divide-border bg-background/80 font-mono text-[11px] uppercase tracking-[0.14em]",
+                  className: "grid grid-cols-3 border border-border divide-x divide-border bg-background/80 font-mono text-[0.6875rem] sm:text-xs uppercase tracking-[0.05em] sm:tracking-[0.12em]",
                   children: filterOptions.map((opt) => {
                     const isActive = filter === opt.id;
                     return /* @__PURE__ */ jsxs(
@@ -1185,7 +1204,7 @@ function Projects() {
                         role: "tab",
                         "aria-selected": isActive,
                         onClick: () => setFilter(opt.id),
-                        className: `min-h-11 px-2 py-2 transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground hover:bg-card"}`,
+                        className: `min-h-11 px-1.5 sm:px-2 py-2 transition-colors cursor-pointer inline-flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground hover:bg-card"}`,
                         children: [
                           /* @__PURE__ */ jsx("span", { children: opt.label }),
                           /* @__PURE__ */ jsx("span", { className: isActive ? "text-accent" : "text-neutral-500", children: opt.count })
@@ -1212,7 +1231,7 @@ function Projects() {
                     type: "button",
                     onClick: () => openProject(leadProject),
                     "aria-label": `Apri galleria di ${leadProject.name}`,
-                    className: "w-full h-full min-h-[260px] sm:min-h-[380px] lg:min-h-[500px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    className: "w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[500px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     children: /* @__PURE__ */ jsx(
                       "img",
                       {
@@ -1227,19 +1246,19 @@ function Projects() {
                 ) }),
                 /* @__PURE__ */ jsxs("div", { className: "lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 border-t lg:border-t-0 border-border", children: [
                   /* @__PURE__ */ jsxs("div", { children: [
-                    /* @__PURE__ */ jsxs("div", { className: "flex items-start justify-between gap-4 mb-8", children: [
+                    /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-start justify-between gap-3 mb-8", children: [
                       /* @__PURE__ */ jsx("span", { className: "font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors", children: getIndexLabel(leadProject) }),
                       /* @__PURE__ */ jsx(ProjectStatusBadge, { done: leadProject.done, status: leadProject.status })
                     ] }),
-                    /* @__PURE__ */ jsx("p", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2.5", children: leadProject.type }),
-                    /* @__PURE__ */ jsx("h3", { className: "text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.02] text-foreground mb-5", children: leadProject.name }),
-                    /* @__PURE__ */ jsx("p", { className: "text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-[46ch] mb-7", children: leadProject.longDescription || leadProject.description }),
+                    /* @__PURE__ */ jsx("p", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground mb-2.5", children: leadProject.type }),
+                    /* @__PURE__ */ jsx("h3", { className: "text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.04] text-foreground mb-5", children: leadProject.name }),
+                    /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed max-w-[46ch] mb-7", children: leadProject.longDescription || leadProject.description }),
                     /* @__PURE__ */ jsxs("div", { className: "pt-6 border-t border-border", children: [
-                      /* @__PURE__ */ jsx("p", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3.5", children: "ARCHITETTURA & STACK" }),
+                      /* @__PURE__ */ jsx("p", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground mb-3.5", children: "ARCHITETTURA & STACK" }),
                       /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2", children: leadProject.stack.map((tech) => /* @__PURE__ */ jsx(
                         "span",
                         {
-                          className: "font-mono text-[11px] px-2.5 py-1 bg-background/85 border border-border text-muted-foreground",
+                          className: "font-mono text-xs px-2.5 py-1 bg-background/85 border border-border text-muted-foreground",
                           children: tech
                         },
                         tech
@@ -1298,19 +1317,19 @@ function Projects() {
                       className: `lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 ${isImageFirst ? "lg:order-2 border-t lg:border-t-0 lg:border-l border-border" : "lg:order-1 border-b lg:border-b-0 lg:border-r border-border"}`,
                       children: [
                         /* @__PURE__ */ jsxs("div", { children: [
-                          /* @__PURE__ */ jsxs("div", { className: "flex items-start justify-between gap-4 mb-8", children: [
-                            /* @__PURE__ */ jsxs("div", { className: "flex items-baseline gap-4", children: [
+                          /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-start justify-between gap-3 mb-7", children: [
+                            /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-baseline gap-x-3.5 gap-y-1", children: [
                               /* @__PURE__ */ jsx("span", { className: "font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors", children: getIndexLabel(project) }),
-                              /* @__PURE__ */ jsx("span", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground", children: project.type })
+                              /* @__PURE__ */ jsx("span", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted-foreground", children: project.type })
                             ] }),
                             /* @__PURE__ */ jsx(ProjectStatusBadge, { done: project.done, status: project.status })
                           ] }),
                           /* @__PURE__ */ jsx("h3", { className: "text-2xl sm:text-3xl lg:text-[2.15rem] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground mb-4", children: project.name }),
-                          /* @__PURE__ */ jsx("p", { className: "text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-[50ch] mb-7", children: project.description }),
+                          /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed max-w-[50ch] mb-7", children: project.description }),
                           /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2", children: project.stack.map((tech) => /* @__PURE__ */ jsx(
                             "span",
                             {
-                              className: "font-mono text-[11px] px-2.5 py-1 bg-background/85 border border-border text-muted-foreground",
+                              className: "font-mono text-xs px-2.5 py-1 bg-background/85 border border-border text-muted-foreground",
                               children: tech
                             },
                             tech
@@ -1433,7 +1452,7 @@ function Projects() {
                   },
                   s
                 )) }),
-                selected?.github && /* @__PURE__ */ jsx(Button, { asChild: true, size: "sm", className: "min-h-10", children: /* @__PURE__ */ jsxs("a", { href: selected.github, target: "_blank", rel: "noopener noreferrer", children: [
+                selected?.github && /* @__PURE__ */ jsx(Button, { asChild: true, size: "sm", className: "min-h-11", children: /* @__PURE__ */ jsxs("a", { href: selected.github, target: "_blank", rel: "noopener noreferrer", children: [
                   /* @__PURE__ */ jsx(Github, { className: "h-4 w-4", "aria-hidden": "true" }),
                   " Vedi Codice GitHub"
                 ] }) })
@@ -1450,15 +1469,15 @@ function Services() {
     "section",
     {
       id: "services",
-      className: "relative bg-background/35 border-b border-border scroll-mt-16",
+      className: "relative bg-background/35 border-b border-border scroll-mt-24",
       children: /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12", children: [
         /* @__PURE__ */ jsx("div", { className: "lg:col-span-4 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16", children: /* @__PURE__ */ jsxs("div", { className: "lg:sticky lg:top-24", children: [
-          /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2.5rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground", children: [
+          /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2.05rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground", children: [
             "Soluzioni",
             /* @__PURE__ */ jsx("br", {}),
             "che durano."
           ] }),
-          /* @__PURE__ */ jsx("p", { className: "mt-5 text-sm text-muted-foreground max-w-[38ch] leading-relaxed", children: "Dalla digitalizzazione di attività locali fino ad architetture scalabili: software stabile, veloce e senza dipendenze fragili." }),
+          /* @__PURE__ */ jsx("p", { className: "mt-5 text-base text-muted-foreground max-w-[38ch] leading-relaxed", children: "Dalla digitalizzazione di attività locali fino ad architetture scalabili: software stabile, veloce e senza dipendenze fragili." }),
           /* @__PURE__ */ jsx("div", { className: "mt-8", children: /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "lg", className: "group min-h-11", children: /* @__PURE__ */ jsxs("a", { href: "#contact", children: [
             "Richiedi una valutazione",
             " ",
@@ -1490,11 +1509,11 @@ function Services() {
               ] }),
               /* @__PURE__ */ jsxs("div", { className: "min-w-0 flex-1", children: [
                 /* @__PURE__ */ jsx("h3", { className: "font-semibold text-lg sm:text-xl text-foreground tracking-[-0.02em] mb-2", children: s.title }),
-                /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground leading-relaxed max-w-[58ch] mb-4", children: s.desc }),
+                /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground leading-relaxed max-w-[58ch] mb-4", children: s.desc }),
                 /* @__PURE__ */ jsx("div", { className: "flex flex-wrap gap-2", children: s.highlights.map((h) => /* @__PURE__ */ jsx(
                   "span",
                   {
-                    className: "font-mono text-[11px] px-2.5 py-1 bg-background border border-border text-muted-foreground group-hover:border-border-hover transition-colors",
+                    className: "font-mono text-xs px-2.5 py-1 bg-background border border-border text-muted-foreground group-hover:border-border-hover transition-colors",
                     children: h
                   },
                   h
@@ -1554,15 +1573,15 @@ function Contact() {
       href: "https://github.com/Walterinho07"
     }
   ];
-  return /* @__PURE__ */ jsx("section", { id: "contact", className: "relative bg-background/35 border-b border-border scroll-mt-16", children: /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12", children: [
+  return /* @__PURE__ */ jsx("section", { id: "contact", className: "relative bg-background/35 border-b border-border scroll-mt-24", children: /* @__PURE__ */ jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12", children: [
     /* @__PURE__ */ jsxs("div", { className: "lg:col-span-6 lg:border-r border-border flex flex-col justify-between", children: [
       /* @__PURE__ */ jsxs("div", { className: "p-6 sm:p-10 lg:p-14 xl:p-16", children: [
-        /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2.75rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground", children: [
+        /* @__PURE__ */ jsxs("h2", { className: "text-[clamp(2.05rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground", children: [
           "Hai un progetto?",
           /* @__PURE__ */ jsx("br", {}),
           "Parliamone."
         ] }),
-        /* @__PURE__ */ jsx("p", { className: "mt-5 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[46ch]", children: "Che si tratti di un gestionale desktop, di un sistema di prenotazione o di una nuova web app, scrivimi per una prima valutazione senza impegno." })
+        /* @__PURE__ */ jsx("p", { className: "mt-5 text-base text-muted-foreground leading-relaxed max-w-[46ch]", children: "Che si tratti di un gestionale desktop, di un sistema di prenotazione o di una nuova web app, scrivimi per una prima valutazione senza impegno." })
       ] }),
       /* @__PURE__ */ jsx("div", { className: "border-t border-border divide-y divide-border", children: channels.map((c) => /* @__PURE__ */ jsxs(
         SpotlightSurface,
@@ -1575,12 +1594,12 @@ function Contact() {
                 href: c.href,
                 target: "_blank",
                 rel: "noopener noreferrer",
-                className: "flex items-center gap-4 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                className: "flex items-center gap-4 min-w-0 min-h-11 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 children: [
                   /* @__PURE__ */ jsx("div", { className: "w-10 h-10 bg-card border border-border group-hover:border-border-hover text-foreground flex items-center justify-center shrink-0", children: /* @__PURE__ */ jsx(c.icon, { className: "h-4 w-4", "aria-hidden": "true" }) }),
                   /* @__PURE__ */ jsxs("div", { className: "min-w-0", children: [
-                    /* @__PURE__ */ jsx("p", { className: "text-[10px] uppercase tracking-[0.18em] font-mono text-muted-foreground", children: c.label }),
-                    /* @__PURE__ */ jsx("p", { className: "font-medium text-sm sm:text-base truncate text-foreground", children: c.value })
+                    /* @__PURE__ */ jsx("p", { className: "text-[0.6875rem] uppercase tracking-[0.16em] font-mono text-muted-foreground", children: c.label }),
+                    /* @__PURE__ */ jsx("p", { className: "font-medium text-base truncate text-foreground", children: c.value })
                   ] })
                 ]
               }
@@ -1608,16 +1627,16 @@ function Contact() {
       )) })
     ] }),
     /* @__PURE__ */ jsx("div", { className: "lg:col-span-6 p-6 sm:p-10 lg:p-14 xl:p-16 bg-card/30 border-t lg:border-t-0 border-border flex flex-col justify-center", children: /* @__PURE__ */ jsxs("form", { onSubmit, className: "max-w-xl w-full", children: [
-      /* @__PURE__ */ jsx("p", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2", children: "MESSAGGIO DIRETTO" }),
+      /* @__PURE__ */ jsx("p", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground mb-2", children: "MESSAGGIO DIRETTO" }),
       /* @__PURE__ */ jsx("h3", { className: "text-2xl font-semibold text-foreground tracking-[-0.02em] mb-2", children: "Raccontami la tua idea." }),
-      /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground mb-8", children: "Compila i campi obbligatori (*). Rispondo di solito entro 24 ore." }),
+      /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground mb-8", children: "Compila i campi obbligatori (*). Rispondo di solito entro 24 ore." }),
       /* @__PURE__ */ jsxs("div", { className: "space-y-5", children: [
         /* @__PURE__ */ jsxs("div", { children: [
           /* @__PURE__ */ jsx(
             "label",
             {
               htmlFor: "contact-name",
-              className: "font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground block mb-2",
+              className: "font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground block mb-2",
               children: "Nome o Azienda *"
             }
           ),
@@ -1637,7 +1656,7 @@ function Contact() {
             "label",
             {
               htmlFor: "contact-email",
-              className: "font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground block mb-2",
+              className: "font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground block mb-2",
               children: "Indirizzo Email *"
             }
           ),
@@ -1659,7 +1678,7 @@ function Contact() {
             "label",
             {
               htmlFor: "contact-message",
-              className: "font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground block mb-2",
+              className: "font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground block mb-2",
               children: "Dettagli del Progetto *"
             }
           ),
@@ -1704,7 +1723,7 @@ function Footer() {
           "a",
           {
             href: "#top",
-            className: "inline-flex items-center gap-2 font-mono text-sm font-semibold text-foreground",
+            className: "inline-flex items-center gap-2 min-h-11 font-mono text-sm font-semibold text-foreground",
             children: [
               /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-full h-2 w-2 bg-success", "aria-hidden": "true" }),
               "Walter Fida ",
@@ -1712,15 +1731,15 @@ function Footer() {
             ]
           }
         ),
-        /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground max-w-sm leading-relaxed", children: "Sviluppo web app full-stack, backend Spring Boot e applicativi desktop JavaFX con architettura pulita." })
+        /* @__PURE__ */ jsx("p", { className: "text-base text-muted-foreground max-w-sm leading-relaxed", children: "Sviluppo web app full-stack, backend Spring Boot e applicativi desktop JavaFX con architettura pulita." })
       ] }),
       /* @__PURE__ */ jsxs("div", { className: "md:col-span-4 p-6 sm:p-10 lg:p-12", children: [
-        /* @__PURE__ */ jsx("p", { className: "font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-4", children: "INDICE" }),
-        /* @__PURE__ */ jsx("nav", { "aria-label": "Navigazione footer", className: "grid grid-cols-2 gap-y-2.5 gap-x-4", children: navLinks.map((link) => /* @__PURE__ */ jsx(
+        /* @__PURE__ */ jsx("p", { className: "font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-muted-foreground mb-3", children: "INDICE" }),
+        /* @__PURE__ */ jsx("nav", { "aria-label": "Navigazione footer", className: "grid grid-cols-2 gap-x-4", children: navLinks.map((link) => /* @__PURE__ */ jsx(
           "a",
           {
             href: link.href,
-            className: "text-sm text-muted-foreground hover:text-foreground transition-colors",
+            className: "inline-flex items-center min-h-11 text-base text-muted-foreground hover:text-foreground transition-colors",
             children: link.label
           },
           link.href
@@ -1728,11 +1747,11 @@ function Footer() {
       ] }),
       /* @__PURE__ */ jsxs("div", { className: "md:col-span-3 p-6 sm:p-10 lg:p-12 flex flex-col items-start md:items-end justify-between gap-4", children: [
         /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 flex-wrap", children: [
-          /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsxs("a", { href: "https://github.com/Walterinho07", target: "_blank", rel: "noopener noreferrer", children: [
+          /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono min-h-11", children: /* @__PURE__ */ jsxs("a", { href: "https://github.com/Walterinho07", target: "_blank", rel: "noopener noreferrer", children: [
             /* @__PURE__ */ jsx(Github, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
             " GitHub"
           ] }) }),
-          /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsxs(
+          /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono min-h-11", children: /* @__PURE__ */ jsxs(
             "a",
             {
               href: "https://www.linkedin.com/in/walter-fida-a7749b1bb/",
@@ -1745,10 +1764,10 @@ function Footer() {
             }
           ) })
         ] }),
-        /* @__PURE__ */ jsx(Button, { asChild: true, variant: "ghost", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsx("a", { href: "#top", children: "Torna in cima ↑" }) })
+        /* @__PURE__ */ jsx(Button, { asChild: true, variant: "ghost", size: "sm", className: "font-mono min-h-11", children: /* @__PURE__ */ jsx("a", { href: "#top", children: "Torna in cima ↑" }) })
       ] })
     ] }),
-    /* @__PURE__ */ jsxs("div", { className: "px-6 sm:px-10 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-muted-foreground", children: [
+    /* @__PURE__ */ jsxs("div", { className: "px-6 sm:px-10 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs font-mono text-muted-foreground", children: [
       /* @__PURE__ */ jsxs("span", { children: [
         "© ",
         (/* @__PURE__ */ new Date()).getFullYear(),

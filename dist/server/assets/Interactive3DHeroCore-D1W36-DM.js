@@ -263,7 +263,7 @@ function Interactive3DHeroCore({ embedded = false }) {
     {
       className: embedded ? "relative w-full h-full flex flex-col justify-between bg-background overflow-hidden" : "relative w-full max-w-lg mx-auto border border-border bg-card overflow-hidden",
       children: [
-        /* @__PURE__ */ jsxs("div", { className: "relative z-10 flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[11px] font-mono select-none", children: [
+        /* @__PURE__ */ jsxs("div", { className: "relative z-10 flex items-center justify-between gap-2 px-4 py-2 border-b border-border text-xs font-mono select-none", children: [
           /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
             /* @__PURE__ */ jsx("span", { className: "inline-flex rounded-full h-2 w-2 bg-accent", "aria-hidden": "true" }),
             /* @__PURE__ */ jsx("span", { className: "text-foreground uppercase tracking-[0.16em]", children: "3D Core" })
@@ -275,7 +275,7 @@ function Interactive3DHeroCore({ embedded = false }) {
               onClick: resetRotation,
               title: "Ripristina rotazione",
               "aria-label": "Ripristina rotazione",
-              className: "p-1.5 rounded-full border border-transparent hover:border-border hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              className: "inline-flex items-center justify-center min-h-11 min-w-11 rounded-full border border-transparent hover:border-border hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               children: /* @__PURE__ */ jsx(RefreshCw, { className: "w-3.5 h-3.5" })
             }
           )
@@ -295,7 +295,7 @@ function Interactive3DHeroCore({ embedded = false }) {
             )
           }
         ),
-        /* @__PURE__ */ jsxs("div", { className: "relative z-10 p-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono bg-card/70", children: [
+        /* @__PURE__ */ jsxs("div", { className: "relative z-10 p-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono bg-card/70", children: [
           /* @__PURE__ */ jsxs(
             "div",
             {
@@ -309,9 +309,9 @@ function Interactive3DHeroCore({ embedded = false }) {
                     type: "button",
                     "aria-pressed": shape === "knot",
                     onClick: () => setShape("knot"),
-                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "knot" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    className: `min-h-11 px-3 py-1.5 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "knot" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
                     children: [
-                      /* @__PURE__ */ jsx(Rotate3d, { className: "w-3 h-3" }),
+                      /* @__PURE__ */ jsx(Rotate3d, { className: "w-3.5 h-3.5" }),
                       /* @__PURE__ */ jsx("span", { children: "Knot" })
                     ]
                   }
@@ -322,9 +322,9 @@ function Interactive3DHeroCore({ embedded = false }) {
                     type: "button",
                     "aria-pressed": shape === "sphere",
                     onClick: () => setShape("sphere"),
-                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "sphere" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    className: `min-h-11 px-3 py-1.5 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "sphere" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
                     children: [
-                      /* @__PURE__ */ jsx(Sparkles, { className: "w-3 h-3" }),
+                      /* @__PURE__ */ jsx(Sparkles, { className: "w-3.5 h-3.5" }),
                       /* @__PURE__ */ jsx("span", { children: "Sfera" })
                     ]
                   }
@@ -335,9 +335,9 @@ function Interactive3DHeroCore({ embedded = false }) {
                     type: "button",
                     "aria-pressed": shape === "torus",
                     onClick: () => setShape("torus"),
-                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "torus" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    className: `min-h-11 px-3 py-1.5 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shape === "torus" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
                     children: [
-                      /* @__PURE__ */ jsx(Box, { className: "w-3 h-3" }),
+                      /* @__PURE__ */ jsx(Box, { className: "w-3.5 h-3.5" }),
                       /* @__PURE__ */ jsx("span", { children: "Torus" })
                     ]
                   }
@@ -358,7 +358,7 @@ function Interactive3DHeroCore({ embedded = false }) {
                     type: "button",
                     "aria-pressed": mode === "metal",
                     onClick: () => setMode("metal"),
-                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "metal" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    className: `min-h-11 px-3 py-1.5 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "metal" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
                     children: "Titanio"
                   }
                 ),
@@ -368,7 +368,7 @@ function Interactive3DHeroCore({ embedded = false }) {
                     type: "button",
                     "aria-pressed": mode === "brass",
                     onClick: () => setMode("brass"),
-                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "brass" ? "bg-accent/20 text-accent font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    className: `min-h-11 px-3 py-1.5 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "brass" ? "bg-accent/20 text-accent font-medium" : "text-muted-foreground hover:text-foreground"}`,
                     children: "Ottone"
                   }
                 ),
@@ -378,9 +378,9 @@ function Interactive3DHeroCore({ embedded = false }) {
                     type: "button",
                     "aria-pressed": mode === "wireframe",
                     onClick: () => setMode("wireframe"),
-                    className: `px-2.5 py-1 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "wireframe" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
+                    className: `min-h-11 px-3 py-1.5 rounded-full transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === "wireframe" ? "bg-surface-hover text-foreground font-medium" : "text-muted-foreground hover:text-foreground"}`,
                     children: [
-                      /* @__PURE__ */ jsx(Eye, { className: "w-3 h-3" }),
+                      /* @__PURE__ */ jsx(Eye, { className: "w-3.5 h-3.5" }),
                       /* @__PURE__ */ jsx("span", { children: "Mesh" })
                     ]
                   }
