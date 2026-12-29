@@ -14,7 +14,6 @@ import {
   Briefcase,
   CheckCircle2,
   Loader2,
-  ExternalLink,
   ChevronRight,
   Copy,
   Check,
@@ -228,7 +227,7 @@ function Nav() {
         Vai al contenuto principale
       </a>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="w-full px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
         <a
           href="#top"
           className="flex items-center gap-2.5 font-mono text-sm tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-1 py-1"
@@ -598,7 +597,7 @@ function Projects() {
       <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-border">
         <div className="lg:col-span-8 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
           <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
-            01 // SELECTED WORKS [2024–2026]
+            01 // PROGETTI
           </p>
           <h2 className="text-[clamp(2.5rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
             Cosa ho
@@ -615,7 +614,7 @@ function Projects() {
 
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2.5">
-              FILTRO TIPOLOGIA
+              TIPOLOGIA
             </p>
             <div
               role="tablist"
@@ -656,13 +655,13 @@ function Projects() {
             as="article"
             className="grid grid-cols-1 lg:grid-cols-12 border-b border-border group"
           >
-            {/* Left 8 Cols: Edge-to-Edge Framed Preview */}
+            {/* Left 8 Cols: Clean Edge-to-Edge Preview (Zero overlapping text) */}
             <div className="lg:col-span-8 lg:border-r border-border bg-background relative overflow-hidden">
               {leadProject.images && leadProject.images.length > 0 && (
                 <button
                   type="button"
                   onClick={() => openProject(leadProject)}
-                  aria-label={`Apri galleria screenshot di ${leadProject.name}`}
+                  aria-label={`Apri galleria di ${leadProject.name}`}
                   className="w-full h-full min-h-[280px] sm:min-h-[400px] lg:min-h-[540px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <img
@@ -672,25 +671,6 @@ function Projects() {
                     loading="lazy"
                     decoding="async"
                   />
-
-                  {/* Top-Left Blueprint Overlay Tag */}
-                  <div className="absolute top-4 left-4 px-3 py-1.5 bg-background/90 border border-border-hover font-mono text-[10px] uppercase tracking-[0.2em] text-foreground">
-                    [{getIndexLabel(leadProject)}] FLAGSHIP // {leadProject.type}
-                  </div>
-
-                  {/* Bottom Interactive Inspect Bar */}
-                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 bg-gradient-to-t from-background/95 via-background/60 to-transparent flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-foreground inline-flex items-center gap-2">
-                      Apri galleria screenshot{" "}
-                      <ExternalLink
-                        className="w-3.5 h-3.5 text-accent transition-transform duration-200 group-hover/img:translate-x-0.5 group-hover/img:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground hidden sm:inline">
-                      {leadProject.images.length} SCREENSHOT
-                    </span>
-                  </div>
                 </button>
               )}
             </div>
@@ -829,13 +809,13 @@ function Projects() {
                   </div>
                 </div>
 
-                {/* Col 3 (5 cols): Full-Bleed Clickable Visual Strip */}
+                {/* Col 3 (5 cols): Clean Edge-to-Edge Visual Strip (Zero overlays) */}
                 <div className="lg:col-span-5 bg-background relative overflow-hidden border-t lg:border-t-0 border-border">
                   {project.images && project.images.length > 0 && (
                     <button
                       type="button"
                       onClick={() => openProject(project)}
-                      aria-label={`Apri galleria screenshot di ${project.name}`}
+                      aria-label={`Apri galleria di ${project.name}`}
                       className="w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[280px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <img
@@ -845,12 +825,6 @@ function Projects() {
                         loading="lazy"
                         decoding="async"
                       />
-                      <div className="absolute inset-0 bg-background/60 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-end justify-between p-4">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground bg-card px-3 py-1.5 border border-border-hover inline-flex items-center gap-1.5">
-                          Esplora screenshot{" "}
-                          <ExternalLink className="w-3 h-3 text-accent" aria-hidden="true" />
-                        </span>
-                      </div>
                     </button>
                   )}
                 </div>
@@ -957,80 +931,85 @@ function Projects() {
 }
 
 /* =========================================================================
-   4. SERVICES & CAPABILITIES (04 / SERVIZI — Editorial Hairline Index)
+   4. SERVICES & CAPABILITIES (04 / SERVIZI — Full-Bleed Blueprint Split)
    ========================================================================= */
 function Services() {
   return (
-    <section
-      id="services"
-      className="relative px-4 sm:px-6 py-20 sm:py-24 border-t border-border scroll-mt-24"
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Sticky Left Overview */}
-          <div className="lg:col-span-4 lg:sticky lg:top-24">
-            <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
-              04 / Servizi &amp; Competenze
+    <section id="services" className="relative bg-background border-b border-border scroll-mt-16">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Left Sticky Column (4 cols) */}
+        <div className="lg:col-span-4 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
+          <div className="lg:sticky lg:top-24">
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
+              04 // SERVIZI
             </p>
-            <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
-              Soluzioni progettate per durare.
+            <h2 className="text-[clamp(2.5rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
+              Soluzioni
+              <br />
+              che durano.
             </h2>
-            <p className="mt-4 text-muted-foreground max-w-[65ch] text-sm sm:text-base leading-relaxed">
+            <p className="mt-5 text-sm text-muted-foreground max-w-[38ch] leading-relaxed">
               Dalla digitalizzazione di attività locali fino ad architetture scalabili: software
               stabile, veloce e senza dipendenze fragili.
             </p>
-            <div className="mt-6">
-              <Button asChild variant="outline" size="sm" className="min-h-10">
+            <div className="mt-8">
+              <Button asChild variant="outline" size="lg" className="group min-h-11">
                 <a href="#contact">
-                  Richiedi una valutazione <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  Richiedi una valutazione{" "}
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </a>
               </Button>
             </div>
           </div>
+        </div>
 
-          {/* Right Hairline Specification List */}
-          <div className="lg:col-span-8 border-t border-border divide-y divide-border">
-            {services.map((s, idx) => (
-              <Reveal key={s.title} delayMs={idx * 45}>
-                <SpotlightSurface
-                  as="article"
-                  className="group relative py-6 sm:py-7 px-4 -mx-4 rounded-lg transition-colors hover:bg-card flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6"
-                >
-                  {/* Hover Cyan Accent Rail */}
-                  <span
-                    aria-hidden="true"
-                    className="hidden sm:block absolute left-0 top-5 bottom-5 w-0.5 rounded-full bg-accent origin-center scale-y-0 transition-transform duration-200 group-hover:scale-y-100"
-                  />
+        {/* Right Full-Bleed Hairline Rows (8 cols) */}
+        <div className="lg:col-span-8 divide-y divide-border border-t lg:border-t-0 border-border">
+          {services.map((s, idx) => (
+            <Reveal key={s.title} delayMs={idx * 40}>
+              <SpotlightSurface
+                as="article"
+                className="group relative p-6 sm:p-8 lg:px-12 lg:py-9 transition-colors hover:bg-card/50 flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-8"
+              >
+                {/* Hover Cyan Accent Rail */}
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:block absolute left-0 top-0 bottom-0 w-0.5 bg-accent origin-top scale-y-0 transition-transform duration-200 group-hover:scale-y-100"
+                />
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-mono text-xs text-accent w-6">{`0${idx + 1}`}</span>
-                    <div className="w-10 h-10 rounded-md bg-card border border-border group-hover:border-accent/50 group-hover:text-accent text-foreground flex items-center justify-center transition-colors">
-                      <s.icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
+                <div className="flex items-center gap-4 shrink-0">
+                  <span className="font-mono text-2xl font-semibold tracking-tighter text-neutral-700 group-hover:text-accent transition-colors w-8">
+                    {`0${idx + 1}`}
+                  </span>
+                  <div className="w-10 h-10 bg-card border border-border group-hover:border-accent/50 group-hover:text-accent text-foreground flex items-center justify-center transition-colors">
+                    <s.icon className="h-4 w-4" aria-hidden="true" />
                   </div>
+                </div>
 
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-semibold text-base sm:text-lg text-foreground tracking-tight mb-1.5">
-                      {s.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed max-w-[65ch] mb-3.5">
-                      {s.desc}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {s.highlights.map((h) => (
-                        <span
-                          key={h}
-                          className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground group-hover:border-border-hover transition-colors"
-                        >
-                          {h}
-                        </span>
-                      ))}
-                    </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-semibold text-lg sm:text-xl text-foreground tracking-[-0.02em] mb-2">
+                    {s.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed max-w-[58ch] mb-4">
+                    {s.desc}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {s.highlights.map((h) => (
+                      <span
+                        key={h}
+                        className="font-mono text-[11px] px-2.5 py-1 bg-background border border-border text-muted-foreground group-hover:border-border-hover transition-colors"
+                      >
+                        {h}
+                      </span>
+                    ))}
                   </div>
-                </SpotlightSurface>
-              </Reveal>
-            ))}
-          </div>
+                </div>
+              </SpotlightSurface>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -1038,7 +1017,7 @@ function Services() {
 }
 
 /* =========================================================================
-   5. CONTACT SECTION (06 / CONTATTI)
+   5. CONTACT SECTION (06 / CONTATTI — Full-Bleed Architectural Split)
    ========================================================================= */
 function Contact() {
   const [sending, setSending] = useState(false);
@@ -1092,156 +1071,163 @@ function Contact() {
   ];
 
   return (
-    <section
-      id="contact"
-      className="relative px-4 sm:px-6 py-20 sm:py-24 border-t border-border scroll-mt-24"
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column: Direct Channels */}
-          <div className="lg:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
-              06 / Contatti
+    <section id="contact" className="relative bg-background border-b border-border scroll-mt-16">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Left Column (6 cols): Monumental Heading + Full-Bleed Direct Channel Ledger */}
+        <div className="lg:col-span-6 lg:border-r border-border flex flex-col justify-between">
+          <div className="p-6 sm:p-10 lg:p-14 xl:p-16">
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
+              06 // CONTATTI
             </p>
-            <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
-              Hai un progetto? Parliamone.
+            <h2 className="text-[clamp(2.75rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
+              Hai un progetto?
+              <br />
+              Parliamone.
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch]">
+            <p className="mt-5 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[46ch]">
               Che si tratti di un gestionale desktop, di un sistema di prenotazione o di una nuova
               web app, scrivimi per una prima valutazione senza impegno.
             </p>
-
-            <div className="mt-8 space-y-3 max-w-md">
-              {channels.map((c, idx) => (
-                <Reveal key={c.label} delayMs={idx * 45}>
-                  <SpotlightSurface className="group flex items-center justify-between gap-3 rounded-lg bg-card border border-border p-3.5 transition-all duration-200 hover:border-border-hover hover:bg-surface-hover hover:-translate-y-0.5">
-                    <a
-                      href={c.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
-                    >
-                      <div className="w-10 h-10 rounded-md bg-background border border-border text-foreground flex items-center justify-center shrink-0">
-                        <c.icon className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-mono text-muted-foreground">{c.label}</p>
-                        <p className="font-medium text-sm truncate text-foreground">{c.value}</p>
-                      </div>
-                    </a>
-
-                    {c.copyValue ? (
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard(c.copyValue!, c.label)}
-                        title={`Copia ${c.label}`}
-                        aria-label={`Copia ${c.label}`}
-                        className="inline-flex items-center justify-center h-11 w-11 rounded-md border border-transparent hover:border-border hover:bg-background text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shrink-0"
-                      >
-                        {copiedChannel === c.label ? (
-                          <Check className="w-4 h-4 text-success" />
-                        ) : (
-                          <Copy className="w-4 h-4" />
-                        )}
-                      </button>
-                    ) : (
-                      <ArrowRight
-                        className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-transform duration-200 group-hover:translate-x-0.5 shrink-0 mr-2"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </SpotlightSurface>
-                </Reveal>
-              ))}
-            </div>
           </div>
 
-          {/* Right Column: Contact Form */}
-          <Reveal className="lg:col-span-6" delayMs={80}>
-            <SpotlightSurface className="rounded-lg bg-card border border-border p-6 sm:p-8">
-              <form onSubmit={onSubmit}>
-                <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-1 tracking-tight">
-                  Invia un messaggio diretto
-                </h3>
-                <p className="text-sm text-muted-foreground mb-6">
-                  Compila i campi obbligatori (*). Rispondo di solito entro 24 ore.
-                </p>
-
-                <div className="space-y-4">
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
-                    >
-                      Nome o Azienda *
-                    </label>
-                    <Input
-                      id="contact-name"
-                      required
-                      name="name"
-                      autoComplete="name"
-                      placeholder="Mario Rossi"
-                    />
+          <div className="border-t border-border divide-y divide-border">
+            {channels.map((c) => (
+              <SpotlightSurface
+                key={c.label}
+                className="group flex items-center justify-between gap-4 px-6 sm:px-10 lg:px-14 py-4 transition-colors hover:bg-card/60"
+              >
+                <a
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="w-10 h-10 bg-card border border-border group-hover:border-border-hover text-foreground flex items-center justify-center shrink-0">
+                    <c.icon className="h-4 w-4" aria-hidden="true" />
                   </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
-                    >
-                      Indirizzo Email *
-                    </label>
-                    <Input
-                      id="contact-email"
-                      required
-                      type="email"
-                      name="email"
-                      autoComplete="email"
-                      spellCheck={false}
-                      placeholder="mario@azienda.it"
-                    />
+                  <div className="min-w-0">
+                    <p className="text-[10px] uppercase tracking-[0.18em] font-mono text-muted-foreground">
+                      {c.label}
+                    </p>
+                    <p className="font-medium text-sm sm:text-base truncate text-foreground">
+                      {c.value}
+                    </p>
                   </div>
+                </a>
 
-                  <div>
-                    <label
-                      htmlFor="contact-message"
-                      className="font-mono text-xs uppercase tracking-wider text-muted-foreground block mb-2"
-                    >
-                      Dettagli del Progetto *
-                    </label>
-                    <Textarea
-                      id="contact-message"
-                      required
-                      name="message"
-                      rows={4}
-                      placeholder="Descrivi brevemente l'idea, le tempistiche o gli obiettivi del software..."
-                      className="resize-none"
-                    />
-                  </div>
+                {c.copyValue ? (
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(c.copyValue!, c.label)}
+                    title={`Copia ${c.label}`}
+                    aria-label={`Copia ${c.label}`}
+                    className="inline-flex items-center justify-center h-11 w-11 border border-transparent hover:border-border hover:bg-background text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shrink-0"
+                  >
+                    {copiedChannel === c.label ? (
+                      <Check className="w-4 h-4 text-success" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </button>
+                ) : (
+                  <ArrowRight
+                    className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-transform duration-200 group-hover:translate-x-1 shrink-0 mr-2"
+                    aria-hidden="true"
+                  />
+                )}
+              </SpotlightSurface>
+            ))}
+          </div>
+        </div>
 
-                  <div className="pt-2">
-                    <Button
-                      type="submit"
-                      disabled={sending}
-                      aria-busy={sending}
-                      size="lg"
-                      className="w-full min-h-11"
-                    >
-                      {sending ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" /> Invio in corso...
-                        </>
-                      ) : (
-                        <>
-                          Invia messaggio <ArrowRight className="h-4 w-4" />
-                        </>
-                      )}
-                    </Button>
-                  </div>
-                </div>
-              </form>
-            </SpotlightSurface>
-          </Reveal>
+        {/* Right Column (6 cols): Direct Embedded Form */}
+        <div className="lg:col-span-6 p-6 sm:p-10 lg:p-14 xl:p-16 bg-card/30 border-t lg:border-t-0 border-border flex flex-col justify-center">
+          <form onSubmit={onSubmit} className="max-w-xl w-full">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2">
+              MESSAGGIO DIRETTO
+            </p>
+            <h3 className="text-2xl font-semibold text-foreground tracking-[-0.02em] mb-2">
+              Raccontami la tua idea.
+            </h3>
+            <p className="text-sm text-muted-foreground mb-8">
+              Compila i campi obbligatori (*). Rispondo di solito entro 24 ore.
+            </p>
+
+            <div className="space-y-5">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground block mb-2"
+                >
+                  Nome o Azienda *
+                </label>
+                <Input
+                  id="contact-name"
+                  required
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Mario Rossi"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground block mb-2"
+                >
+                  Indirizzo Email *
+                </label>
+                <Input
+                  id="contact-email"
+                  required
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  spellCheck={false}
+                  placeholder="mario@azienda.it"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground block mb-2"
+                >
+                  Dettagli del Progetto *
+                </label>
+                <Textarea
+                  id="contact-message"
+                  required
+                  name="message"
+                  rows={5}
+                  placeholder="Descrivi brevemente l'idea, le tempistiche o gli obiettivi del software..."
+                  className="resize-none"
+                />
+              </div>
+
+              <div className="pt-2">
+                <Button
+                  type="submit"
+                  disabled={sending}
+                  aria-busy={sending}
+                  size="lg"
+                  className="group w-full min-h-11 justify-between"
+                >
+                  {sending ? (
+                    <>
+                      <span>Invio in corso...</span>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    </>
+                  ) : (
+                    <>
+                      <span>Invia messaggio</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -1249,76 +1235,72 @@ function Contact() {
 }
 
 /* =========================================================================
-   6. FOOTER (Architectural 3-Column Sign-Off)
+   6. FOOTER (Full-Bleed Architectural Sign-Off)
    ========================================================================= */
 function Footer() {
   return (
-    <footer className="relative px-4 sm:px-6 pt-14 pb-10 border-t border-border bg-background">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-border">
-          {/* Identity */}
-          <div className="md:col-span-5 space-y-3">
-            <a
-              href="#top"
-              className="inline-flex items-center gap-2 font-mono text-sm font-semibold text-foreground"
-            >
-              <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
-              Walter Fida <span className="text-muted-foreground font-normal">&lt;dev/&gt;</span>
-            </a>
-            <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-              Sviluppo web app full-stack, backend Spring Boot e applicativi desktop JavaFX con
-              architettura pulita.
-            </p>
-          </div>
+    <footer className="relative bg-background">
+      <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-border border-b border-border">
+        {/* Identity */}
+        <div className="md:col-span-5 p-6 sm:p-10 lg:p-12 space-y-3">
+          <a
+            href="#top"
+            className="inline-flex items-center gap-2 font-mono text-sm font-semibold text-foreground"
+          >
+            <span className="inline-flex rounded-full h-2 w-2 bg-success" aria-hidden="true" />
+            Walter Fida <span className="text-muted-foreground font-normal">&lt;dev/&gt;</span>
+          </a>
+          <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
+            Sviluppo web app full-stack, backend Spring Boot e applicativi desktop JavaFX con
+            architettura pulita.
+          </p>
+        </div>
 
-          {/* Navigation */}
-          <div className="md:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-3">
-              Indice
-            </p>
-            <nav aria-label="Navigazione footer" className="grid grid-cols-2 gap-y-2 gap-x-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-          </div>
+        {/* Navigation */}
+        <div className="md:col-span-4 p-6 sm:p-10 lg:p-12">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-4">
+            INDICE
+          </p>
+          <nav aria-label="Navigazione footer" className="grid grid-cols-2 gap-y-2.5 gap-x-4">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
 
-          {/* Direct Links & Top */}
-          <div className="md:col-span-3 flex flex-col items-start md:items-end justify-between gap-4">
-            <div className="flex items-center gap-2 flex-wrap">
-              <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
-                <a href="https://github.com/Walterinho07" target="_blank" rel="noopener noreferrer">
-                  <Github className="w-3.5 h-3.5" aria-hidden="true" /> GitHub
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
-                <a
-                  href="https://www.linkedin.com/in/walter-fida-a7749b1bb/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Linkedin className="w-3.5 h-3.5 text-accent" aria-hidden="true" /> LinkedIn
-                </a>
-              </Button>
-            </div>
-            <Button asChild variant="ghost" size="sm" className="font-mono min-h-10">
-              <a href="#top">Torna in cima ↑</a>
+        {/* Direct Links & Top */}
+        <div className="md:col-span-3 p-6 sm:p-10 lg:p-12 flex flex-col items-start md:items-end justify-between gap-4">
+          <div className="flex items-center gap-2 flex-wrap">
+            <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
+              <a href="https://github.com/Walterinho07" target="_blank" rel="noopener noreferrer">
+                <Github className="w-3.5 h-3.5" aria-hidden="true" /> GitHub
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
+              <a
+                href="https://www.linkedin.com/in/walter-fida-a7749b1bb/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Linkedin className="w-3.5 h-3.5 text-accent" aria-hidden="true" /> LinkedIn
+              </a>
             </Button>
           </div>
+          <Button asChild variant="ghost" size="sm" className="font-mono min-h-10">
+            <a href="#top">Torna in cima ↑</a>
+          </Button>
         </div>
+      </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-muted-foreground">
-          <span>
-            © {new Date().getFullYear()} Walter Fida · Software &amp; Full-Stack Developer
-          </span>
-          <span>CALABRIA, IT · 38.9°N · REMOTE</span>
-        </div>
+      <div className="px-6 sm:px-10 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-muted-foreground">
+        <span>© {new Date().getFullYear()} Walter Fida · Software &amp; Full-Stack Developer</span>
+        <span>CALABRIA, IT · 38.9°N · REMOTE</span>
       </div>
     </footer>
   );

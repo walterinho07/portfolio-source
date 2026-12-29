@@ -8,7 +8,6 @@ export function Interactive3DHeroCore() {
 
   const [mode, setMode] = useState<"metal" | "wireframe" | "emerald">("metal");
   const [shape, setShape] = useState<"torus" | "sphere" | "knot">("knot");
-  const [isInteracting, setIsInteracting] = useState(false);
   const [webglError, setWebglError] = useState(false);
 
   // References for live manipulation without triggering full react re-render
@@ -162,7 +161,6 @@ export function Interactive3DHeroCore() {
     // 4. Pointer Drag & Interaction Handlers
     const onPointerDown = (e: MouseEvent | TouchEvent) => {
       stateRef.current.isDragging = true;
-      setIsInteracting(true);
       const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
       const clientY = "touches" in e ? e.touches[0].clientY : e.clientY;
       stateRef.current.prevMousePos = { x: clientX, y: clientY };
@@ -184,7 +182,6 @@ export function Interactive3DHeroCore() {
 
     const onPointerUp = () => {
       stateRef.current.isDragging = false;
-      setTimeout(() => setIsInteracting(false), 800);
     };
 
     const mountEl = mount;
@@ -334,42 +331,29 @@ export function Interactive3DHeroCore() {
   };
 
   return (
-    <div className="relative w-full max-w-lg mx-auto rounded-lg bg-card border border-border p-4 sm:p-5 overflow-hidden">
-      {/* Top Telemetry Header */}
-      <div className="relative z-10 flex items-center justify-between gap-2 pb-3 mb-2 border-b border-border text-xs font-mono select-none">
+    <div className="relative w-full max-w-lg mx-auto border border-border bg-card overflow-hidden">
+      {/* Minimal Header */}
+      <div className="relative z-10 flex items-center justify-between gap-2 px-4 py-3 border-b border-border text-[11px] font-mono select-none">
         <div className="flex items-center gap-2">
           <span className="inline-flex rounded-full h-2 w-2 bg-accent" aria-hidden="true" />
-          <span className="text-foreground font-medium">WebGL 3D Core</span>
-          <span className="text-muted-foreground">·</span>
-          <span className="text-muted-foreground hidden sm:inline">Three.js</span>
+          <span className="text-foreground uppercase tracking-[0.16em]">3D Core</span>
         </div>
 
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span
-            className={`px-2 py-0.5 rounded-md border transition-colors ${
-              isInteracting
-                ? "bg-accent/15 text-accent border-accent/40"
-                : "bg-background border-border text-muted-foreground"
-            }`}
-          >
-            {isInteracting ? "Interazione attiva" : "Trascina per ruotare"}
-          </span>
-          <button
-            type="button"
-            onClick={resetRotation}
-            title="Ripristina rotazione"
-            aria-label="Ripristina rotazione"
-            className="p-1.5 rounded-md border border-transparent hover:border-border hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={resetRotation}
+          title="Ripristina rotazione"
+          aria-label="Ripristina rotazione"
+          className="p-1.5 rounded-sm border border-transparent hover:border-border hover:bg-surface-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <RefreshCw className="w-3.5 h-3.5" />
+        </button>
       </div>
 
-      {/* WebGL Canvas Interactive Viewport */}
+      {/* WebGL Canvas Viewport (Zero text overlays) */}
       <div
         ref={mountRef}
-        className="relative w-full aspect-square max-h-[340px] sm:max-h-[380px] cursor-grab active:cursor-grabbing select-none touch-none flex items-center justify-center overflow-hidden bg-background/60 rounded-md border border-border"
+        className="relative w-full aspect-square max-h-[340px] sm:max-h-[380px] cursor-grab active:cursor-grabbing select-none touch-none flex items-center justify-center overflow-hidden bg-background"
       >
         {webglError ? (
           <div className="p-6 text-center font-mono text-xs text-muted-foreground">
@@ -378,29 +362,25 @@ export function Interactive3DHeroCore() {
         ) : (
           <canvas
             ref={canvasRef}
-            aria-label="Modello 3D interattivo del core tecnologico. Trascina per ruotare."
+            aria-label="Modello 3D interattivo. Trascina per ruotare."
             className="w-full h-full block"
           />
         )}
-
-        <div className="absolute bottom-2 left-3 pointer-events-none text-[11px] font-mono text-muted-foreground">
-          Interactive WebGL · Desktop Only
-        </div>
       </div>
 
       {/* Interactive Controls Bar */}
-      <div className="relative z-10 pt-3 mt-2 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+      <div className="relative z-10 p-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono bg-card">
         {/* Geometry Selector */}
         <div
           role="group"
           aria-label="Seleziona geometria 3D"
-          className="flex items-center gap-1 bg-background p-1 rounded-md border border-border"
+          className="flex items-center gap-1 bg-background p-1 border border-border"
         >
           <button
             type="button"
             aria-pressed={shape === "knot"}
             onClick={() => setShape("knot")}
-            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               shape === "knot"
                 ? "bg-surface-hover text-foreground font-medium border border-border-hover"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
@@ -413,7 +393,7 @@ export function Interactive3DHeroCore() {
             type="button"
             aria-pressed={shape === "sphere"}
             onClick={() => setShape("sphere")}
-            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               shape === "sphere"
                 ? "bg-surface-hover text-foreground font-medium border border-border-hover"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
@@ -426,7 +406,7 @@ export function Interactive3DHeroCore() {
             type="button"
             aria-pressed={shape === "torus"}
             onClick={() => setShape("torus")}
-            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               shape === "torus"
                 ? "bg-surface-hover text-foreground font-medium border border-border-hover"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
@@ -441,13 +421,13 @@ export function Interactive3DHeroCore() {
         <div
           role="group"
           aria-label="Seleziona materiale 3D"
-          className="flex items-center gap-1 bg-background p-1 rounded-md border border-border"
+          className="flex items-center gap-1 bg-background p-1 border border-border"
         >
           <button
             type="button"
             aria-pressed={mode === "metal"}
             onClick={() => setMode("metal")}
-            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               mode === "metal"
                 ? "bg-surface-hover text-foreground font-medium border border-border-hover"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
@@ -459,7 +439,7 @@ export function Interactive3DHeroCore() {
             type="button"
             aria-pressed={mode === "emerald"}
             onClick={() => setMode("emerald")}
-            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               mode === "emerald"
                 ? "bg-success/15 text-success font-medium border border-success/30"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
@@ -471,7 +451,7 @@ export function Interactive3DHeroCore() {
             type="button"
             aria-pressed={mode === "wireframe"}
             onClick={() => setMode("wireframe")}
-            className={`px-2.5 py-1 rounded-sm transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={`px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               mode === "wireframe"
                 ? "bg-accent/15 text-accent font-medium border border-accent/30"
                 : "text-muted-foreground hover:text-foreground border border-transparent"
