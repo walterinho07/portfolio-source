@@ -63,7 +63,7 @@ export default function Faq() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">05 / FAQ</p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+            <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
               Domande frequenti.
             </h2>
           </div>
@@ -91,8 +91,9 @@ export default function Faq() {
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+                  className="w-full min-h-11 flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
                   aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${idx}`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div
@@ -128,7 +129,11 @@ export default function Faq() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-border">
+                  <div
+                    id={`faq-panel-${idx}`}
+                    role="region"
+                    className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-border"
+                  >
                     <p className="pt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch]">
                       {item.answer}
                     </p>

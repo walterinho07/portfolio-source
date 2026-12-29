@@ -9,7 +9,7 @@ import { cva } from "class-variance-authority";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-const appCss = "/assets/styles-BKidCCVS.css";
+const appCss = "/assets/styles-Bym4XIaM.css";
 const Toaster = ({ ...props }) => {
   return /* @__PURE__ */ jsx(
     Toaster$1,
@@ -17,10 +17,10 @@ const Toaster = ({ ...props }) => {
       className: "toaster group",
       toastOptions: {
         classNames: {
-          toast: "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg",
+          toast: "group toast group-[.toaster]:bg-surface-hover group-[.toaster]:text-foreground group-[.toaster]:border-border-hover group-[.toaster]:shadow-lg",
           description: "group-[.toast]:text-muted-foreground",
           actionButton: "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
-          cancelButton: "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground"
+          cancelButton: "group-[.toast]:bg-secondary group-[.toast]:text-muted-foreground"
         }
       },
       ...props
@@ -171,7 +171,7 @@ const Input = React.forwardRef(
       {
         type,
         className: cn(
-          "flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+          "flex min-h-11 w-full rounded-md border border-border bg-background px-3 py-2 text-base text-foreground transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-neutral-500 focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
           className
         ),
         ref,
@@ -187,7 +187,7 @@ const Textarea = React.forwardRef(
       "textarea",
       {
         className: cn(
-          "flex min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+          "flex min-h-[88px] w-full rounded-md border border-border bg-background px-3 py-2 text-base text-foreground transition-colors placeholder:text-neutral-500 focus-visible:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
           className
         ),
         ref,
@@ -218,13 +218,13 @@ const DialogContent = React.forwardRef(({ className, children, ...props }, ref) 
     {
       ref,
       className: cn(
-        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg max-h-[92vh] overflow-y-auto custom-scrollbar translate-x-[-50%] translate-y-[-50%] gap-4 border border-border bg-card p-6 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 rounded-lg",
+        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg max-h-[92vh] overflow-y-auto custom-scrollbar translate-x-[-50%] translate-y-[-50%] gap-4 border border-border-hover bg-card p-6 shadow-md duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 rounded-lg",
         className
       ),
       ...props,
       children: [
         children,
-        /* @__PURE__ */ jsxs(DialogPrimitive.Close, { className: "absolute right-4 top-4 z-50 flex items-center justify-center w-9 h-9 rounded-md bg-secondary hover:bg-surface-hover border border-border hover:border-border-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", children: [
+        /* @__PURE__ */ jsxs(DialogPrimitive.Close, { className: "absolute right-4 top-4 z-50 flex items-center justify-center h-11 w-11 sm:h-9 sm:w-9 rounded-md bg-secondary hover:bg-surface-hover border border-border hover:border-border-hover text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", children: [
           /* @__PURE__ */ jsx(X, { className: "h-4 w-4" }),
           /* @__PURE__ */ jsx("span", { className: "sr-only", children: "Chiudi" })
         ] })
@@ -482,7 +482,7 @@ function ArchitectureExplodedView() {
             /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 md:mb-8", children: [
               /* @__PURE__ */ jsxs("div", { children: [
                 /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-accent mb-1.5", children: "02 / Architettura Exploded View" }),
-                /* @__PURE__ */ jsx("h2", { className: "text-2xl sm:text-4xl font-semibold tracking-tight text-foreground", children: "Come si scompone il sistema." }),
+                /* @__PURE__ */ jsx("h2", { className: "text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground", children: "Come si scompone il sistema." }),
                 /* @__PURE__ */ jsx("p", { className: "mt-1.5 text-muted-foreground max-w-[65ch] text-sm leading-relaxed", children: current.subtitle })
               ] }),
               /* @__PURE__ */ jsxs("div", { className: "flex flex-col items-start md:items-end gap-2.5 shrink-0", children: [
@@ -502,7 +502,7 @@ function ArchitectureExplodedView() {
                           role: "tab",
                           "aria-selected": isActive,
                           onClick: () => setActiveProject(key),
-                          className: `px-3.5 py-2 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "bg-surface-hover text-foreground border border-border-hover font-medium" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
+                          className: `min-h-11 md:min-h-9 px-3.5 py-2 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isActive ? "bg-surface-hover text-foreground border border-border-hover font-medium" : "text-muted-foreground hover:text-foreground border border-transparent"}`,
                           children: item.label
                         },
                         key
@@ -597,7 +597,7 @@ function BentoAbout() {
         /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12", children: [
           /* @__PURE__ */ jsxs("div", { children: [
             /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-accent mb-2", children: "03 / About & Stack" }),
-            /* @__PURE__ */ jsx("h2", { className: "text-3xl sm:text-4xl font-semibold tracking-tight text-foreground", children: "Ingegneria essenziale, risultati concreti." })
+            /* @__PURE__ */ jsx("h2", { className: "text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground", children: "Ingegneria essenziale, risultati concreti." })
           ] }),
           /* @__PURE__ */ jsx("p", { className: "text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed", children: "Nessun sovraccarico. Progetto codice solido, manutenibile e orientato alla risoluzione di problemi reali." })
         ] }),
@@ -746,7 +746,7 @@ function Faq() {
         /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12", children: [
           /* @__PURE__ */ jsxs("div", { children: [
             /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-accent mb-2", children: "05 / FAQ" }),
-            /* @__PURE__ */ jsx("h2", { className: "text-3xl sm:text-4xl font-semibold tracking-tight text-foreground", children: "Domande frequenti." })
+            /* @__PURE__ */ jsx("h2", { className: "text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground", children: "Domande frequenti." })
           ] }),
           /* @__PURE__ */ jsx("p", { className: "text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed", children: "Risposte trasparenti su architettura software, modalità di collaborazione e tempi di consegna." })
         ] }),
@@ -763,8 +763,9 @@ function Faq() {
                   {
                     type: "button",
                     onClick: () => toggle(idx),
-                    className: "w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg",
+                    className: "w-full min-h-11 flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg",
                     "aria-expanded": isOpen,
+                    "aria-controls": `faq-panel-${idx}`,
                     children: [
                       /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-3.5 min-w-0", children: [
                         /* @__PURE__ */ jsx(
@@ -790,7 +791,15 @@ function Faq() {
                     ]
                   }
                 ),
-                isOpen && /* @__PURE__ */ jsx("div", { className: "px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-border", children: /* @__PURE__ */ jsx("p", { className: "pt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch]", children: item.answer }) })
+                isOpen && /* @__PURE__ */ jsx(
+                  "div",
+                  {
+                    id: `faq-panel-${idx}`,
+                    role: "region",
+                    className: "px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-border",
+                    children: /* @__PURE__ */ jsx("p", { className: "pt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch]", children: item.answer })
+                  }
+                )
               ]
             },
             item.question
@@ -1178,6 +1187,7 @@ function ProjectCard({
         {
           type: "button",
           onClick: () => onOpen(project),
+          "aria-label": `Apri galleria screenshot di ${project.name}`,
           className: "w-full text-left cursor-pointer mb-5 rounded-md overflow-hidden border border-border bg-background relative group/img aspect-video block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           children: [
             /* @__PURE__ */ jsx(
@@ -1186,12 +1196,13 @@ function ProjectCard({
                 src: project.images[0],
                 alt: `Anteprima ${project.name}`,
                 className: "w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-[1.02]",
-                loading: "lazy"
+                loading: "lazy",
+                decoding: "async"
               }
             ),
             /* @__PURE__ */ jsx("div", { className: "absolute inset-0 bg-background/70 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-end p-3", children: /* @__PURE__ */ jsxs("span", { className: "text-xs font-mono text-foreground inline-flex items-center gap-1.5 bg-card px-3 py-1.5 rounded-md border border-border-hover", children: [
               "Esplora screenshot ",
-              /* @__PURE__ */ jsx(ExternalLink, { className: "w-3.5 h-3.5" })
+              /* @__PURE__ */ jsx(ExternalLink, { className: "w-3.5 h-3.5", "aria-hidden": "true" })
             ] }) })
           ]
         }
@@ -1206,12 +1217,12 @@ function ProjectCard({
       )) })
     ] }),
     /* @__PURE__ */ jsxs("div", { className: "pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3", children: [
-      /* @__PURE__ */ jsxs(Button, { variant: "outline", size: "sm", onClick: () => onOpen(project), children: [
+      /* @__PURE__ */ jsxs(Button, { variant: "outline", size: "sm", onClick: () => onOpen(project), className: "min-h-10", children: [
         "Dettagli progetto ",
-        /* @__PURE__ */ jsx(ChevronRight, { className: "h-3.5 w-3.5" })
+        /* @__PURE__ */ jsx(ChevronRight, { className: "h-3.5 w-3.5", "aria-hidden": "true" })
       ] }),
-      project.github && /* @__PURE__ */ jsx(Button, { asChild: true, variant: "ghost", size: "sm", className: "font-mono", children: /* @__PURE__ */ jsxs("a", { href: project.github, target: "_blank", rel: "noreferrer", children: [
-        /* @__PURE__ */ jsx(Github, { className: "h-3.5 w-3.5" }),
+      project.github && /* @__PURE__ */ jsx(Button, { asChild: true, variant: "ghost", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsxs("a", { href: project.github, target: "_blank", rel: "noopener noreferrer", children: [
+        /* @__PURE__ */ jsx(Github, { className: "h-3.5 w-3.5", "aria-hidden": "true" }),
         " Codice GitHub"
       ] }) })
     ] })
@@ -1235,7 +1246,7 @@ function Projects() {
         /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12", children: [
           /* @__PURE__ */ jsxs("div", { children: [
             /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-accent mb-2", children: "01 / Progetti" }),
-            /* @__PURE__ */ jsx("h2", { className: "text-3xl sm:text-4xl font-semibold tracking-tight text-foreground", children: "Cosa ho costruito." })
+            /* @__PURE__ */ jsx("h2", { className: "text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground", children: "Cosa ho costruito." })
           ] }),
           /* @__PURE__ */ jsx("p", { className: "text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed", children: "Una selezione di progetti reali sviluppati con attenzione a architettura, prestazioni e usabilità." })
         ] }),
@@ -1272,6 +1283,7 @@ function Projects() {
                   {
                     src: selected.images[activeImageIndex],
                     alt: `${selected.name} preview`,
+                    decoding: "async",
                     className: "w-full h-full object-contain mx-auto"
                   }
                 ) }),
@@ -1280,12 +1292,16 @@ function Projects() {
                   {
                     type: "button",
                     onClick: () => setActiveImageIndex(idx),
+                    "aria-pressed": idx === activeImageIndex,
+                    "aria-label": `Mostra screenshot ${idx + 1} di ${selected.name}`,
                     className: `rounded-md overflow-hidden border p-0 w-24 h-16 shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${idx === activeImageIndex ? "border-accent ring-1 ring-accent" : "border-border opacity-60 hover:opacity-100"}`,
                     children: /* @__PURE__ */ jsx(
                       "img",
                       {
                         src,
                         alt: `${selected.name} miniatura ${idx + 1}`,
+                        loading: "lazy",
+                        decoding: "async",
                         className: "w-full h-full object-cover"
                       }
                     )
@@ -1302,8 +1318,8 @@ function Projects() {
                   },
                   s
                 )) }),
-                selected?.github && /* @__PURE__ */ jsx(Button, { asChild: true, size: "sm", children: /* @__PURE__ */ jsxs("a", { href: selected.github, target: "_blank", rel: "noreferrer", children: [
-                  /* @__PURE__ */ jsx(Github, { className: "h-4 w-4" }),
+                selected?.github && /* @__PURE__ */ jsx(Button, { asChild: true, size: "sm", className: "min-h-10", children: /* @__PURE__ */ jsxs("a", { href: selected.github, target: "_blank", rel: "noopener noreferrer", children: [
+                  /* @__PURE__ */ jsx(Github, { className: "h-4 w-4", "aria-hidden": "true" }),
                   " Vedi Codice GitHub"
                 ] }) })
               ] })
@@ -1324,7 +1340,7 @@ function Services() {
         /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12", children: [
           /* @__PURE__ */ jsxs("div", { children: [
             /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-accent mb-2", children: "04 / Servizi & Competenze" }),
-            /* @__PURE__ */ jsx("h2", { className: "text-3xl sm:text-4xl font-semibold tracking-tight text-foreground", children: "Soluzioni progettate per durare." })
+            /* @__PURE__ */ jsx("h2", { className: "text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground", children: "Soluzioni progettate per durare." })
           ] }),
           /* @__PURE__ */ jsx("p", { className: "text-muted-foreground max-w-[65ch] md:max-w-md text-sm sm:text-base leading-relaxed", children: "Dalla digitalizzazione di attività locali fino ad architetture scalabili: software stabile, veloce e senza dipendenze fragili." })
         ] }),
@@ -1412,7 +1428,7 @@ function Contact() {
       children: /* @__PURE__ */ jsx("div", { className: "mx-auto max-w-6xl", children: /* @__PURE__ */ jsxs("div", { className: "grid lg:grid-cols-12 gap-10 lg:gap-12 items-start", children: [
         /* @__PURE__ */ jsxs("div", { className: "lg:col-span-6", children: [
           /* @__PURE__ */ jsx("p", { className: "font-mono text-xs uppercase tracking-wider text-accent mb-2", children: "06 / Contatti" }),
-          /* @__PURE__ */ jsx("h2", { className: "text-3xl sm:text-4xl font-semibold tracking-tight text-foreground", children: "Hai un progetto? Parliamone." }),
+          /* @__PURE__ */ jsx("h2", { className: "text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground", children: "Hai un progetto? Parliamone." }),
           /* @__PURE__ */ jsx("p", { className: "mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch]", children: "Che si tratti di un gestionale desktop, di un sistema di prenotazione o di una nuova web app, scrivimi per una prima valutazione senza impegno." }),
           /* @__PURE__ */ jsx("div", { className: "mt-8 space-y-3 max-w-md", children: channels.map((c) => /* @__PURE__ */ jsxs(
             "div",
@@ -1424,7 +1440,7 @@ function Contact() {
                   {
                     href: c.href,
                     target: "_blank",
-                    rel: "noreferrer",
+                    rel: "noopener noreferrer",
                     className: "flex items-center gap-3 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md",
                     children: [
                       /* @__PURE__ */ jsx("div", { className: "w-10 h-10 rounded-md bg-background border border-border text-foreground flex items-center justify-center shrink-0", children: /* @__PURE__ */ jsx(c.icon, { className: "h-4 w-4" }) }),
@@ -1481,8 +1497,8 @@ function Contact() {
                       id: "contact-name",
                       required: true,
                       name: "name",
-                      placeholder: "Mario Rossi",
-                      className: "h-11 bg-background border-border focus-visible:ring-ring"
+                      autoComplete: "name",
+                      placeholder: "Mario Rossi"
                     }
                   )
                 ] }),
@@ -1502,8 +1518,9 @@ function Contact() {
                       required: true,
                       type: "email",
                       name: "email",
-                      placeholder: "mario@azienda.it",
-                      className: "h-11 bg-background border-border focus-visible:ring-ring"
+                      autoComplete: "email",
+                      spellCheck: false,
+                      placeholder: "mario@azienda.it"
                     }
                   )
                 ] }),
@@ -1524,17 +1541,27 @@ function Contact() {
                       name: "message",
                       rows: 4,
                       placeholder: "Descrivi brevemente l'idea, le tempistiche o gli obiettivi del software...",
-                      className: "bg-background border-border focus-visible:ring-ring resize-none"
+                      className: "resize-none"
                     }
                   )
                 ] }),
-                /* @__PURE__ */ jsx("div", { className: "pt-2", children: /* @__PURE__ */ jsx(Button, { type: "submit", disabled: sending, size: "lg", className: "w-full h-11", children: sending ? /* @__PURE__ */ jsxs(Fragment, { children: [
-                  /* @__PURE__ */ jsx(Loader2, { className: "h-4 w-4 animate-spin" }),
-                  " Invio in corso..."
-                ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
-                  "Invia messaggio ",
-                  /* @__PURE__ */ jsx(ArrowRight, { className: "h-4 w-4" })
-                ] }) }) })
+                /* @__PURE__ */ jsx("div", { className: "pt-2", children: /* @__PURE__ */ jsx(
+                  Button,
+                  {
+                    type: "submit",
+                    disabled: sending,
+                    "aria-busy": sending,
+                    size: "lg",
+                    className: "w-full min-h-11",
+                    children: sending ? /* @__PURE__ */ jsxs(Fragment, { children: [
+                      /* @__PURE__ */ jsx(Loader2, { className: "h-4 w-4 animate-spin" }),
+                      " Invio in corso..."
+                    ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
+                      "Invia messaggio ",
+                      /* @__PURE__ */ jsx(ArrowRight, { className: "h-4 w-4" })
+                    ] })
+                  }
+                ) })
               ] })
             ]
           }
@@ -1554,23 +1581,23 @@ function Footer() {
       ] })
     ] }),
     /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 flex-wrap justify-center", children: [
-      /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono", children: /* @__PURE__ */ jsxs("a", { href: "https://github.com/Walterinho07", target: "_blank", rel: "noreferrer", children: [
-        /* @__PURE__ */ jsx(Github, { className: "w-3.5 h-3.5" }),
+      /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsxs("a", { href: "https://github.com/Walterinho07", target: "_blank", rel: "noopener noreferrer", children: [
+        /* @__PURE__ */ jsx(Github, { className: "w-3.5 h-3.5", "aria-hidden": "true" }),
         " GitHub"
       ] }) }),
-      /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono", children: /* @__PURE__ */ jsxs(
+      /* @__PURE__ */ jsx(Button, { asChild: true, variant: "outline", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsxs(
         "a",
         {
           href: "https://www.linkedin.com/in/walter-fida-a7749b1bb/",
           target: "_blank",
-          rel: "noreferrer",
+          rel: "noopener noreferrer",
           children: [
-            /* @__PURE__ */ jsx(Linkedin, { className: "w-3.5 h-3.5 text-accent" }),
+            /* @__PURE__ */ jsx(Linkedin, { className: "w-3.5 h-3.5 text-accent", "aria-hidden": "true" }),
             " LinkedIn"
           ]
         }
       ) }),
-      /* @__PURE__ */ jsx(Button, { asChild: true, variant: "ghost", size: "sm", className: "font-mono", children: /* @__PURE__ */ jsx("a", { href: "#top", children: "Torna in cima ↑" }) })
+      /* @__PURE__ */ jsx(Button, { asChild: true, variant: "ghost", size: "sm", className: "font-mono min-h-10", children: /* @__PURE__ */ jsx("a", { href: "#top", children: "Torna in cima ↑" }) })
     ] })
   ] }) });
 }

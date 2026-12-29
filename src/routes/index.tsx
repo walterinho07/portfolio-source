@@ -517,6 +517,7 @@ function ProjectCard({
           <button
             type="button"
             onClick={() => onOpen(project)}
+            aria-label={`Apri galleria screenshot di ${project.name}`}
             className="w-full text-left cursor-pointer mb-5 rounded-md overflow-hidden border border-border bg-background relative group/img aspect-video block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <img
@@ -524,10 +525,11 @@ function ProjectCard({
               alt={`Anteprima ${project.name}`}
               className="w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-[1.02]"
               loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-background/70 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-end p-3">
               <span className="text-xs font-mono text-foreground inline-flex items-center gap-1.5 bg-card px-3 py-1.5 rounded-md border border-border-hover">
-                Esplora screenshot <ExternalLink className="w-3.5 h-3.5" />
+                Esplora screenshot <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
             </div>
           </button>
@@ -548,14 +550,14 @@ function ProjectCard({
 
       {/* Bottom Actions */}
       <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
-        <Button variant="outline" size="sm" onClick={() => onOpen(project)}>
-          Dettagli progetto <ChevronRight className="h-3.5 w-3.5" />
+        <Button variant="outline" size="sm" onClick={() => onOpen(project)} className="min-h-10">
+          Dettagli progetto <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Button>
 
         {project.github && (
-          <Button asChild variant="ghost" size="sm" className="font-mono">
-            <a href={project.github} target="_blank" rel="noreferrer">
-              <Github className="h-3.5 w-3.5" /> Codice GitHub
+          <Button asChild variant="ghost" size="sm" className="font-mono min-h-10">
+            <a href={project.github} target="_blank" rel="noopener noreferrer">
+              <Github className="h-3.5 w-3.5" aria-hidden="true" /> Codice GitHub
             </a>
           </Button>
         )}
@@ -587,7 +589,7 @@ function Projects() {
             <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
               01 / Progetti
             </p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+            <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
               Cosa ho costruito.
             </h2>
           </div>
@@ -644,6 +646,7 @@ function Projects() {
                     <img
                       src={selected.images[activeImageIndex]}
                       alt={`${selected.name} preview`}
+                      decoding="async"
                       className="w-full h-full object-contain mx-auto"
                     />
                   </div>
@@ -655,6 +658,8 @@ function Projects() {
                           key={idx}
                           type="button"
                           onClick={() => setActiveImageIndex(idx)}
+                          aria-pressed={idx === activeImageIndex}
+                          aria-label={`Mostra screenshot ${idx + 1} di ${selected.name}`}
                           className={`rounded-md overflow-hidden border p-0 w-24 h-16 shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                             idx === activeImageIndex
                               ? "border-accent ring-1 ring-accent"
@@ -664,6 +669,8 @@ function Projects() {
                           <img
                             src={src}
                             alt={`${selected.name} miniatura ${idx + 1}`}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover"
                           />
                         </button>
@@ -687,9 +694,9 @@ function Projects() {
                 </div>
 
                 {selected?.github && (
-                  <Button asChild size="sm">
-                    <a href={selected.github} target="_blank" rel="noreferrer">
-                      <Github className="h-4 w-4" /> Vedi Codice GitHub
+                  <Button asChild size="sm" className="min-h-10">
+                    <a href={selected.github} target="_blank" rel="noopener noreferrer">
+                      <Github className="h-4 w-4" aria-hidden="true" /> Vedi Codice GitHub
                     </a>
                   </Button>
                 )}
@@ -703,7 +710,7 @@ function Projects() {
 }
 
 /* =========================================================================
-   4. SERVICES & CAPABILITIES (03 / SERVIZI)
+   4. SERVICES & CAPABILITIES (04 / SERVIZI)
    ========================================================================= */
 function Services() {
   return (
@@ -717,7 +724,7 @@ function Services() {
             <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
               04 / Servizi &amp; Competenze
             </p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+            <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
               Soluzioni progettate per durare.
             </h2>
           </div>
@@ -765,7 +772,7 @@ function Services() {
 }
 
 /* =========================================================================
-   5. CONTACT SECTION (05 / CONTATTI)
+   5. CONTACT SECTION (06 / CONTATTI)
    ========================================================================= */
 function Contact() {
   const [sending, setSending] = useState(false);
@@ -830,7 +837,7 @@ function Contact() {
             <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
               06 / Contatti
             </p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+            <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
               Hai un progetto? Parliamone.
             </h2>
             <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[65ch]">
@@ -847,7 +854,7 @@ function Contact() {
                   <a
                     href={c.href}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-3 min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
                   >
                     <div className="w-10 h-10 rounded-md bg-background border border-border text-foreground flex items-center justify-center shrink-0">
@@ -909,8 +916,8 @@ function Contact() {
                     id="contact-name"
                     required
                     name="name"
+                    autoComplete="name"
                     placeholder="Mario Rossi"
-                    className="h-11 bg-background border-border focus-visible:ring-ring"
                   />
                 </div>
 
@@ -926,8 +933,9 @@ function Contact() {
                     required
                     type="email"
                     name="email"
+                    autoComplete="email"
+                    spellCheck={false}
                     placeholder="mario@azienda.it"
-                    className="h-11 bg-background border-border focus-visible:ring-ring"
                   />
                 </div>
 
@@ -944,12 +952,18 @@ function Contact() {
                     name="message"
                     rows={4}
                     placeholder="Descrivi brevemente l'idea, le tempistiche o gli obiettivi del software..."
-                    className="bg-background border-border focus-visible:ring-ring resize-none"
+                    className="resize-none"
                   />
                 </div>
 
                 <div className="pt-2">
-                  <Button type="submit" disabled={sending} size="lg" className="w-full h-11">
+                  <Button
+                    type="submit"
+                    disabled={sending}
+                    aria-busy={sending}
+                    size="lg"
+                    className="w-full min-h-11"
+                  >
                     {sending ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" /> Invio in corso...
@@ -985,23 +999,23 @@ function Footer() {
         </div>
 
         <div className="flex items-center gap-2 flex-wrap justify-center">
-          <Button asChild variant="outline" size="sm" className="font-mono">
-            <a href="https://github.com/Walterinho07" target="_blank" rel="noreferrer">
-              <Github className="w-3.5 h-3.5" /> GitHub
+          <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
+            <a href="https://github.com/Walterinho07" target="_blank" rel="noopener noreferrer">
+              <Github className="w-3.5 h-3.5" aria-hidden="true" /> GitHub
             </a>
           </Button>
 
-          <Button asChild variant="outline" size="sm" className="font-mono">
+          <Button asChild variant="outline" size="sm" className="font-mono min-h-10">
             <a
               href="https://www.linkedin.com/in/walter-fida-a7749b1bb/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
-              <Linkedin className="w-3.5 h-3.5 text-accent" /> LinkedIn
+              <Linkedin className="w-3.5 h-3.5 text-accent" aria-hidden="true" /> LinkedIn
             </a>
           </Button>
 
-          <Button asChild variant="ghost" size="sm" className="font-mono">
+          <Button asChild variant="ghost" size="sm" className="font-mono min-h-10">
             <a href="#top">Torna in cima ↑</a>
           </Button>
         </div>

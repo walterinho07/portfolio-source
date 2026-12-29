@@ -282,7 +282,7 @@ export function ArchitectureExplodedView() {
               <p className="font-mono text-xs uppercase tracking-wider text-accent mb-1.5">
                 02 / Architettura Exploded View
               </p>
-              <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground">
+              <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
                 Come si scompone il sistema.
               </h2>
               <p className="mt-1.5 text-muted-foreground max-w-[65ch] text-sm leading-relaxed">
@@ -307,7 +307,7 @@ export function ArchitectureExplodedView() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveProject(key)}
-                      className={`px-3.5 py-2 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      className={`min-h-11 md:min-h-9 px-3.5 py-2 rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         isActive
                           ? "bg-surface-hover text-foreground border border-border-hover font-medium"
                           : "text-muted-foreground hover:text-foreground border border-transparent"

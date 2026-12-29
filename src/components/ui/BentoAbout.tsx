@@ -35,7 +35,7 @@ export function BentoAbout() {
             <p className="font-mono text-xs uppercase tracking-wider text-accent mb-2">
               03 / About &amp; Stack
             </p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+            <h2 className="text-[var(--text-h2)] font-semibold tracking-[-0.02em] leading-[1.18] text-foreground">
               Ingegneria essenziale, risultati concreti.
             </h2>
           </div>
