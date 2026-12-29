@@ -49,15 +49,12 @@ export default function Faq() {
   };
 
   return (
-    <section id="faq" className="relative bg-background border-b border-border scroll-mt-16">
+    <section id="faq" className="relative bg-background/35 border-b border-border scroll-mt-16">
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left Sticky Column (4 cols) */}
         <div className="lg:col-span-4 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
           <div className="lg:sticky lg:top-24">
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
-              05 // FAQ
-            </p>
-            <h2 className="text-[clamp(2.5rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
+            <h2 className="text-[clamp(2.5rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
               Domande
               <br />
               frequenti.

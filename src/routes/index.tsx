@@ -358,25 +358,25 @@ function HeroStaticFallback() {
       <div className="divide-y divide-border">
         <div className="px-4 py-3 flex items-center justify-between gap-4">
           <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            01 / BACKEND
+            BACKEND
           </span>
           <span className="text-foreground text-right">Java 21 · Spring Boot 3</span>
         </div>
         <div className="px-4 py-3 flex items-center justify-between gap-4">
           <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            02 / FRONTEND
+            FRONTEND
           </span>
           <span className="text-foreground text-right">Angular · React · TypeScript</span>
         </div>
         <div className="px-4 py-3 flex items-center justify-between gap-4">
           <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            03 / DESKTOP
+            DESKTOP
           </span>
           <span className="text-foreground text-right">JavaFX Native · OSINT</span>
         </div>
         <div className="px-4 py-3 flex items-center justify-between gap-4">
           <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            04 / DATA
+            DATABASE
           </span>
           <span className="text-foreground text-right">PostgreSQL · SQL</span>
         </div>
@@ -410,16 +410,16 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative pt-20 sm:pt-24 border-b border-border bg-background overflow-hidden"
+      className="relative pt-20 sm:pt-24 border-b border-border bg-transparent overflow-hidden"
     >
       {/* Full-Bleed Structural Telemetry Bar */}
-      <div className="border-t border-b border-border grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+      <div className="border-t border-b border-border bg-background/40 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
         <div className="px-4 sm:px-8 py-3 flex items-center gap-2">
           <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" aria-hidden="true" />
           <span className="text-foreground">DISPONIBILE PER PROGETTI</span>
         </div>
         <div className="px-4 sm:px-8 py-3 flex items-center sm:justify-center gap-2">
-          <span>LOC // CALABRIA, IT · 38.9°N</span>
+          <span>CALABRIA, IT · 38.9°N</span>
         </div>
         <div className="px-4 sm:px-8 py-3 flex items-center sm:justify-end gap-2">
           <span className="text-foreground">FULL-STACK + JAVAFX NATIVE</span>
@@ -429,10 +429,10 @@ function Hero() {
       {/* Asymmetric 12-Col Full-Viewport Blueprint Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100svh-8.5rem)]">
         {/* LEFT COLUMN (7 cols): Monumental Bottom-Anchored Editorial Typography */}
-        <div className="lg:col-span-7 lg:border-r border-border flex flex-col justify-between p-6 sm:p-10 lg:p-14 xl:p-16 relative">
+        <div className="lg:col-span-7 lg:border-r border-border flex flex-col justify-between p-6 sm:p-10 lg:p-14 xl:p-16 relative bg-background/25">
           {/* Top Coordinate Stamp */}
           <div className="flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-            <span>[00] WALTER FIDA // PORTFOLIO</span>
+            <span>WALTER FIDA</span>
             <span className="hidden sm:inline">SOFTWARE ENGINEER</span>
           </div>
 
@@ -607,13 +607,13 @@ function Projects() {
   };
 
   return (
-    <section id="projects" className="relative bg-background scroll-mt-16">
+    <section
+      id="projects"
+      className="relative bg-background/25 border-b border-border scroll-mt-16"
+    >
       {/* Full-Bleed Asymmetric Masthead */}
       <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-border">
         <div className="lg:col-span-8 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
-          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
-            01 // PROGETTI
-          </p>
           <h2 className="text-[clamp(2.5rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
             Cosa ho
             <br />
@@ -621,7 +621,7 @@ function Projects() {
           </h2>
         </div>
 
-        <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/30 border-t lg:border-t-0 border-border">
+        <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border">
           <p className="text-sm text-muted-foreground max-w-[42ch] leading-relaxed">
             Una selezione di progetti reali sviluppati con attenzione a architettura, prestazioni e
             usabilità.
@@ -634,7 +634,7 @@ function Projects() {
             <div
               role="tablist"
               aria-label="Filtra progetti per tipologia"
-              className="grid grid-cols-3 border border-border divide-x divide-border bg-background font-mono text-[11px] uppercase tracking-[0.14em]"
+              className="grid grid-cols-3 border border-border divide-x divide-border bg-background/80 font-mono text-[11px] uppercase tracking-[0.14em]"
             >
               {filterOptions.map((opt) => {
                 const isActive = filter === opt.id;
@@ -663,128 +663,140 @@ function Projects() {
         </div>
       </div>
 
-      {/* PART A: Monumental Full-Bleed Lead Monograph (8 / 4 Split) */}
-      {leadProject && (
-        <Reveal>
-          <SpotlightSurface
-            as="article"
-            className="grid grid-cols-1 lg:grid-cols-12 border-b border-border group"
-          >
-            {/* Left 8 Cols: Clean Edge-to-Edge Preview (Zero overlapping text) */}
-            <div className="lg:col-span-8 lg:border-r border-border bg-background relative overflow-hidden">
-              {leadProject.images && leadProject.images.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => openProject(leadProject)}
-                  aria-label={`Apri galleria di ${leadProject.name}`}
-                  className="w-full h-full min-h-[280px] sm:min-h-[400px] lg:min-h-[540px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <img
-                    src={leadProject.images[0]}
-                    alt={`Anteprima ${leadProject.name}`}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </button>
-              )}
-            </div>
-
-            {/* Right 4 Cols: Editorial Dossier */}
-            <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/40 border-t lg:border-t-0 border-border">
-              <div>
-                <div className="flex items-start justify-between gap-4 mb-8">
-                  <span className="font-mono text-5xl sm:text-6xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
-                    {getIndexLabel(leadProject)}
-                  </span>
-                  <ProjectStatusBadge done={leadProject.done} status={leadProject.status} />
-                </div>
-
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2">
-                  {leadProject.type}
-                </p>
-                <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.0] text-foreground mb-4">
-                  {leadProject.name}
-                </h3>
-
-                <p className="text-sm text-muted-foreground leading-relaxed max-w-[46ch] mb-6">
-                  {leadProject.longDescription || leadProject.description}
-                </p>
-
-                <div className="pt-5 border-t border-border">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3">
-                    ARCHITETTURA &amp; STACK
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {leadProject.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-mono text-[11px] px-2.5 py-1 bg-background border border-border text-muted-foreground"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-5 border-t border-border flex flex-col gap-2.5">
-                <Button
-                  variant="default"
-                  size="lg"
-                  onClick={() => openProject(leadProject)}
-                  className="group/btn min-h-11 w-full justify-between"
-                >
-                  <span>Dettagli progetto</span>
-                  <ChevronRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Button>
-
-                {leadProject.github && (
-                  <Button asChild variant="outline" size="lg" className="font-mono min-h-11 w-full">
-                    <a href={leadProject.github} target="_blank" rel="noopener noreferrer">
-                      <Github className="h-4 w-4" aria-hidden="true" /> Codice GitHub
-                    </a>
-                  </Button>
+      {/* Spacious Editorial Project Plates (Generous vertical & horizontal breathing room) */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-28 space-y-16 sm:space-y-24 lg:space-y-28">
+        {/* Lead Project Monograph (7 / 5 Asymmetric Split) */}
+        {leadProject && (
+          <Reveal>
+            <SpotlightSurface
+              as="article"
+              className="grid grid-cols-1 lg:grid-cols-12 border border-border bg-card/65 group overflow-hidden"
+            >
+              {/* Left 7 Cols: Clean Edge-to-Edge Preview */}
+              <div className="lg:col-span-7 lg:border-r border-border bg-background/80 relative overflow-hidden">
+                {leadProject.images && leadProject.images.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => openProject(leadProject)}
+                    aria-label={`Apri galleria di ${leadProject.name}`}
+                    className="w-full h-full min-h-[260px] sm:min-h-[380px] lg:min-h-[500px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <img
+                      src={leadProject.images[0]}
+                      alt={`Anteprima ${leadProject.name}`}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
                 )}
               </div>
-            </div>
-          </SpotlightSurface>
-        </Reveal>
-      )}
 
-      {/* PART B: Full-Width Architectural Ledger Rows (Zero Card Grid) */}
-      {ledgerProjects.length > 0 && (
-        <div className="divide-y divide-border border-b border-border">
-          {ledgerProjects.map((project, idx) => (
+              {/* Right 5 Cols: Editorial Dossier */}
+              <div className="lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 border-t lg:border-t-0 border-border">
+                <div>
+                  <div className="flex items-start justify-between gap-4 mb-8">
+                    <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
+                      {getIndexLabel(leadProject)}
+                    </span>
+                    <ProjectStatusBadge done={leadProject.done} status={leadProject.status} />
+                  </div>
+
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2.5">
+                    {leadProject.type}
+                  </p>
+                  <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.02] text-foreground mb-5">
+                    {leadProject.name}
+                  </h3>
+
+                  <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-[46ch] mb-7">
+                    {leadProject.longDescription || leadProject.description}
+                  </p>
+
+                  <div className="pt-6 border-t border-border">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3.5">
+                      ARCHITETTURA &amp; STACK
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {leadProject.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono text-[11px] px-2.5 py-1 bg-background/85 border border-border text-muted-foreground"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-6 border-t border-border flex flex-col gap-3">
+                  <Button
+                    variant="default"
+                    size="lg"
+                    onClick={() => openProject(leadProject)}
+                    className="group/btn min-h-11 w-full justify-between"
+                  >
+                    <span>Dettagli progetto</span>
+                    <ChevronRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Button>
+
+                  {leadProject.github && (
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="lg"
+                      className="font-mono min-h-11 w-full"
+                    >
+                      <a href={leadProject.github} target="_blank" rel="noopener noreferrer">
+                        <Github className="h-4 w-4" aria-hidden="true" /> Codice GitHub
+                      </a>
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </SpotlightSurface>
+          </Reveal>
+        )}
+
+        {/* Subsequent Projects: Independent Alternating Editorial Plates */}
+        {ledgerProjects.map((project, idx) => {
+          const isImageFirst = idx % 2 === 1;
+          return (
             <Reveal key={project.name} delayMs={idx * 60}>
               <SpotlightSurface
                 as="article"
-                className="group grid grid-cols-1 lg:grid-cols-12 transition-colors hover:bg-card/50"
+                className="group grid grid-cols-1 lg:grid-cols-12 border border-border bg-card/60 overflow-hidden transition-colors hover:border-border-hover"
               >
-                {/* Col 1 (2 cols): Oversized Monospace Index */}
-                <div className="lg:col-span-2 lg:border-r border-border p-6 sm:p-8 flex lg:flex-col justify-between items-baseline lg:items-start gap-4">
-                  <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
-                    {getIndexLabel(project)}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                    {project.type}
-                  </span>
-                </div>
-
-                {/* Col 2 (5 cols): Editorial Copy, Stack & Actions */}
-                <div className="lg:col-span-5 lg:border-r border-border p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-border">
+                {/* Copy & Specs Column (6 cols) */}
+                <div
+                  className={`lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 ${
+                    isImageFirst
+                      ? "lg:order-2 border-t lg:border-t-0 lg:border-l border-border"
+                      : "lg:order-1 border-b lg:border-b-0 lg:border-r border-border"
+                  }`}
+                >
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                      <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] leading-[1.05] text-foreground">
-                        {project.name}
-                      </h3>
+                    <div className="flex items-start justify-between gap-4 mb-8">
+                      <div className="flex items-baseline gap-4">
+                        <span className="font-mono text-4xl sm:text-5xl font-semibold tracking-tighter leading-none text-index-ghost group-hover:text-accent transition-colors">
+                          {getIndexLabel(project)}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                          {project.type}
+                        </span>
+                      </div>
                       <ProjectStatusBadge done={project.done} status={project.status} />
                     </div>
 
-                    <p className="text-sm text-muted-foreground leading-relaxed max-w-[52ch] mb-5">
+                    <h3 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground mb-4">
+                      {project.name}
+                    </h3>
+
+                    <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed max-w-[50ch] mb-7">
                       {project.description}
                     </p>
 
@@ -792,7 +804,7 @@ function Projects() {
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono text-[11px] px-2.5 py-1 bg-background border border-border text-muted-foreground"
+                          className="font-mono text-[11px] px-2.5 py-1 bg-background/85 border border-border text-muted-foreground"
                         >
                           {tech}
                         </span>
@@ -800,12 +812,12 @@ function Projects() {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
+                  <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between gap-3">
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => openProject(project)}
-                      className="group/btn min-h-10"
+                      className="group/btn min-h-11 px-4"
                     >
                       Dettagli progetto{" "}
                       <ChevronRight
@@ -815,7 +827,7 @@ function Projects() {
                     </Button>
 
                     {project.github && (
-                      <Button asChild variant="ghost" size="sm" className="font-mono min-h-10">
+                      <Button asChild variant="ghost" size="sm" className="font-mono min-h-11 px-3">
                         <a href={project.github} target="_blank" rel="noopener noreferrer">
                           <Github className="h-3.5 w-3.5" aria-hidden="true" /> Codice GitHub
                         </a>
@@ -824,19 +836,23 @@ function Projects() {
                   </div>
                 </div>
 
-                {/* Col 3 (5 cols): Clean Edge-to-Edge Visual Strip (Zero overlays) */}
-                <div className="lg:col-span-5 bg-background relative overflow-hidden border-t lg:border-t-0 border-border">
+                {/* Clean Visual Column (6 cols) */}
+                <div
+                  className={`lg:col-span-6 bg-background/80 relative overflow-hidden ${
+                    isImageFirst ? "lg:order-1" : "lg:order-2"
+                  }`}
+                >
                   {project.images && project.images.length > 0 && (
                     <button
                       type="button"
                       onClick={() => openProject(project)}
                       aria-label={`Apri galleria di ${project.name}`}
-                      className="w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[280px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="w-full h-full aspect-[16/10] lg:aspect-auto lg:min-h-[380px] text-left cursor-pointer relative group/img block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <img
                         src={project.images[0]}
                         alt={`Anteprima ${project.name}`}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.04]"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
                         loading="lazy"
                         decoding="async"
                       />
@@ -845,9 +861,9 @@ function Projects() {
                 </div>
               </SpotlightSurface>
             </Reveal>
-          ))}
-        </div>
-      )}
+          );
+        })}
+      </div>
 
       {/* Project Gallery Modal (Logic & Radix Dialog preserved intact) */}
       <Dialog
@@ -950,15 +966,15 @@ function Projects() {
    ========================================================================= */
 function Services() {
   return (
-    <section id="services" className="relative bg-background border-b border-border scroll-mt-16">
+    <section
+      id="services"
+      className="relative bg-background/35 border-b border-border scroll-mt-16"
+    >
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left Sticky Column (4 cols) */}
         <div className="lg:col-span-4 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
           <div className="lg:sticky lg:top-24">
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
-              04 // SERVIZI
-            </p>
-            <h2 className="text-[clamp(2.5rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
+            <h2 className="text-[clamp(2.5rem,5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
               Soluzioni
               <br />
               che durano.
@@ -1086,15 +1102,12 @@ function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative bg-background border-b border-border scroll-mt-16">
+    <section id="contact" className="relative bg-background/35 border-b border-border scroll-mt-16">
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left Column (6 cols): Monumental Heading + Full-Bleed Direct Channel Ledger */}
         <div className="lg:col-span-6 lg:border-r border-border flex flex-col justify-between">
           <div className="p-6 sm:p-10 lg:p-14 xl:p-16">
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
-              06 // CONTATTI
-            </p>
-            <h2 className="text-[clamp(2.75rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
+            <h2 className="text-[clamp(2.75rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
               Hai un progetto?
               <br />
               Parliamone.
@@ -1254,7 +1267,7 @@ function Contact() {
    ========================================================================= */
 function Footer() {
   return (
-    <footer className="relative bg-background">
+    <footer className="relative bg-background/55">
       <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-border border-b border-border">
         {/* Identity */}
         <div className="md:col-span-5 p-6 sm:p-10 lg:p-12 space-y-3">
@@ -1326,10 +1339,19 @@ function Footer() {
    ========================================================================= */
 export default function Index() {
   return (
-    <div className="relative min-h-screen bg-background text-foreground selection:bg-accent/25 selection:text-foreground">
+    <div className="relative min-h-screen text-foreground selection:bg-accent/25 selection:text-foreground">
+      {/* Multi-Layer Pure-CSS Technical Ambient Background (Public Portfolio Only) */}
+      <div aria-hidden="true" className="site-ambient-bg">
+        <div className="site-ambient-mesh-a" />
+        <div className="site-ambient-mesh-b" />
+        <div className="site-ambient-mesh-c" />
+        <div className="site-ambient-grid" />
+        <div className="site-ambient-noise" />
+      </div>
+
       <Nav />
 
-      <main id="main-content" className="relative">
+      <main id="main-content" className="relative z-10">
         <Hero />
         <Projects />
         <ArchitectureExplodedView />
@@ -1339,7 +1361,9 @@ export default function Index() {
         <Contact />
       </main>
 
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

@@ -117,14 +117,11 @@ export function ArchitectureExplodedView() {
   return (
     <section
       id="architecture"
-      className="relative bg-background border-b border-border scroll-mt-16"
+      className="relative bg-background/35 border-b border-border scroll-mt-16"
     >
       {/* Full-Bleed Asymmetric Masthead */}
       <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-border">
         <div className="lg:col-span-8 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
-          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
-            02 // ARCHITETTURA
-          </p>
           <h2 className="text-[clamp(2.5rem,5.2vw,4.75rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
             Come funziona
             <br />
@@ -132,7 +129,7 @@ export function ArchitectureExplodedView() {
           </h2>
         </div>
 
-        <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/30 border-t lg:border-t-0 border-border">
+        <div className="lg:col-span-4 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-card/45 border-t lg:border-t-0 border-border">
           <p className="text-sm text-muted-foreground max-w-[42ch] leading-relaxed">
             {current.subtitle}
           </p>
@@ -144,7 +141,7 @@ export function ArchitectureExplodedView() {
             <div
               role="tablist"
               aria-label="Seleziona architettura progetto"
-              className="grid grid-cols-2 border border-border divide-x divide-border bg-background font-mono text-[11px] uppercase tracking-[0.16em]"
+              className="grid grid-cols-2 border border-border divide-x divide-border bg-background/80 font-mono text-[11px] uppercase tracking-[0.16em]"
             >
               {(Object.keys(blueprints) as ArchitectureProjectId[]).map((key) => {
                 const item = blueprints[key];

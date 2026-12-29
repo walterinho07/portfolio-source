@@ -10,13 +10,13 @@
 Walter Fida's platform embodies **Graphite & Warm Brass** (derived from `Modern Minimalist` + calibrated warm accent from `Golden Hour` in `04-theme-factory`) — a dark-mode-native architectural blueprint interface where every pixel serves clarity, speed, and structural precision. Unlike generic AI dark-cyan templates, warm graphite surfaces (`#0A0A0B` -> `#131315` -> `#1C1C20`) paired with paper-white typography (`#F4F3EE`) and a single restrained **Warm Brass (`#E5A93B`)** signature accent communicate senior craftsmanship and quiet authority.
 
 The system serves **two distinct user contexts** using the same token foundation and component primitives:
-- **Public Portfolio (recruiter / client in micro-pauses):** Scannable, clear, and trustworthy, framed by full-bleed `1px` warm hairlines, monospace section indices (`01 // PROGETTI`, `02 // ARCHITETTURA`), subtle pure-CSS dot-grid texture (`4%` opacity), and a single lazy-loaded Three.js hero centerpiece on desktop.
-- **`/admin` Workspace (daily power user):** Ultra-fast, flat, keyboard-first, and operational — zero WebGL, zero decorative grids, zero entrance animations, prioritizing tables, filters, drafts, and safe destructive confirmations.
+- **Public Portfolio (recruiter / client in micro-pauses):** Scannable, clear, and trustworthy, layered over a pure-CSS multi-layer technical background (slate/anthracite gradient `#0B1220` -> `#0D111A` -> `#0A0B0F`, visible `56px`/`28px` blueprint grid + dot pattern, slow transform-drifting cyan/brass/slate radial meshes, subtle SVG noise) and a single lazy-loaded Three.js hero centerpiece on desktop.
+- **`/admin` Workspace (daily power user):** Ultra-fast, flat, keyboard-first, and operational — solid `#0A0A0B` canvas, zero WebGL, zero ambient meshes, zero entrance animations, prioritizing tables, filters, drafts, and safe destructive confirmations.
 
 **Key Characteristics:**
-- Warm-graphite dark canvas (`#0A0A0B`) with unified undertone surface steps (`#131315` -> `#1C1C20`), never pure `#000000`
+- Multi-layer atmospheric technical background on public portfolio (`#0B1220` / `#0D111A` / `#0A0B0F` + blueprint grid + slow CSS-drifting meshes + micro-grain); flat `#0A0A0B` in `/admin`
 - Crisp `1px solid` warm paper-white alpha borders (`rgba(244, 243, 238, 0.08)` -> `0.19` on hover/focus)
-- Distinctive `Geist` + `JetBrains Mono` typographic pairing with aggressive display scale (`leading-[0.92]`, `tracking-[-0.05em]`) and strict `<= 65ch` prose measure
+- Distinctive 3-font technical-editorial pairing: **`Bricolage Grotesque`** (display/headings) + **`Plus Jakarta Sans`** (body/UI) + **`JetBrains Mono`** (technical metadata) with strict `<= 65ch` prose measure
 - Strict 60-30-10 color discipline: 60% graphite surfaces, 30% warm paper/stone typography, 10% **Warm Brass (`#E5A93B`)** focal accent only
 - Gestalt-locked semantic colors: green (`#22C55E`) strictly for positive live states (*Disponibile*, *Completato*, *Copiato*), slate-blue (`#60A5FA`) for *In sviluppo*, red (`#EF4444`) for errors/destructive actions — never used decoratively on categories
 - Strict Performance Budget: single lazy-loaded WebGL canvas (`Interactive3DHeroCore`) on desktop Hero (`>= 1024px`) only; static fallback on mobile and `prefers-reduced-motion`; zero WebGL and zero `backdrop-blur` on cards or `/admin`
@@ -73,31 +73,32 @@ All colors are mapped to Tailwind v4 `@theme inline` tokens in `src/styles.css` 
 
 ## 3. Typography Rules
 
-**Primary Font:** `Geist`, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif
-**Secondary Font:** `JetBrains Mono`, ui-monospace, SFMono-Regular, Menlo, monospace
+**Display Font (Headings):** `Bricolage Grotesque`, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif
+**Primary Font (Body & UI):** `Plus Jakarta Sans`, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif
+**Mono Font (Metadata & Code):** `JetBrains Mono`, ui-monospace, SFMono-Regular, Menlo, monospace
 
 **OpenType Features:**
-- Primary (`Geist`): `font-feature-settings: 'liga' 1, 'calt' 1;`
+- Body/UI (`Plus Jakarta Sans`) & Display (`Bricolage Grotesque`): `font-feature-settings: 'liga' 1, 'calt' 1;`
 - Monospace & `/admin` tables (`JetBrains Mono`): `font-feature-settings: 'tnum' 1, 'liga' 1;`
 
 **Typography Guardrails:**
-- Maximum 3 weights used across the system: `400` (body/reading), `500` (UI labels, nav, buttons), `600` (headings/emphasis). Avoid weight `700+` on body text.
-- Display and section headings use tight negative tracking (`-0.03em` to `-0.015em`); body copy never exceeds `65ch` max-width.
+- Display (`Bricolage Grotesque`, weights `500/600/700`) is used on `h1`, `h2`, `h3` for distinctive editorial presence; Body/UI (`Plus Jakarta Sans`, weights `400/500/600`) guarantees crisp reading at `14px–18px`.
+- Display and section headings use tight negative tracking (`-0.05em` to `-0.02em`); body copy never exceeds `65ch` max-width.
 - Generic/banned fonts (`Inter`, `Roboto`, `Arial`, `Space Grotesk`, `Comic Sans`, `Papyrus`) are strictly excluded.
 
 ### Type Scale
 
 | Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
 |---|---|---|---|---|---|---|
-| Display / Hero | Geist | 60px / 3.75rem | 600 | 1.08 | -0.03em | Homepage hero headline only |
-| H1 | Geist | 48px / 3rem | 600 | 1.12 | -0.025em | Page titles |
-| H2 | Geist | 36px / 2.25rem | 600 | 1.18 | -0.02em | Major section headers |
-| H3 | Geist | 24px / 1.5rem | 600 | 1.25 | -0.015em | Project/card primary titles |
-| H4 | Geist | 18px / 1.125rem | 600 | 1.35 | -0.01em | Sub-cards, modal subheaders, `/admin` panels |
-| Body Large | Geist | 18px / 1.125rem | 400 | 1.60 | -0.005em | Hero subtitle, lead paragraphs (`max-w: 65ch`) |
-| Body | Geist | 16px / 1rem | 400 | 1.60 | 0 | Default reading text (`max-w: 65ch`) |
-| Body Small | Geist | 14px / 0.875rem | 400 | 1.50 | 0 | Card descriptions, `/admin` table cells |
-| Label | JetBrains Mono | 12px / 0.75rem | 500 | 1.40 | 0.06em | Uppercase section indices (`01 /`), form labels, stack tags |
+| Display / Hero | Bricolage Grotesque | 60px–108px (`clamp`) | 600 | 0.92 | -0.05em | Homepage hero headline only |
+| H1 | Bricolage Grotesque | 48px / 3rem | 600 | 1.05 | -0.03em | Page titles |
+| H2 | Bricolage Grotesque | 40px–80px (`clamp`) | 600 | 0.92 | -0.04em | Major section headers |
+| H3 | Bricolage Grotesque | 24px–36px | 600 | 1.08 | -0.025em | Project/card primary titles |
+| H4 | Plus Jakarta Sans | 18px / 1.125rem | 600 | 1.35 | -0.01em | Sub-cards, modal subheaders, `/admin` panels |
+| Body Large | Plus Jakarta Sans | 18px / 1.125rem | 400 | 1.60 | 0 | Hero subtitle, lead paragraphs (`max-w: 65ch`) |
+| Body | Plus Jakarta Sans | 16px / 1rem | 400 | 1.60 | 0 | Default reading text (`max-w: 65ch`) |
+| Body Small | Plus Jakarta Sans | 14px / 0.875rem | 400 | 1.50 | 0 | Card descriptions, `/admin` table cells |
+| Label | JetBrains Mono | 11px–12px | 500 | 1.40 | 0.16em | Technical labels, form labels, stack tags |
 | Code | JetBrains Mono | 13px / 0.8125rem | 400 | 1.55 | 0 | Inline code, config snippets, `/admin` IDs and dates (`tnum`) |
 
 ---

@@ -26,21 +26,18 @@ export function BentoAbout() {
   const [activeDomain, setActiveDomain] = useState<StackDomain | null>(null);
 
   return (
-    <section id="about" className="relative bg-background border-b border-border scroll-mt-16">
+    <section id="about" className="relative bg-background/35 border-b border-border scroll-mt-16">
       {/* Full-Bleed Asymmetric Masthead */}
       <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-border">
         <div className="lg:col-span-7 lg:border-r border-border p-6 sm:p-10 lg:p-14 xl:p-16">
-          <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-accent mb-4">
-            03 // PROFILO &amp; STACK
-          </p>
-          <h2 className="text-[clamp(2.5rem,5.2vw,4.75rem)] font-semibold tracking-[-0.04em] leading-[0.92] text-foreground">
+          <h2 className="text-[clamp(2.5rem,5.2vw,4.75rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-foreground">
             Ingegneria essenziale,
             <br />
             risultati concreti.
           </h2>
         </div>
 
-        <div className="lg:col-span-5 p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-6 bg-card/30 border-t lg:border-t-0 border-border">
+        <div className="lg:col-span-5 p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-6 bg-card/45 border-t lg:border-t-0 border-border">
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[50ch]">
             Studente al terzo anno di{" "}
             <span className="text-foreground font-medium">Informatica</span> con focus sullo
@@ -74,7 +71,7 @@ export function BentoAbout() {
             <div>
               <div className="flex items-center justify-between mb-6">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  01 / BACKEND
+                  BACKEND
                 </span>
                 <Server
                   className={`w-4 h-4 transition-colors ${
@@ -108,7 +105,7 @@ export function BentoAbout() {
             <div>
               <div className="flex items-center justify-between mb-6">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  02 / DESKTOP &amp; OSINT
+                  DESKTOP &amp; OSINT
                 </span>
                 <Monitor
                   className={`w-4 h-4 transition-colors ${
@@ -142,7 +139,7 @@ export function BentoAbout() {
             <div>
               <div className="flex items-center justify-between mb-6">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  03 / FRONTEND
+                  FRONTEND
                 </span>
                 <Layers
                   className={`w-4 h-4 transition-colors ${
